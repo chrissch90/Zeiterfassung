@@ -108,6 +108,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
+const APP_VERSION='1.1.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -286,6 +287,30 @@ async function addPh(inp){
 function rmPh(id){ve.photos=ve.photos.filter(x=>x!==id);loadPh('ph',ve.photos,true)}
 async function showPh(id){try{const u=await pGet(id);const o=$('#ov');o.querySelector('img').src=u;o.style.display='flex'}catch(e){}}
 let BK=null;
+const vnum=s=>String(s).split('.').map(n=>parseInt(n,10)||0);
+function vgt(a,b){const x=vnum(a),y=vnum(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false}
+async function chkUpd(){
+ const b=$('#upd');b.innerHTML='<p class="mut" style="margin:0">Prüfe …</p>';
+ if(!navigator.onLine){b.innerHTML='<p class="mut" style="margin:0">Kein Netz. Prüfe es mit Internet noch einmal.</p>';return}
+ try{
+  const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});
+  if(!r.ok)throw new Error('http');
+  const d=await r.json();
+  if(!d||!d.version)throw new Error('format');
+  if(vgt(d.version,APP_VERSION)){
+   const li=(d.aenderungen||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+   b.innerHTML=`<p style="margin:0 0 4px"><b>Neue Version ${esc(d.version)}</b>${d.datum?' vom '+dm(d.datum):''} ist verfügbar.</p>${li?'<p class="sub" style="margin:8px 0 4px">Neu:</p><ul class="pl">'+li+'</ul>':''}<p class="mut">Deine Daten bleiben erhalten.</p><div class="row"><button class="btn pri" onclick="applyUpd()">Jetzt laden</button><button class="btn" onclick="$('#upd').innerHTML=''">Später</button></div>`;
+  }else b.innerHTML=`<p style="margin:0">Du hast die neueste Version (${esc(APP_VERSION)}).</p>`;
+ }catch(e){b.innerHTML='<p class="mut" style="margin:0">Die Prüfung hat nicht geklappt. Prüfe dein Netz und versuche es noch einmal.</p>'}
+}
+async function applyUpd(){
+ const b=$('#upd');b.innerHTML='<p class="mut" style="margin:0">Lade die neue Version …</p>';
+ try{
+  if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}
+  if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+  location.reload();
+ }catch(e){b.innerHTML='<p class="mut" style="margin:0">Das Laden hat nicht geklappt. Schließe die App ganz und öffne sie mit Netz noch einmal.</p>'}
+}
 async function buildBk(){
  const photos={};
  for(const id of S.days.flatMap(d=>d.visits.flatMap(v=>v.photos||[]))){try{const u=await pGet(id);if(u)photos[id]=u}catch(e){}}
@@ -426,7 +451,9 @@ function vEinst(){
  <button class="btn pri wide" onclick="exportAll()">Sicherung speichern</button>
  <button class="btn wide" onclick="shareBk()">Sicherung teilen, z. B. in Google Drive</button>
  <label class="btn wide" style="display:flex;align-items:center;justify-content:center;font-size:1rem">Sicherung einlesen<input type="file" accept=".json,application/json" style="display:none" onchange="pickBk(this)"></label>
- <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>`;
+ <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>
+ <h2>Updates</h2><section class="card"><p class="mut" style="margin-top:0">Installierte Version: <b>${APP_VERSION}</b></p>
+ <button class="btn wide" onclick="chkUpd()">Auf Updates prüfen</button><div id="upd"></div></section>`;
 }
 
 /* Stundenzettel */

@@ -1,0 +1,21 @@
+# Zeiterfassung (installierbare Offline-App)
+
+Eine Datei-App ohne Build-Schritt. Veröffentlicht über GitHub Pages aus dem Branch `main`.
+
+## Dateien
+- `index.html`: die ganze App (HTML, CSS, JavaScript). Daten liegen im Browser (localStorage, Fotos in IndexedDB).
+- `sw.js`: Service Worker für den Offline-Betrieb. Erst aus dem Speicher, im Hintergrund erneuern.
+- `manifest.webmanifest`, `icon-*.png`: Installation als App.
+- `version.json`: Quelle für die Update-Prüfung in den Optionen.
+
+## Neue Version veröffentlichen (immer alle drei zusammen)
+1. `APP_VERSION` in `index.html` erhöhen.
+2. `version.json`: `version`, `datum` und `aenderungen` (kurze Sätze auf Deutsch, für den Nutzer) anpassen. Die Version muss zu `APP_VERSION` passen.
+3. `CACHE` in `sw.js` hochzählen, wenn sich Dateien der App ändern.
+Danach nach `main` pushen. GitHub braucht 1 bis 2 Minuten, die Prüfung sieht die neue Version bis zu 10 Minuten später.
+
+## Regeln
+- Keine persönlichen Daten ins Repository (es ist öffentlich). Nutzerdaten bleiben auf dem Gerät.
+- Bestehende Daten dürfen durch Updates nie verloren gehen. Ändert sich das Datenformat, beim Laden migrieren.
+- Alles auf Deutsch, bedienbar mit einer Hand auf dem Handy, Texte in einfacher Sprache.
+- Vor dem Veröffentlichen testen: Syntax prüfen, im Browser durchspielen, auch offline.
