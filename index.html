@@ -11,45 +11,55 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#EEF1F4;--sf:#fff;--ink:#14202E;--mut:#5B6877;--line:#D5DBE2;--ac:#1B4B8F;--on:#fff;--sig:#F2B705;--bad:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1620;--sf:#18222E;--ink:#E8EDF2;--mut:#93A1B0;--line:#2A3646;--ac:#6FA3E8;--on:#0F1620;--bad:#F2877F;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0F1620;--sf:#18222E;--ink:#E8EDF2;--mut:#93A1B0;--line:#2A3646;--ac:#6FA3E8;--on:#0F1620;--bad:#F2877F;color-scheme:dark}
+:root{--bg:#07101a;--sf:#0f1b2b;--ink:#E8EDF2;--mut:#93A1B0;--line:#1f3752;--ac:#5db4ff;--on:#fff;--sig:#F2B705;--bad:#ff8d84;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 14px 96px}
+body{margin:0;background:radial-gradient(120% 45% at 50% 0%,#12243a 0%,#0a1420 55%,#07101a 100%) fixed #07101a;color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 14px 120px}
 main{max-width:560px;margin:0 auto}
-h1{font-size:1.5rem;margin:18px 0 12px;display:flex;align-items:center;gap:10px}
-h1::before{content:"";width:6px;height:1.4em;background:var(--sig);border-radius:2px}
+h1{font-size:1.5rem;font-weight:800;margin:18px 0 12px;display:flex;align-items:center;gap:10px}
+h1::before{content:"";width:6px;height:1.4em;background:var(--sig);border-radius:3px;box-shadow:0 0 10px rgba(242,183,5,.6)}
 h2{font-size:1.05rem;margin:18px 0 8px}
-.card{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
-.run{border-left:6px solid var(--sig)}
+.card{background:linear-gradient(135deg,#142234,#0c1623);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.run{border-color:#2f6aa8;box-shadow:0 0 18px rgba(60,160,255,.25)}
 .lbl{margin:0;color:var(--mut);font-size:.9rem}
-.big{margin:2px 0;font-size:2.2rem;font-weight:700;letter-spacing:-.5px}
+.big{margin:2px 0;font-size:2.2rem;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 18px rgba(80,170,255,.45)}
 .mut{color:var(--mut);margin:2px 0}
 label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:10px}
 input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 textarea{min-height:76px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
-.btn{min-height:46px;padding:0 16px;font:inherit;font-weight:600;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.btn{min-height:46px;padding:0 16px;font:inherit;font-weight:600;color:var(--ink);background:var(--sf);border:1px solid #2b5079;border-radius:12px;cursor:pointer}
+.btn.pri{background:linear-gradient(180deg,#4aa8ff,#1f6fd1);border-color:#6bbcff;color:#fff;box-shadow:0 0 20px rgba(60,160,255,.4)}
 .btn.xl{min-height:64px;font-size:1.15rem}
 .btn.bad{color:var(--bad)}
 .btn:disabled{opacity:.5}
 .wide{width:100%;margin-bottom:8px}
-.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(135deg,#142234,#0c1623);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
 .item b{display:block}
 .item span{display:block;color:var(--mut);font-size:.9rem}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
 .chip{min-height:40px;padding:0 12px;font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:20px;cursor:pointer}
-.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.chip.on{background:#1f6fd1;border-color:#6bbcff;color:#fff;box-shadow:0 0 12px rgba(60,160,255,.5)}
 .li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
 .li:last-child{border-bottom:0}
 .li>span{flex:1}
 .li .btn{min-height:40px;padding:0 12px}
-nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--sf);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1 0 auto;padding:0 8px;min-height:48px;font:inherit;font-size:.72rem;font-weight:600;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
-nav button.on{color:var(--ac);border-bottom-color:var(--sig)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;align-items:flex-start;min-height:78px;background:#0b1522;border-top:1px solid #1f3752;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px))}
+nav .ni{flex:1;min-width:0;background:none;border:0;font:inherit;font-size:.64rem;padding-left:2px;padding-right:2px;font-weight:600;line-height:1.15;color:#7f90a3;padding:3px 0 0;position:relative;cursor:pointer}
+nav .ni svg{display:block;margin:0 auto 3px;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav .ni.on{color:#5db4ff}
+nav .ni.on::before{content:"";position:absolute;top:-9px;left:25%;right:25%;height:3px;border-radius:2px;background:var(--sig);box-shadow:0 0 8px rgba(242,183,5,.7)}
+nav .fab{flex:1;min-width:0;position:relative;height:62px;padding:0;background:none;border:0;font:inherit;font-size:.64rem;font-weight:700;line-height:1.15;color:#cfe6ff;cursor:pointer}
+nav .fb{position:absolute;left:50%;top:-34px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:linear-gradient(180deg,#4aa8ff,#1f6fd1);border:3px solid #0b1522;box-shadow:0 0 24px rgba(60,160,255,.7);display:flex;align-items:center;justify-content:center}
+nav .fb svg{width:30px;height:30px;fill:#fff}
+nav .fl{position:absolute;left:0;right:0;top:34px}
+.back{display:inline-flex;align-items:center;min-height:40px;margin:6px 0 0;padding:0;font:inherit;font-weight:700;font-size:.95rem;color:var(--ac);background:none;border:0;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;min-height:104px;padding:12px;font:inherit;text-align:left;color:var(--ink);background:linear-gradient(135deg,#142234,#0c1623);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.tile svg{width:32px;height:32px;fill:none;stroke:#5db4ff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px rgba(60,160,255,.7))}
+.tile b{font-size:.98rem}
+.tile small{display:block;color:var(--mut);font-size:.76rem;font-weight:400;margin-top:1px}
 .day{padding:10px 0;border-bottom:1px solid var(--line)}
 .dh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .vis{margin:6px 0 0 10px;padding-left:10px;border-left:3px solid var(--sig);font-size:.9rem}
@@ -78,7 +88,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .wh{text-align:center;font-size:.78rem;color:var(--mut);padding:2px 0}
 .cd{min-height:44px;padding:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}
 .cd.we{color:var(--mut)}
-.cd.w{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.cd.w{background:#1f6fd1;border-color:#6bbcff;color:#fff;font-weight:600;box-shadow:0 0 10px rgba(60,160,255,.5)}
 .cd.a{background:var(--sig);border-color:var(--sig);color:#14202E;font-weight:600}
 .cd.t{text-decoration:underline;text-underline-offset:3px}
 .cd.s,.cd:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
@@ -89,7 +99,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .sub{margin:16px 0 6px;font-size:.88rem;font-weight:600;color:var(--mut)}
 .pl{margin:0;padding-left:20px}
 @media print{th,td{border-color:#999}}
-@media print{nav,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:0;padding:0}.day,.vis{border-color:#999}}
+@media print{:root{--ink:#000;--mut:#444;--line:#999;--bg:#fff;--sf:#fff;--ac:#000;--bad:#000}nav,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card{background:none;border:0;padding:0;box-shadow:none}.big{color:#000;text-shadow:none}.day,.vis{border-color:#999}}
 
 #intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 38%,#12243a 0%,#0a1420 45%,#04090f 100%);color:#fff;overflow:hidden}
 #intro .gl{position:absolute;left:50%;top:40%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;background:radial-gradient(circle,rgba(46,160,255,.55) 0%,rgba(30,110,230,.22) 30%,transparent 62%);opacity:0;animation:ig 1.6s ease-out .1s forwards}
@@ -110,7 +120,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 @keyframes ia{to{opacity:0;transform:scale(1.04)}}
 @media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
 
-.abbtn{position:absolute;top:14px;right:14px;z-index:5;min-height:36px;padding:0 12px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ac);background:var(--sf);border:1px solid var(--line);border-radius:18px;cursor:pointer}
+.abbtn{position:absolute;top:14px;right:14px;z-index:5;min-height:36px;padding:0 12px;font:inherit;font-size:.8rem;font-weight:700;color:var(--ac);background:#0f1b2b;border:1px solid #24466b;border-radius:18px;cursor:pointer}
 #ab{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;overscroll-behavior:contain;color:#e8edf2;background:radial-gradient(120% 40% at 50% 0%,#12243a 0%,#0a1420 55%,#050B12 100%) #050B12;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #ab .pg{max-width:560px;margin:0 auto;padding:0 16px calc(40px + env(safe-area-inset-bottom,0px));position:relative}
 #ab .x{position:sticky;top:0;z-index:3;display:flex;justify-content:flex-end;padding:calc(10px + env(safe-area-inset-top,0px)) 0 0}
@@ -154,14 +164,12 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <div id="intro"><div class="gl"></div><div class="lw"><img src="logo-start.png" alt="ATWork"><div class="sh"></div></div><div class="sl">Zeiterfassung für das Handwerk</div><div class="ln"></div><div class="nm">Entwickelt von <b>Christopher Schwarz</b></div><div class="hn">Tippen zum Überspringen</div></div>
 <script>(function(){var e=document.getElementById('intro'),done=false,seen=false;try{seen=sessionStorage.getItem('atwork-intro')==='1';sessionStorage.setItem('atwork-intro','1')}catch(x){}if(seen){e.remove();return}function weg(){if(done)return;done=true;e.classList.add('aus');setTimeout(function(){e.remove()},480)}e.addEventListener('click',weg);setTimeout(weg,2600);window.__introWeg=weg})();</script>
 <main id="app"></main>
-<nav>
-<button data-t="heute" onclick="go('heute')">Heute</button>
-<button data-t="kunden" onclick="kd='';go('kunden')">Kunden</button>
-<button data-t="arbeiten" onclick="go('arbeiten')">Arbeiten</button>
-<button data-t="zettel" onclick="go('zettel')">Zettel</button>
-<button data-t="mat" onclick="go('mat')">Material</button>
-<button data-t="ue" onclick="go('ue')">Überstunden</button>
-<button data-t="einst" onclick="go('einst')">Optionen</button>
+<nav class="noprint">
+<button class="ni" data-t="heute" onclick="go('heute')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Heute</button>
+<button class="ni" data-t="kunden" onclick="kd='';go('kunden')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/></svg>Kunden</button>
+<button class="fab" onclick="fab()"><span class="fb"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span><span class="fl">Beim Kunden</span></button>
+<button class="ni" data-t="zettel" onclick="go('zettel')"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Stunden&shy;zettel</button>
+<button class="ni" data-t="mehr" onclick="go('mehr')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr</button>
 </nav>
 <button class="abbtn noprint" onclick="openAb()">Über ATWork</button>
 <div id="ab" role="dialog" aria-label="Über ATWork"><div class="pg"><div class="x"><button onclick="closeAb()">Schließen</button></div>
@@ -170,7 +178,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <div class="box"><span class="rec"></span>Arbeitstag läuft seit 09:00<div class="tm" id="ab-tm">02:14:37</div></div>
 <div class="box" style="display:flex;justify-content:space-between"><span>Beim Kunden heute</span><b style="color:#E8EDF2" id="ab-kh">1:05 h</b></div>
 <div class="bt">Beim Kunden</div><div class="bt b2">Arbeitstag beenden</div>
-<div class="pn"><span class="on">Heute</span><span>Kunden</span><span>Arbeiten</span><span>Zettel</span><span>Material</span><span>Überst.</span><span>Optionen</span></div></div>
+<div class="pn"><span class="on">Heute</span><span>Kunden</span><span>Beim Kunden</span><span>Stundenzettel</span><span>Mehr</span></div></div>
 <div class="hd">Das kann ATWork</div>
 <div class="ft" style="--d:0.0s"><svg viewBox="0 0 48 48" class="ic"><circle cx="24" cy="28" r="14"/><path d="M24 28V19M20 8h8M24 8v6M38 14l3-3"/></svg><div><div class="t">Zeiterfassung</div><div class="d">Arbeitstag starten, und die Zeit läuft. Die Stunden beim Kunden siehst du sofort.</div></div></div><div class="ft" style="--d:0.06s"><svg viewBox="0 0 48 48" class="ic"><circle cx="18" cy="17" r="7"/><path d="M5 40c0-8 6-13 13-13s13 5 13 13"/><circle cx="35" cy="19" r="5.5"/><path d="M34 28c6 0 9 4 9 10"/></svg><div><div class="t">Kunden</div><div class="d">Adresse, Telefon, Merkzettel und Fotos. Und wann du bei wem warst.</div></div></div><div class="ft" style="--d:0.12s"><svg viewBox="0 0 48 48" class="ic"><path d="M24 6l15 8v16l-15 8-15-8V14z"/><path d="M9 14l15 8 15-8M24 22v16"/></svg><div><div class="t">Arbeiten und Material</div><div class="d">Einmal speichern, bei jedem Kunden wieder abrufen. Stückzahl und Material als Tabelle.</div></div></div><div class="ft" style="--d:0.18s"><svg viewBox="0 0 48 48" class="ic"><path d="M12 5h17l8 8v30H12z"/><path d="M29 5v8h8M18 22h14M18 29h14M18 36h8"/></svg><div><div class="t">Stundenzettel</div><div class="d">Jeden Monat fertig, mit Stunden und Lohn. Als Text kopieren und weitergeben.</div></div></div><div class="ft" style="--d:0.24s"><svg viewBox="0 0 48 48" class="ic"><path d="M6 36l10-12 8 7 12-18"/><path d="M28 13h8v8"/></svg><div><div class="t">Überstunden</div><div class="d">Nur für dich, nie auf dem Zettel. Ein Arbeitstag hat 8,75 Stunden, Minusstunden zählen mit.</div></div></div><div class="ft" style="--d:0.3s"><svg viewBox="0 0 48 48" class="ic"><rect x="6" y="10" width="36" height="32" rx="4"/><path d="M6 20h36M16 5v9M32 5v9M15 29h4M23 29h4M31 29h4M15 36h4M23 36h4"/></svg><div><div class="t">Kalender und Abwesenheit</div><div class="d">Tag antippen, alles sehen. Urlaub, Krank, Feiertag und Überstundenabbau eintragen.</div></div></div><div class="ft" style="--d:0.36s"><svg viewBox="0 0 48 48" class="ic"><path d="M8 30a10 10 0 0 1 3-19 14 14 0 0 1 27 4 8 8 0 0 1 1 15z"/><path d="M18 33l5 5 9-11"/></svg><div><div class="t">Offline und sicher</div><div class="d">Läuft ohne Netz. Deine Daten bleiben auf deinem Handy, mit Sicherung als Datei.</div></div></div>
 <div class="fo"><b>ATWork – entwickelt aus der Praxis, für die Praxis.</b><span>Für den Elektro-Alltag. Einfach und schnell.</span><span class="nm">Entwickelt von <i>Christopher Schwarz</i></span><span id="ab-v" style="margin-top:8px;font-size:.75rem"></span></div>
@@ -180,7 +188,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.2.2';
+const APP_VERSION='1.3.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -201,7 +209,12 @@ const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
-function go(t){T=t;ve=null;de=null;ab=null;dv=null;render()}
+function go(t){T=t;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0)}
+function fab(){
+ const d=openDay();
+ if(!d||d.visits.some(v=>!v.to)){go('heute');return}
+ go('heute');startVisit();window.scrollTo(0,0);
+}
 
 /* Heute */
 function vHeute(){
@@ -215,7 +228,7 @@ function vHeute(){
  <button class="btn pri wide" onclick="setup()">Speichern</button></section>`;
  const d=openDay();let h='<h1>ATWork</h1>';
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
- if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('einst')">Zur Sicherung</button></section>`;
+ if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
  if(!d){
   h+=`<section class="card"><label>Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><button class="btn pri xl wide" onclick="startDay()">Arbeitstag starten</button></section>
   `;
@@ -435,9 +448,10 @@ function vAbs(){
  <label>Art<select id="a-t">${Object.keys(AT).map(k=>`<option value="${k}">${AT[k]}</option>`).join('')}</select></label>
  <div class="row"><label>Von<input id="a-f" type="date" value="${td}"></label><label>Bis<input id="a-b" type="date" value="${td}"></label></div>
  <p class="mut" style="margin-top:0">Wochenenden werden übersprungen.</p>
- <div class="row"><button class="btn pri" onclick="saveAbs()">Speichern</button><button class="btn" onclick="ab=null;render()">Zurück</button></div></section>
+ <div class="row"><button class="btn pri" onclick="saveAbs()">Speichern</button><button class="btn" onclick="abBack()">Zurück</button></div></section>
  ${rs.length?'<h2>Eingetragen</h2>':''}${rs.map(a=>`<section class="card"><div class="li"><span><b>${AT[a.type]}</b><br>${dm(a.from)}${a.to!==a.from?' bis '+dm(a.to):''}</span><button class="btn bad" onclick="delAbs('${a.id}')">Löschen</button></div></section>`).join('')}`;
 }
+function abBack(){if(T==='abw')go('mehr');else{ab=null;render()}}
 function saveAbs(){const f=$('#a-f').value;if(!f)return;let b=$('#a-b').value||f;if(b<f)b=f;S.abs=S.abs||[];S.abs.push({id:uid(),from:f,to:b,type:$('#a-t').value});save();render()}
 function delAbs(id){S.abs=(S.abs||[]).filter(x=>x.id!==id);save();render()}
 function ciW(){S.ci=S.ci||{};return S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]})}
@@ -533,16 +547,36 @@ function vEinst(){
  <label>Stundenlohn (€)<input inputmode="decimal" value="${String(S.rate).replace('.',',')}" onchange="S.rate=pn(this.value);save()"></label>
  <label>Standard-Pause (Minuten)<input inputmode="numeric" value="${S.pause}" onchange="S.pause=pn(this.value);save()"></label>
  <label>Name auf dem Stundenzettel<input value="${esc(S.name)}" oninput="S.name=this.value;save()"></label>
- <p class="mut">Ein geänderter Stundenlohn gilt nur für neue Arbeitstage. Alte Tage behalten ihren Lohn.</p></section>
- <h2>Materialien</h2><section class="card"><label>Neues Material<input id="m-n" placeholder="z. B. PVC-Rohr M16"></label><button class="btn pri wide" onclick="addM()">Material speichern</button></section>
- <section class="card">${S.mats.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delM(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>
- <h2>Datensicherung</h2><section class="card"><p class="mut" style="margin-top:0">Letzte Sicherung: ${S.lastBackup?dm(S.lastBackup.slice(0,10)):'noch keine'}. Die Datei enthält alle Tage, Kunden, Materialien und Fotos.</p>
+ <p class="mut">Ein geänderter Stundenlohn gilt nur für neue Arbeitstage. Alte Tage behalten ihren Lohn.</p></section>`;
+}
+function vSich(){
+ return `<h1>Sicherung</h1><section class="card"><p class="mut" style="margin-top:0">Letzte Sicherung: ${S.lastBackup?dm(S.lastBackup.slice(0,10)):'noch keine'}. Die Datei enthält alle Tage, Kunden, Materialien und Fotos.</p>
  <button class="btn pri wide" onclick="exportAll()">Sicherung speichern</button>
  <button class="btn wide" onclick="shareBk()">Sicherung teilen, z. B. in Google Drive</button>
  <label class="btn wide" style="display:flex;align-items:center;justify-content:center;font-size:1rem">Sicherung einlesen<input type="file" accept=".json,application/json" style="display:none" onchange="pickBk(this)"></label>
- <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>
- <h2>Updates</h2><section class="card"><p class="mut" style="margin-top:0">Installierte Version: <b>${APP_VERSION}</b></p>
- <button class="btn wide" onclick="chkUpd()">Auf Updates prüfen</button><div id="upd"></div></section>`;
+ <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>`;
+}
+function vUpd(){
+ return `<h1>Updates</h1><section class="card"><p class="mut" style="margin-top:0">Installierte Version: <b>${APP_VERSION}</b></p>
+ <button class="btn pri wide" onclick="chkUpd()">Auf Updates prüfen</button><div id="upd"></div></section>`;
+}
+function matMaster(){
+ return `<h2>Meine Materialien</h2><section class="card"><label>Neues Material<input id="m-n" placeholder="z. B. PVC-Rohr M16"></label><button class="btn pri wide" onclick="addM()">Material speichern</button></section>
+ <section class="card">${S.mats.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delM(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
+}
+const NI={
+ arb:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>',
+ mat:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/>',
+ ue:'<path d="M3 17l6-7 4 4 8-10"/><path d="M15 4h6v6"/>',
+ abw:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+ sich:'<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>',
+ opt:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+ upd:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.2-2.2A5 5 0 0 0 7 12M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.2 2.2A5 5 0 0 0 17 12"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
+};
+function vMehr(){
+ const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung','speichern, einlesen',"go('sich')"],['opt','Optionen','Lohn, Pause, Name',"go('einst')"],['upd','Updates','Version prüfen',"go('upd')"],['info','Über ATWork','Vorstellung','openAb()']];
+ return `<h1>Mehr</h1><div class="grid">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('')}</div>`;
 }
 
 /* Stundenzettel */
@@ -593,13 +627,13 @@ function matText(c){return 'Materialliste '+c+(mz==='month'?' ('+zm.split('-').r
 function vMat(){
  const ns=[...new Set(S.days.flatMap(d=>d.visits.map(v=>v.customer)))].sort((a,b)=>a.localeCompare(b,'de'));
  if(!ns.includes(mk))mk=ns[0]||'';
- if(!ns.length)return '<h1>Materialliste</h1><section class="card"><p class="mut" style="margin:0">Sobald du bei einem Kunden Material einträgst, erscheint hier die Liste pro Kunde.</p></section>';
+ if(!ns.length)return '<h1>Materialliste</h1><section class="card"><p class="mut" style="margin:0">Sobald du bei einem Kunden Material einträgst, erscheint hier die Liste pro Kunde.</p></section>'+matMaster();
  const rows=matAgg(mk,mz);
  return `<h1>Materialliste</h1><section class="card noprint"><label>Kunde<select onchange="mk=this.value;render()">${ns.map(n=>`<option ${n===mk?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
  <label>Zeitraum<select onchange="mz=this.value;render()"><option value="all" ${mz==='all'?'selected':''}>Alle Termine</option><option value="month" ${mz==='month'?'selected':''}>Nur Monat ${zm.split('-').reverse().join('/')}</option></select></label></section>
  <section class="card"><h2 style="margin-top:0">Materialliste ${esc(mk)}</h2>${rows.length?`<table><tr><th>Menge</th><th>Material</th></tr>${rows.map(r=>`<tr><td>${esc(mq(r))}</td><td>${esc(r.n)}</td></tr>`).join('')}</table>`:'<p class="mut">Kein Material für diese Auswahl.</p>'}</section>
  <div class="row noprint"><button class="btn pri" onclick="cpM()">Text kopieren</button></div>
- <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(matText(mk))}</textarea></details>`;
+ <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(matText(mk))}</textarea></details>${matMaster()}`;
 }
 async function cpM(){try{await navigator.clipboard.writeText(matText(mk))}catch(e){$('#dt').open=true;$('#tx').select()}}
 function vUeber(){
@@ -633,8 +667,11 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- $('#app').innerHTML={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,ue:vUeber,kunden:vKd,einst:vEinst}[T]();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===T));
+ const SUB=['arbeiten','mat','ue','abw','sich','einst','upd'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
+ $('#app').innerHTML=(SUB.includes(T)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
+ const nt=SUB.includes(T)?'mehr':T;
+ document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
  if(ve){loadPh('ph',ve.photos,true);showTd()}
  if(T==='heute'&&!ve&&!de&&!ab&&dv)S.days.filter(d=>d.date===dv).forEach(d=>d.visits.forEach(v=>{if((v.photos||[]).length)loadPh('cp-'+v.id,v.photos,false)}));
  if(T==='kunden'&&kd){const ids=(custData()[kd]||[]).flatMap(x=>x.v.photos||[]);if(ids.length)loadPh('kph',ids,false)}

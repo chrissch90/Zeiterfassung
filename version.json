@@ -1,7 +1,10 @@
 {
- "version": "1.2.2",
+ "version": "1.3.0",
  "datum": "2026-12-17",
  "aenderungen": [
-  "Das Startbild erscheint nur noch, wenn die App neu geöffnet wird, nicht nach einem Update oder aus dem Hintergrund"
+  "Neu: Dunkles ATWork-Design in der ganzen App",
+  "Neu: Unten nur noch Heute, Kunden, Stundenzettel und Mehr, dazu der runde Knopf „Beim Kunden“",
+  "Neu: Unter „Mehr“ liegen Arbeiten, Material, Überstunden, Abwesenheit, Sicherung, Optionen und Updates",
+  "Neu: Eigene Seiten für Sicherung und Updates"
  ]
 }
