@@ -2,10 +2,10 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<title>Zeiterfassung</title>
+<title>ATWork</title>
 <meta name="description" content="Zeiterfassung für Elektriker-Arbeiten">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#1B4B8F">
+<meta name="theme-color" content="#0B1320">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -90,9 +90,31 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .pl{margin:0;padding-left:20px}
 @media print{th,td{border-color:#999}}
 @media print{nav,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:0;padding:0}.day,.vis{border-color:#999}}
+
+#intro{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(120% 80% at 50% 38%,#12243a 0%,#0a1420 45%,#04090f 100%);color:#fff;overflow:hidden}
+#intro .gl{position:absolute;left:50%;top:40%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;border-radius:50%;background:radial-gradient(circle,rgba(46,160,255,.55) 0%,rgba(30,110,230,.22) 30%,transparent 62%);opacity:0;animation:ig 1.6s ease-out .1s forwards}
+#intro .lw{position:relative;width:min(88vw,520px);animation:ip .9s cubic-bezier(.2,.8,.2,1) .15s both}
+#intro .lw img{display:block;width:100%;height:auto}
+#intro .sh{position:absolute;inset:0;-webkit-mask:url(logo-start.png) center/100% 100% no-repeat;mask:url(logo-start.png) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(120,190,255,.38) 50%,transparent 65%);background-size:300% 100%;background-position:130% 0;mix-blend-mode:screen;animation:is .9s ease-in-out .85s forwards}
+#intro .sl{margin-top:2.2vh;font-size:clamp(14px,4.2vw,20px);letter-spacing:.04em;color:#9fc4ee;opacity:0;animation:iu .6s ease-out 1.15s forwards}
+#intro .ln{width:0;height:2px;margin:2.4vh 0 2vh;background:linear-gradient(90deg,transparent,#3aa0ff,transparent);animation:il .7s ease-out 1.25s forwards}
+#intro .nm{font-size:clamp(13px,3.7vw,17px);color:#c9d8ea;font-style:italic;opacity:0;animation:iu .6s ease-out 1.55s forwards}
+#intro .nm b{font-weight:600;color:#fff}
+#intro .hn{position:absolute;bottom:calc(3vh + env(safe-area-inset-bottom,0px));font-size:12px;color:#5f7a96;opacity:0;animation:iu .5s ease-out 1.8s forwards}
+#intro.aus{animation:ia .45s ease-in forwards;pointer-events:none}
+@keyframes ig{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:.35;transform:scale(1)}}
+@keyframes ip{0%{opacity:0;transform:scale(.88)}100%{opacity:1;transform:scale(1)}}
+@keyframes is{to{background-position:-30% 0}}
+@keyframes iu{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes il{to{width:56%}}
+@keyframes ia{to{opacity:0;transform:scale(1.04)}}
+@media (prefers-reduced-motion:reduce){#intro *{animation-duration:.01s!important;animation-delay:0s!important}}
+.poster{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:10px}
 </style>
 </head>
 <body>
+<div id="intro"><div class="gl"></div><div class="lw"><img src="logo-start.png" alt="ATWork"><div class="sh"></div></div><div class="sl">Zeiterfassung für das Handwerk</div><div class="ln"></div><div class="nm">Entwickelt von <b>Christopher Schwarz</b></div><div class="hn">Tippen zum Überspringen</div></div>
+<script>(function(){var e=document.getElementById('intro'),done=false;function weg(){if(done)return;done=true;e.classList.add('aus');setTimeout(function(){e.remove()},480)}e.addEventListener('click',weg);setTimeout(weg,2600);window.__introWeg=weg})();</script>
 <main id="app"></main>
 <nav>
 <button data-t="heute" onclick="go('heute')">Heute</button>
@@ -108,7 +130,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.1.0';
+const APP_VERSION='1.2.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -141,7 +163,7 @@ function vHeute(){
  <label>Stundenlohn (€)<input id="i-r" inputmode="decimal" placeholder="0,00"></label>
  <label>Dein Name für den Stundenzettel<input id="i-n"></label>
  <button class="btn pri wide" onclick="setup()">Speichern</button></section>`;
- const d=openDay();let h='<h1>Zeiterfassung</h1>';
+ const d=openDay();let h='<h1>ATWork</h1>';
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
  if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('einst')">Zur Sicherung</button></section>`;
  if(!d){
@@ -452,6 +474,7 @@ function vEinst(){
  <button class="btn wide" onclick="shareBk()">Sicherung teilen, z. B. in Google Drive</button>
  <label class="btn wide" style="display:flex;align-items:center;justify-content:center;font-size:1rem">Sicherung einlesen<input type="file" accept=".json,application/json" style="display:none" onchange="pickBk(this)"></label>
  <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>
+ <h2>Über ATWork</h2><section class="card"><img class="poster" src="ueber-atwork.jpg" alt="ATWork – Die Handwerker-App für Elektriker" onclick="const o=$('#ov');o.querySelector('img').src=this.src;o.style.display='flex'"><p class="mut" style="margin:0">ATWork – entwickelt aus der Praxis, für die Praxis.<br>Entwickelt von Christopher Schwarz.</p></section>
  <h2>Updates</h2><section class="card"><p class="mut" style="margin-top:0">Installierte Version: <b>${APP_VERSION}</b></p>
  <button class="btn wide" onclick="chkUpd()">Auf Updates prüfen</button><div id="upd"></div></section>`;
 }

@@ -1,7 +1,7 @@
 // Zeiterfassung: Offline-Speicher der App-Dateien.
 // Bei einer neuen App-Version die Zahl bei CACHE erhöhen.
-const CACHE = 'zeiterfassung-v2';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
+const CACHE = 'zeiterfassung-v3';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'logo-start.png', 'ueber-atwork.jpg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -1,7 +1,9 @@
 {
- "version": "1.1.0",
+ "version": "1.2.0",
  "datum": "2026-12-17",
  "aenderungen": [
-  "Neu: In den Optionen auf Updates prüfen und die neue Version laden"
+  "Neu: Name und Symbol ATWork",
+  "Neu: Startbild beim Öffnen der App (Tippen überspringt es)",
+  "Neu: In den Optionen die Seite „Über ATWork\""
  ]
 }

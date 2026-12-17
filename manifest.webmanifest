@@ -1,13 +1,13 @@
 {
- "name": "Zeiterfassung",
- "short_name": "Zeit",
- "description": "Zeiterfassung für Elektriker-Arbeiten",
+ "name": "ATWork Zeiterfassung",
+ "short_name": "ATWork",
+ "description": "ATWork – Zeiterfassung für das Handwerk",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#EEF1F4",
- "theme_color": "#1B4B8F",
+ "background_color": "#0A1420",
+ "theme_color": "#0B1320",
  "lang": "de",
  "icons": [
   {
