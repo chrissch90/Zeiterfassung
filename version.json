@@ -1,8 +1,7 @@
 {
- "version": "1.2.1",
+ "version": "1.2.2",
  "datum": "2026-12-17",
  "aenderungen": [
-  "Neu: Oben rechts der Knopf „Über ATWork\" mit bewegter Vorstellungsseite",
-  "Das alte Plakat in den Optionen ist weggefallen"
+  "Das Startbild erscheint nur noch, wenn die App neu geöffnet wird, nicht nach einem Update oder aus dem Hintergrund"
  ]
 }
