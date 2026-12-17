@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Zeiterfassung</title>
+<meta name="description" content="Zeiterfassung für Elektriker-Arbeiten">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B4B8F">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#EEF1F4;--sf:#fff;--ink:#14202E;--mut:#5B6877;--line:#D5DBE2;--ac:#1B4B8F;--on:#fff;--sig:#F2B705;--bad:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1620;--sf:#18222E;--ink:#E8EDF2;--mut:#93A1B0;--line:#2A3646;--ac:#6FA3E8;--on:#0F1620;--bad:#F2877F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1620;--sf:#18222E;--ink:#E8EDF2;--mut:#93A1B0;--line:#2A3646;--ac:#6FA3E8;--on:#0F1620;--bad:#F2877F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Avenir Next","Segoe UI",system-ui,sans-serif;padding:0 14px 96px}
+main{max-width:560px;margin:0 auto}
+h1{font-size:1.5rem;margin:18px 0 12px;display:flex;align-items:center;gap:10px}
+h1::before{content:"";width:6px;height:1.4em;background:var(--sig);border-radius:2px}
+h2{font-size:1.05rem;margin:18px 0 8px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.run{border-left:6px solid var(--sig)}
+.lbl{margin:0;color:var(--mut);font-size:.9rem}
+.big{margin:2px 0;font-size:2.2rem;font-weight:700;letter-spacing:-.5px}
+.mut{color:var(--mut);margin:2px 0}
+label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:10px}
+input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+textarea{min-height:76px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>*{flex:1}
+.btn{min-height:46px;padding:0 16px;font:inherit;font-weight:600;color:var(--ink);background:var(--sf);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.btn.xl{min-height:64px;font-size:1.15rem}
+.btn.bad{color:var(--bad)}
+.btn:disabled{opacity:.5}
+.wide{width:100%;margin-bottom:8px}
+.item{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--sf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.item b{display:block}
+.item span{display:block;color:var(--mut);font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.chip{min-height:40px;padding:0 12px;font:inherit;font-size:.92rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:20px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:var(--on)}
+.li{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li>span{flex:1}
+.li .btn{min-height:40px;padding:0 12px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--sf);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1 0 auto;padding:0 8px;min-height:48px;font:inherit;font-size:.72rem;font-weight:600;color:var(--mut);background:none;border:0;border-bottom:3px solid transparent;cursor:pointer}
+nav button.on{color:var(--ac);border-bottom-color:var(--sig)}
+.day{padding:10px 0;border-bottom:1px solid var(--line)}
+.dh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.vis{margin:6px 0 0 10px;padding-left:10px;border-left:3px solid var(--sig);font-size:.9rem}
+.tot{display:flex;justify-content:space-between;font-weight:700;padding-top:10px}
+.mt{border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mrow{display:grid;grid-template-columns:92px 1fr 44px;align-items:stretch}
+.mrow input{margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;min-height:44px}
+.mrow input+input{border-left:1px solid var(--line)}
+.mrow .btn{min-height:44px;padding:0;border:0;border-bottom:1px solid var(--line);border-left:1px solid var(--line);border-radius:0}
+.mh span{padding:6px 10px;font-size:.8rem;color:var(--mut);background:var(--bg);border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--mut);font-weight:600}
+th:first-child,td:first-child{width:96px;border-right:1px solid var(--line);white-space:nowrap}
+.th{position:relative;width:84px;height:84px}
+.th img{width:100%;height:100%;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer}
+.th button{position:absolute;top:3px;right:3px;width:28px;height:28px;padding:0;border:0;border-radius:14px;background:rgba(0,0,0,.65);color:#fff;font-size:1rem;cursor:pointer}
+.ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);align-items:center;justify-content:center}
+.ov img{max-width:100%;max-height:100%}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
+.cal{padding:12px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.ch b{flex:1;text-align:center}
+.ch .btn{min-height:44px;min-width:48px;padding:0 12px;font-size:1.2rem}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wh{text-align:center;font-size:.78rem;color:var(--mut);padding:2px 0}
+.cd{min-height:44px;padding:0;font:inherit;font-size:.95rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.cd.we{color:var(--mut)}
+.cd.w{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:600}
+.cd.a{background:var(--sig);border-color:var(--sig);color:#14202E;font-weight:600}
+.cd.t{text-decoration:underline;text-underline-offset:3px}
+.cd.s,.cd:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
+.lg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin:10px 0 0}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.kv{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.kv span{color:var(--mut)}
+.sub{margin:16px 0 6px;font-size:.88rem;font-weight:600;color:var(--mut)}
+.pl{margin:0;padding-left:20px}
+@media print{th,td{border-color:#999}}
+@media print{nav,.noprint{display:none!important}body{background:#fff;color:#000;padding:0}.card{border:0;padding:0}.day,.vis{border-color:#999}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav>
+<button data-t="heute" onclick="go('heute')">Heute</button>
+<button data-t="kunden" onclick="kd='';go('kunden')">Kunden</button>
+<button data-t="arbeiten" onclick="go('arbeiten')">Arbeiten</button>
+<button data-t="zettel" onclick="go('zettel')">Zettel</button>
+<button data-t="mat" onclick="go('mat')">Material</button>
+<button data-t="ue" onclick="go('ue')">Überstunden</button>
+<button data-t="einst" onclick="go('einst')">Optionen</button>
+</nav>
+<div id="ov" class="ov" style="display:none" onclick="this.style.display='none'"><img alt=""></div>
+<datalist id="kl"></datalist>
+<datalist id="ml"></datalist>
+<script>
+const KEY='zeiterfassung-v2';
+let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
+let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
+const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const nf=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const eur=n=>nf.format(n)+' €';
+const dm=i=>i.split('-').reverse().join('.');
+const wd=i=>['So','Mo','Di','Mi','Do','Fr','Sa'][new Date(i+'T12:00:00').getDay()];
+const pn=v=>parseFloat(String(v).replace(',','.'))||0;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const mins=(a,b)=>{const x=a.split(':').map(Number),y=b.split(':').map(Number);let m=(y[0]*60+y[1])-(x[0]*60+x[1]);if(m<0)m+=1440;return m};
+const dh=d=>d.end?Math.max(mins(d.start,d.end)-(Number(d.pause)||0),0)/60:0;
+const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
+const openDay=()=>S.days.find(d=>!d.end);
+function go(t){T=t;ve=null;de=null;ab=null;dv=null;render()}
+
+/* Heute */
+function vHeute(){
+ if(ve)return vVisit();
+ if(de)return vDay();
+ if(ab)return vAbs();
+ if(dv)return vDayPage();
+ if(!S.rate)return `<h1>Einrichten</h1><section class="card"><p class="mut" style="margin-top:0">Das gibst du nur einmal ein. Später änderst du es unter Einstellungen.</p>
+ <label>Stundenlohn (€)<input id="i-r" inputmode="decimal" placeholder="0,00"></label>
+ <label>Dein Name für den Stundenzettel<input id="i-n"></label>
+ <button class="btn pri wide" onclick="setup()">Speichern</button></section>`;
+ const d=openDay();let h='<h1>Zeiterfassung</h1>';
+ const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
+ if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('einst')">Zur Sicherung</button></section>`;
+ if(!d){
+  h+=`<section class="card"><label>Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><button class="btn pri xl wide" onclick="startDay()">Arbeitstag starten</button></section>
+  `;
+ }else{
+  const ov=d.visits.find(v=>!v.to);
+  h+=`<section class="card run"><p class="lbl">Arbeitstag seit ${d.start} Uhr</p><p class="big" id="el">–</p><p class="mut" style="margin:0">Beim Kunden heute: <b id="ek">–</b></p></section>`;
+  if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b></p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="btn" onclick="editVisit('${d.id}','${ov.id}')">Bearbeiten</button></div></section>`;
+  else h+=`<button class="btn pri xl wide" onclick="startVisit()">Beim Kunden</button>`;
+  if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
+  h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`;
+ }
+ h+='<button class="btn wide" style="margin-top:8px" onclick="newDay()">Arbeitstag nachtragen</button><button class="btn wide" onclick="ab=true;render()">Abwesenheit eintragen</button>';
+ h+=calHtml();
+ return h;
+}
+const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+let cm=ymd(new Date()).slice(0,7),cd='',dv=null;
+function pickD(k){cd=k;dv=k;render();window.scrollTo(0,0)}
+function cmv(n){const p=cm.split('-').map(Number),d=new Date(p[0],p[1]-1+n,1);cm=d.getFullYear()+'-'+pad(d.getMonth()+1);cd='';render()}
+function calToday(){cd=ymd(new Date());cm=cd.slice(0,7);render()}
+function calHtml(){
+ const p=cm.split('-').map(Number),y=p[0],m=p[1];
+ const first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate();
+ const wk=new Set(S.days.map(d=>d.date)),ak=new Set(absList().map(a=>a.date)),td=ymd(new Date());
+ let c='';
+ for(let i=0;i<first;i++)c+='<span></span>';
+ for(let i=1;i<=n;i++){
+  const k=cm+'-'+pad(i),dw=(first+i-1)%7;
+  const cl=['cd',wk.has(k)?'w':ak.has(k)?'a':'',dw>4?'we':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
+  const lab=wd(k)+' '+dm(k)+(wk.has(k)?', gearbeitet':ak.has(k)?', Abwesenheit':'');
+  c+=`<button class="${cl}" aria-label="${lab}" aria-pressed="${k===cd}" onclick="pickD('${k}')">${i}</button>`;
+ }
+ return `<h2>Kalender</h2><section class="card cal"><div class="ch"><button class="btn" aria-label="Vorheriger Monat" onclick="cmv(-1)">&lsaquo;</button><b>${MN[m-1]} ${y}</b><button class="btn" aria-label="Nächster Monat" onclick="cmv(1)">&rsaquo;</button></div>
+ <div class="cg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="wh">${x}</span>`).join('')}${c}</div>
+ <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:var(--sig)"></i>Abwesenheit</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
+ <p class="mut" style="margin:10px 0 0">Tippe auf ein Datum, um den Tag zu sehen.</p></section>`;
+}
+function backCal(){dv=null;render();const e=document.querySelector('.cal');if(e)e.scrollIntoView({block:'center'})}
+function vDayPage(){
+ const k=dv;
+ const ds=S.days.filter(d=>d.date===k).sort((a,b)=>a.start.localeCompare(b.start));
+ const as=absList().filter(a=>a.date===k);
+ let h=`<h1>${wd(k)} ${dm(k)}</h1><button class="btn wide" onclick="backCal()">Zurück zum Kalender</button>`;
+ as.forEach(a=>{h+=`<section class="card"><p class="lbl">Abwesenheit</p><p style="margin:2px 0"><b>${AT[a.type]}</b></p></section>`});
+ if(!ds.length&&!as.length)h+='<section class="card"><p class="mut" style="margin:0">Kein Eintrag an diesem Tag.</p></section>';
+ ds.forEach(d=>{
+  d.visits.forEach(v=>{
+   h+=`<section class="card"><p class="lbl">Kunde</p><p style="margin:2px 0 8px;font-size:1.25rem"><b>${esc(v.customer)}</b></p>
+   <div class="kv"><span>Arbeitszeit</span><b>${v.from} bis ${v.to||'offen'}</b></div>
+   <div class="kv"><span>Stunden</span><b>${v.to?fmtMin(mins(v.from,v.to)):'läuft'}</b></div>`;
+   if((v.works||[]).length)h+=`<p class="sub">Erledigte Arbeiten</p><ul class="pl">${v.works.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;
+   if((v.mats||[]).length)h+=`<p class="sub">Material</p><table><tr><th>Menge</th><th>Material</th></tr>${v.mats.map(m=>`<tr><td>${esc(m.q||'–')}</td><td>${esc(m.n)}</td></tr>`).join('')}</table>`;
+   if(v.note)h+=`<p class="sub">Bemerkungen</p><p style="margin:0;white-space:pre-wrap">${esc(v.note)}</p>`;
+   if((v.photos||[]).length)h+=`<p class="sub">Fotos</p><div class="chips" id="cp-${v.id}"></div>`;
+   h+=`<button class="btn wide" style="margin:12px 0 0" onclick="editVisit('${d.id}','${v.id}')">Termin bearbeiten</button></section>`;
+  });
+  h+=`<section class="card"><p class="lbl">Arbeitstag</p>
+  <div class="kv"><span>Arbeitszeit</span><b>${d.start} bis ${d.end||'offen'}</b></div>
+  ${d.pause?`<div class="kv"><span>Pause</span><b>${d.pause} min</b></div>`:''}
+  <div class="kv"><span>Stunden</span><b>${d.end?fmtMin(Math.round(dh(d)*60)):'läuft'}</b></div>
+  ${d.end?`<button class="btn wide" style="margin:12px 0 0" onclick="editDay('${d.id}')">Arbeitstag bearbeiten</button>`:''}</section>`;
+ });
+ return h+`<button class="btn wide" onclick="newDay('${k}')">Arbeitstag für diesen Tag nachtragen</button>`;
+}
+function visItem(d,v,back){return `<button class="item" onclick="editVisit('${d.id}','${v.id}'${back?',1':''})"><b>${esc(v.customer)}</b><span>${v.from} bis ${v.to||'offen'}${v.to?', '+fmtMin(mins(v.from,v.to)):''}</span><span>${esc((v.works||[]).join(', '))}</span></button>`}
+function setup(){const r=pn($('#i-r').value);if(!r)return;S.rate=r;S.name=$('#i-n').value.trim();save();render()}
+function startDay(){const t=$('#s-t').value||hm(new Date());S.days.push({id:uid(),date:ymd(new Date()),start:t,end:'',pause:S.pause,rate:S.rate,visits:[]});save();render()}
+function newDay(dt){de={id:uid(),isNew:true,date:dt||ymd(new Date()),start:'06:30',end:'16:00',pause:S.pause,rate:S.rate,visits:[]};render()}
+function closeDay(){const d=openDay();de=Object.assign({},d,{end:hm(new Date()),closing:true});render()}
+function editDay(id){de=Object.assign({},S.days.find(x=>x.id===id));render()}
+
+/* Tag bearbeiten */
+function vDay(){
+ const ex=S.days.some(x=>x.id===de.id);
+ return `<h1>${de.closing?'Arbeitstag beenden':'Arbeitstag'}</h1><section class="card">
+ <label>Datum<input id="d-d" type="date" value="${de.date}"></label>
+ <div class="row"><label>Beginn<input id="d-s" type="time" value="${de.start}"></label><label>Ende<input id="d-e" type="time" value="${de.end}"></label></div>
+ <div class="row"><label>Pause (Minuten)<input id="d-p" inputmode="numeric" value="${de.pause}"></label><label>Stundenlohn (€)<input id="d-r" inputmode="decimal" value="${String(de.rate).replace('.',',')}"></label></div>
+ <div class="row"><button class="btn pri" onclick="saveDay()">Speichern</button><button class="btn" onclick="de=null;render()">Abbrechen</button></div>
+ ${ex&&!de.closing?'<button class="btn bad wide" style="margin-top:8px" onclick="delDay()">Tag löschen</button>':''}</section>
+ ${ex&&!de.closing?'<h2>Kundentermine</h2>'+de.visits.map(v=>visItem(de,v,1)).join('')+'<button class="btn wide" onclick="addVisitToDay()">Kundentermin hinzufügen</button>':''}`;
+}
+function readDay(){
+ const o={id:de.id,date:$('#d-d').value||de.date,start:$('#d-s').value||de.start,end:$('#d-e').value,pause:pn($('#d-p').value),rate:pn($('#d-r').value),visits:de.visits};
+ if(o.end)o.visits.forEach(v=>{if(!v.to)v.to=o.end});
+ return o;
+}
+function putDay(o){const i=S.days.findIndex(x=>x.id===o.id);if(i>=0)S.days[i]=o;else S.days.push(o);save()}
+function saveDay(){const o=readDay();putDay(o);cd=o.date;cm=o.date.slice(0,7);if(dv)dv=o.date;de=null;render()}
+function delDay(){const o=S.days.find(x=>x.id===de.id);if(o)o.visits.forEach(v=>(v.photos||[]).forEach(pDel));S.days=S.days.filter(x=>x.id!==de.id);save();de=null;render()}
+function addVisitToDay(){const o=readDay();putDay(o);ve={id:null,dayId:o.id,back:true,customer:'',from:o.start,to:'',mats:[],note:'',works:[]};de=null;render()}
+
+/* Kundentermin */
+function startVisit(){const d=openDay();ve={id:null,dayId:d.id,customer:'',from:hm(new Date()),to:'',mats:[],note:'',works:[]};render()}
+function endVisit(){const d=openDay(),v=d.visits.find(x=>!x.to);ve=Object.assign({},v,{dayId:d.id,to:hm(new Date()),works:[...(v.works||[])],mats:(v.mats||[]).map(m=>({...m}))});render()}
+function editVisit(did,vid,back){const v=S.days.find(x=>x.id===did).visits.find(x=>x.id===vid);ve=Object.assign({},v,{dayId:did,back:!!back,works:[...(v.works||[])],mats:(v.mats||[]).map(m=>({...m}))});de=null;render()}
+function chipsHtml(){
+ const all=[...S.tasks];ve.works.forEach(w=>{if(!all.includes(w))all.push(w)});
+ return all.map((w,i)=>`<button type="button" class="chip ${ve.works.includes(w)?'on':''}" onclick="tg(${i})">${esc(w)}</button>`).join('')||'<span class="mut">Noch keine Arbeiten gespeichert.</span>';
+}
+function tg(i){const all=[...S.tasks];ve.works.forEach(w=>{if(!all.includes(w))all.push(w)});const w=all[i];ve.works=ve.works.includes(w)?ve.works.filter(x=>x!==w):[...ve.works,w];$('#chips').innerHTML=chipsHtml()}
+function addW(){const v=$('#v-w').value.trim();if(!v)return;if(!S.tasks.includes(v))S.tasks.push(v);if(!ve.works.includes(v))ve.works.push(v);$('#v-w').value='';save();$('#chips').innerHTML=chipsHtml()}
+function vVisit(){ve.photos=[...(ve.photos||[])];
+ return `<h1>Beim Kunden</h1><section class="card">
+ <label>Kunde<input id="v-c" list="kl" value="${esc(ve.customer)}" placeholder="Name oder Ort" oninput="showTd()"></label><div id="td"></div>
+ <div class="row"><label>Ankunft<input id="v-f" type="time" value="${ve.from}"></label><label>Ende<input id="v-t" type="time" value="${ve.to}"></label></div>
+ <h2 style="margin-top:0">Erledigte Arbeiten</h2><div class="chips" id="chips">${chipsHtml()}</div>
+ <div class="row" style="margin-bottom:12px"><input id="v-w" placeholder="Neue Arbeit eintragen" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addW()">Hinzufügen</button></div>
+ <h2 style="margin-top:0">Materialien</h2><div class="mt"><div class="mrow mh"><span>Menge</span><span>Material</span><span></span></div><div id="mats">${matsHtml()}</div></div>
+ <button class="btn wide" style="margin:8px 0" onclick="addRow()">Zeile hinzufügen</button>
+ ${S.mats.length?'<p class="lbl">Aus deiner Liste:</p><div class="chips">'+S.mats.map((m,i)=>`<button type="button" class="chip" onclick="addMat(${i})">${esc(m)}</button>`).join('')+'</div>':''}
+ <h2 style="margin-top:0">Fotos</h2><div class="chips" id="ph"></div><p class="mut" id="phm"></p>
+ <label class="btn wide" style="display:flex;align-items:center;justify-content:center;margin:0 0 12px;font-size:1rem">Foto hinzufügen<input type="file" accept="image/*" multiple style="display:none" onchange="addPh(this)"></label>
+ <label>Bemerkungen<textarea id="v-n">${esc(ve.note)}</textarea></label>
+ <div class="row"><button class="btn pri" onclick="saveVisit()">Speichern</button><button class="btn" onclick="leaveVisit()">Abbrechen</button></div>
+ ${ve.id?'<button class="btn bad wide" style="margin-top:8px" onclick="delVisit()">Termin löschen</button>':''}</section>`;
+}
+function matsHtml(){return ve.mats.map((m,i)=>`<div class="mrow"><input class="mq" value="${esc(m.q)}" placeholder="z. B. 20 m"><input class="mn" list="ml" value="${esc(m.n)}" placeholder="Material"><button type="button" class="btn bad" onclick="delRow(${i})">×</button></div>`).join('')||'<div class="mrow"><span class="mut" style="grid-column:1/-1;padding:10px">Noch kein Material eingetragen.</span></div>'}
+function readMats(){const q=[...document.querySelectorAll('.mq')],n=[...document.querySelectorAll('.mn')];return n.map((el,i)=>({q:q[i].value.trim(),n:el.value.trim()}))}
+function pushMat(m){ve.mats=readMats();ve.mats.push(m);$('#mats').innerHTML=matsHtml();const r=document.querySelectorAll('.mq');r[r.length-1].focus()}
+function addRow(){pushMat({q:'',n:''})}
+function addMat(i){pushMat({q:'',n:S.mats[i]})}
+function delRow(i){ve.mats=readMats();ve.mats.splice(i,1);$('#mats').innerHTML=matsHtml()}
+function matStr(v){return (v.mats||[]).map(m=>(m.q?m.q+' ':'')+m.n).join(', ')}
+let DB=null;
+function dbo(){return new Promise((res,rej)=>{if(DB)return res(DB);try{const r=indexedDB.open('zeit-photos',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>{DB=r.result;res(DB)};r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function pPut(id,u){const db=await dbo();return new Promise((res,rej)=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(u,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+async function pGet(id){const db=await dbo();return new Promise((res,rej)=>{const q=db.transaction('p').objectStore('p').get(id);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function pDel(id){try{const db=await dbo();db.transaction('p','readwrite').objectStore('p').delete(id)}catch(e){}}
+function shrink(f){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=rej;r.onload=()=>{const im=new Image();im.onerror=rej;im.onload=()=>{const s=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(f)})}
+async function loadPh(cid,ids,rm){
+ const el=$('#'+cid);if(!el)return;
+ el.innerHTML=ids.map(id=>`<div class="th"><img alt="" data-id="${id}" onclick="showPh('${id}')">${rm?`<button type="button" onclick="rmPh('${id}')">×</button>`:''}</div>`).join('');
+ for(const id of ids){try{const u=await pGet(id);const im=el.querySelector('img[data-id="'+id+'"]');if(im&&u)im.src=u}catch(e){}}
+}
+async function addPh(inp){
+ const m=$('#phm');m.textContent='';
+ for(const f of [...inp.files]){try{const u=await shrink(f);const id=uid();await pPut(id,u);ve.photos.push(id)}catch(e){m.textContent='Ein Foto konnte nicht gespeichert werden.'}}
+ inp.value='';loadPh('ph',ve.photos,true);
+}
+function rmPh(id){ve.photos=ve.photos.filter(x=>x!==id);loadPh('ph',ve.photos,true)}
+async function showPh(id){try{const u=await pGet(id);const o=$('#ov');o.querySelector('img').src=u;o.style.display='flex'}catch(e){}}
+let BK=null;
+async function buildBk(){
+ const photos={};
+ for(const id of S.days.flatMap(d=>d.visits.flatMap(v=>v.photos||[]))){try{const u=await pGet(id);if(u)photos[id]=u}catch(e){}}
+ return new File([JSON.stringify({app:'zeiterfassung',v:2,saved:new Date().toISOString(),S,photos})],'zeiterfassung-sicherung-'+ymd(new Date())+'.json',{type:'application/json'});
+}
+async function exportAll(){
+ const m=$('#bk-m');m.textContent='';
+ try{
+  const f=await buildBk(),u=URL.createObjectURL(f),a=document.createElement('a');
+  a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);
+  S.lastBackup=new Date().toISOString();save();
+  m.textContent='Sicherung gespeichert. Du findest sie im Ordner Downloads.';
+ }catch(e){m.textContent='Die Sicherung wurde nicht gespeichert.'}
+}
+async function shareBk(){
+ const m=$('#bk-m');m.textContent='';
+ try{
+  const f=await buildBk();
+  if(!navigator.canShare||!navigator.canShare({files:[f]})){m.textContent='Teilen geht hier nicht. Nutze Sicherung speichern.';return}
+  await navigator.share({files:[f],title:'Zeiterfassung Sicherung'});
+  S.lastBackup=new Date().toISOString();save();m.textContent='Sicherung geteilt.';
+ }catch(e){if(!e||e.name!=='AbortError')m.textContent='Das Teilen hat nicht geklappt.'}
+}
+async function pickBk(inp){
+ const m=$('#bk-m');m.textContent='';$('#bk-go').innerHTML='';
+ try{
+  const d=JSON.parse(await inp.files[0].text());
+  if(d.app!=='zeiterfassung'||!d.S||!Array.isArray(d.S.days))throw 0;
+  BK=d;
+  m.textContent='Sicherung vom '+dm(d.saved.slice(0,10))+' mit '+d.S.days.length+' Arbeitstagen gefunden. Beim Einlesen werden die Daten auf diesem Gerät ersetzt.';
+  $('#bk-go').innerHTML='<button class="btn bad wide" onclick="doRestore()">Jetzt wiederherstellen</button>';
+ }catch(e){m.textContent='Das ist keine gültige Sicherung.'}
+ inp.value='';
+}
+async function doRestore(){
+ try{for(const id in BK.photos)await pPut(id,BK.photos[id]);S=Object.assign({},S,BK.S);save();BK=null;render()}
+ catch(e){$('#bk-m').textContent='Wiederherstellen ist fehlgeschlagen.'}
+}
+const AT={urlaub:'Urlaub',krank:'Krank',feiertag:'Feiertag',abbau:'Überstundenabbau'};
+function absList(){
+ const worked=new Set(S.days.map(d=>d.date)),out=[];
+ (S.abs||[]).forEach(a=>{for(let t=new Date(a.from+'T12:00:00');ymd(t)<=a.to;t.setDate(t.getDate()+1)){const w=t.getDay();if(w===0||w===6)continue;const k=ymd(t);if(!worked.has(k))out.push({id:a.id,date:k,type:a.type})}});
+ return out;
+}
+function zAbs(){const c={};absList().filter(a=>a.date.startsWith(zm)).forEach(a=>{const x=c[a.id]=c[a.id]||{type:a.type,from:a.date,to:a.date,n:0};x.to=a.date;x.n++});return Object.values(c).sort((a,b)=>a.from.localeCompare(b.from))}
+function vAbs(){
+ const td=ymd(new Date());
+ const rs=[...(S.abs||[])].sort((a,b)=>b.from.localeCompare(a.from));
+ return `<h1>Abwesenheit</h1><section class="card">
+ <label>Art<select id="a-t">${Object.keys(AT).map(k=>`<option value="${k}">${AT[k]}</option>`).join('')}</select></label>
+ <div class="row"><label>Von<input id="a-f" type="date" value="${td}"></label><label>Bis<input id="a-b" type="date" value="${td}"></label></div>
+ <p class="mut" style="margin-top:0">Wochenenden werden übersprungen.</p>
+ <div class="row"><button class="btn pri" onclick="saveAbs()">Speichern</button><button class="btn" onclick="ab=null;render()">Zurück</button></div></section>
+ ${rs.length?'<h2>Eingetragen</h2>':''}${rs.map(a=>`<section class="card"><div class="li"><span><b>${AT[a.type]}</b><br>${dm(a.from)}${a.to!==a.from?' bis '+dm(a.to):''}</span><button class="btn bad" onclick="delAbs('${a.id}')">Löschen</button></div></section>`).join('')}`;
+}
+function saveAbs(){const f=$('#a-f').value;if(!f)return;let b=$('#a-b').value||f;if(b<f)b=f;S.abs=S.abs||[];S.abs.push({id:uid(),from:f,to:b,type:$('#a-t').value});save();render()}
+function delAbs(id){S.abs=(S.abs||[]).filter(x=>x.id!==id);save();render()}
+function ciW(){S.ci=S.ci||{};return S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]})}
+function setCi(k,v){ciW()[k]=v.trim();save();render()}
+function addTodo(){const v=$('#c-n').value.trim();if(!v)return;const c=ciW();c.todos=c.todos||[];c.todos.push({id:uid(),t:v,done:false});save();render()}
+function tgTodo(id){const t=(ciW().todos||[]).find(x=>x.id===id);if(t){t.done=!t.done;save();render()}}
+function delTodo(id){const c=ciW();c.todos=(c.todos||[]).filter(x=>x.id!==id);save();render()}
+function newK(){const n=$('#nk').value.trim();if(!n)return;S.ci=S.ci||{};if(!S.ci[n])S.ci[n]={addr:'',tel:'',todos:[]};kd=n;save();render()}
+function renameK(){
+ const nn=$('#c-r').value.trim();if(!nn||nn===kd)return;
+ S.days.forEach(d=>d.visits.forEach(v=>{if(v.customer===kd)v.customer=nn}));
+ S.ci=S.ci||{};const o=S.ci[kd];
+ if(o){const t=S.ci[nn];if(t){t.addr=t.addr||o.addr;t.tel=t.tel||o.tel;t.todos=[...(t.todos||[]),...(o.todos||[])]}else S.ci[nn]=o;delete S.ci[kd]}
+ kd=nn;save();render();
+}
+function delK(){if(S.ci)delete S.ci[kd];kd='';save();render()}
+function kdCard(a){
+ const c=(S.ci&&S.ci[kd])||{addr:'',tel:'',todos:[]};
+ const tel=String(c.tel||'').replace(/[^\d+]/g,'');
+ return `<section class="card"><label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
+ <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
+ ${tel||c.addr?`<div class="row">${tel?`<a class="btn" href="tel:${tel}">Anrufen</a>`:''}${c.addr?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.addr)}" target="_blank" rel="noopener">Route</a>`:''}</div>`:''}</section>
+ <h2>Merkzettel</h2><section class="card">${(c.todos||[]).map(t=>`<div class="li"><input type="checkbox" style="width:26px;min-height:26px;margin:0" ${t.done?'checked':''} onchange="tgTodo('${t.id}')"><span${t.done?' style="text-decoration:line-through;color:var(--mut)"':''}>${esc(t.t)}</span><button class="btn bad" onclick="delTodo('${t.id}')">×</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="c-n" placeholder="Neuer Punkt" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addTodo()">Hinzufügen</button></div></section>
+ <section class="card"><label>Name<input id="c-r" value="${esc(kd)}"></label><button class="btn wide" style="margin:0" onclick="renameK()">Namen ändern</button>${a.length?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delK()">Kunde löschen</button>'}</section>`;
+}
+function showTd(){
+ const el=$('#td');if(!el)return;
+ const n=($('#v-c').value||'').trim(),c=S.ci&&S.ci[n];
+ const o=c?(c.todos||[]).filter(t=>!t.done):[];
+ el.innerHTML=o.length?`<div class="card" style="border-left:6px solid var(--sig);padding:10px 14px"><p class="lbl" style="margin-bottom:4px">Offene Punkte</p>${o.map(t=>`<div class="li"><input type="checkbox" style="width:24px;min-height:24px;margin:0" onchange="tdDone('${t.id}')"><span>${esc(t.t)}</span></div>`).join('')}</div>`:'';
+}
+function tdDone(id){const n=($('#v-c').value||'').trim();const c=S.ci&&S.ci[n];const t=c&&(c.todos||[]).find(x=>x.id===id);if(t){t.done=true;save();showTd()}}
+function custData(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{(m[v.customer]=m[v.customer]||[]).push({d,v})}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=[]});return m}
+const vmin=x=>x.v.to?mins(x.v.from,x.v.to):0;
+function vKd(){
+ const m=custData();
+ if(kd&&m[kd]){
+  const a=m[kd].sort((x,y)=>(y.d.date+y.v.from).localeCompare(x.d.date+x.v.from));
+  const ids=a.flatMap(x=>x.v.photos||[]);
+  return `<h1>${esc(kd)}</h1><button class="btn wide" onclick="kd='';render()">Zurück zu allen Kunden</button>
+  ${kdCard(a)}
+  <section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
+  ${a.map(x=>`<button class="item" onclick="editVisitK('${x.d.id}','${x.v.id}')"><b>${wd(x.d.date)} ${dm(x.d.date)}</b><span>${x.v.from} bis ${x.v.to||'offen'}${x.v.to?', '+fmtMin(vmin(x)):''}</span><span>${esc((x.v.works||[]).join(', '))}</span>${(x.v.photos||[]).length?`<span>${x.v.photos.length} Foto${x.v.photos.length>1?'s':''}</span>`:''}</button>`).join('')}
+  ${ids.length?'<h2>Fotos</h2><div class="chips" id="kph"></div>':''}`;
+ }
+ kd='';
+ const names=Object.keys(m).sort((a,b)=>a.localeCompare(b,'de'));
+ return '<h1>Kunden</h1><section class="card"><div class="row"><input id="nk" placeholder="Neuer Kunde" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newK()">Anlegen</button></div></section>'+(names.map(n=>{const a=m[n];const last=a.map(x=>x.d.date).sort().pop();return `<button class="item" data-n="${esc(n)}" onclick="kd=this.dataset.n;render()"><b>${esc(n)}</b><span>${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</span>${a.length?`<span>Zuletzt am ${dm(last)}</span>`:''}</button>`}).join('')||'<section class="card"><p class="mut" style="margin:0">Hier erscheinen deine Kunden, sobald du den ersten Kundentermin gespeichert hast.</p></section>');
+}
+function editVisitK(did,vid){const v=S.days.find(x=>x.id===did).visits.find(x=>x.id===vid);ve=Object.assign({},v,{dayId:did,back:false,ret:'kunden',works:[...(v.works||[])],mats:(v.mats||[]).map(m=>({...m}))});de=null;T='heute';render()}
+function leaveVisit(){const b=ve.back,id=ve.dayId,rt=ve.ret;ve=null;if(rt)T=rt;if(b)de=Object.assign({},S.days.find(x=>x.id===id));render()}
+function saveVisit(){
+ const c=$('#v-c').value.trim();if(!c){$('#v-c').focus();return}
+ const d=S.days.find(x=>x.id===ve.dayId);
+ const v={id:ve.id||uid(),photos:ve.photos||[],customer:c,from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
+ const i=d.visits.findIndex(x=>x.id===v.id);if(i>=0){(d.visits[i].photos||[]).filter(p=>!v.photos.includes(p)).forEach(pDel);d.visits[i]=v}else d.visits.push(v);
+ v.mats.forEach(m=>{if(!S.mats.includes(m.n))S.mats.push(m.n)});
+ save();leaveVisit();
+}
+function delVisit(){const d=S.days.find(x=>x.id===ve.dayId);const o=d.visits.find(x=>x.id===ve.id);new Set([...((o&&o.photos)||[]),...ve.photos]).forEach(pDel);d.visits=d.visits.filter(x=>x.id!==ve.id);save();leaveVisit()}
+
+/* Arbeiten */
+function vArbeiten(){
+ return `<h1>Arbeiten</h1><section class="card"><label>Neue Arbeit<input id="a-n" placeholder="z. B. FI-Schalter getauscht"></label><button class="btn pri wide" onclick="addA()">Arbeit speichern</button></section>
+ <section class="card">${S.tasks.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delA(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch keine Arbeiten gespeichert.</p>'}</section>`;
+}
+function addA(){const v=$('#a-n').value.trim();if(v&&!S.tasks.includes(v)){S.tasks.push(v);save()}render()}
+function delA(i){S.tasks.splice(i,1);save();render()}
+
+function addM(){const v=$('#m-n').value.trim();if(v&&!S.mats.includes(v)){S.mats.push(v);save()}render()}
+function delM(i){S.mats.splice(i,1);save();render()}
+/* Einstellungen */
+function vEinst(){
+ return `<h1>Optionen</h1><section class="card">
+ <label>Stundenlohn (€)<input inputmode="decimal" value="${String(S.rate).replace('.',',')}" onchange="S.rate=pn(this.value);save()"></label>
+ <label>Standard-Pause (Minuten)<input inputmode="numeric" value="${S.pause}" onchange="S.pause=pn(this.value);save()"></label>
+ <label>Name auf dem Stundenzettel<input value="${esc(S.name)}" oninput="S.name=this.value;save()"></label>
+ <p class="mut">Ein geänderter Stundenlohn gilt nur für neue Arbeitstage. Alte Tage behalten ihren Lohn.</p></section>
+ <h2>Materialien</h2><section class="card"><label>Neues Material<input id="m-n" placeholder="z. B. PVC-Rohr M16"></label><button class="btn pri wide" onclick="addM()">Material speichern</button></section>
+ <section class="card">${S.mats.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delM(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>
+ <h2>Datensicherung</h2><section class="card"><p class="mut" style="margin-top:0">Letzte Sicherung: ${S.lastBackup?dm(S.lastBackup.slice(0,10)):'noch keine'}. Die Datei enthält alle Tage, Kunden, Materialien und Fotos.</p>
+ <button class="btn pri wide" onclick="exportAll()">Sicherung speichern</button>
+ <button class="btn wide" onclick="shareBk()">Sicherung teilen, z. B. in Google Drive</button>
+ <label class="btn wide" style="display:flex;align-items:center;justify-content:center;font-size:1rem">Sicherung einlesen<input type="file" accept=".json,application/json" style="display:none" onchange="pickBk(this)"></label>
+ <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>`;
+}
+
+/* Stundenzettel */
+function zDays(){return S.days.filter(d=>d.date.startsWith(zm)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}
+function zTot(ds){return ds.reduce((o,d)=>({h:o.h+dh(d),m:o.m+dh(d)*d.rate}),{h:0,m:0})}
+function zText(){
+ const ds=zDays(),t=zTot(ds);
+ let s='Stundenzettel '+zm.split('-').reverse().join('/')+(S.name?'\n'+S.name:'')+'\n';
+ ds.forEach(d=>{
+  s+='\n'+wd(d.date)+' '+dm(d.date)+', '+d.start+' bis '+(d.end||'offen')+(d.pause?', Pause '+d.pause+' min':'')+', '+nf.format(dh(d))+' h, '+eur(dh(d)*d.rate)+'\n';
+  d.visits.forEach(v=>{s+='  '+v.customer+' ('+v.from+' bis '+(v.to||'offen')+')\n';
+   if((v.works||[]).length)s+='    Arbeiten: '+v.works.join(', ')+'\n';
+   if((v.mats||[]).length)s+='    Material: '+matStr(v)+'\n';
+   if(v.note)s+='    Bemerkung: '+v.note+'\n'});
+ });
+ const za=zAbs().map(x=>AT[x.type]+': '+dm(x.from).slice(0,6)+(x.n>1?' bis '+dm(x.to).slice(0,6):'')+' ('+x.n+' Tag'+(x.n>1?'e':'')+')');
+ return s+(za.length?'\n'+za.join('\n')+'\n':'')+'\nGesamt: '+nf.format(t.h)+' h, '+eur(t.m);
+}
+function vZettel(){
+ const ds=zDays(),t=zTot(ds);
+ return `<h1>Stundenzettel</h1><section class="card noprint"><label>Monat<input type="month" value="${zm}" onchange="zm=this.value||zm;render()"></label></section>
+ <section class="card"><h2 style="margin-top:0">Stundenzettel ${zm.split('-').reverse().join('/')}${S.name?', '+esc(S.name):''}</h2>
+ ${ds.map(d=>`<div class="day"><div class="dh"><b>${wd(d.date)} ${dm(d.date)}</b><span>${nf.format(dh(d))} h, ${eur(dh(d)*d.rate)}</span></div>
+ <div class="mut">${d.start} bis ${d.end||'offen'}${d.pause?', Pause '+d.pause+' min':''}</div>
+ ${d.visits.map(v=>`<div class="vis"><b>${esc(v.customer)}</b>, ${v.from} bis ${v.to||'offen'}${(v.works||[]).length?'<br>Arbeiten: '+esc(v.works.join(', ')):''}${(v.mats||[]).length?'<br>Material: '+esc(matStr(v)):''}${v.note?'<br>Bemerkung: '+esc(v.note):''}</div>`).join('')}</div>`).join('')||'<p class="mut">Für diesen Monat gibt es keine Arbeitstage.</p>'}
+ ${zAbs().map(x=>`<div class="mut" style="padding-top:8px">${AT[x.type]}: ${dm(x.from).slice(0,6)}${x.n>1?' bis '+dm(x.to).slice(0,6):''} (${x.n} Tag${x.n>1?'e':''})</div>`).join('')}
+ ${ds.length?`<div class="tot"><span>Gesamt</span><span>${nf.format(t.h)} h, ${eur(t.m)}</span></div>`:''}</section>
+ <div class="row noprint"><button class="btn pri" onclick="cp()">Text kopieren</button></div>
+ <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(zText())}</textarea></details>`;
+}
+async function cp(){try{await navigator.clipboard.writeText(zText())}catch(e){$('#dt').open=true;$('#tx').select()}}
+
+const nfm=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});
+function matAgg(c,sc){
+ const vs=S.days.filter(d=>sc!=='month'||d.date.startsWith(zm)).flatMap(d=>d.visits.filter(v=>v.customer===c));
+ const rows=[];
+ vs.forEach(v=>(v.mats||[]).forEach(m=>{
+  const mt=String(m.q).match(/^\s*(\d+(?:[.,]\d+)?)\s*(.*)$/);
+  const num=mt?pn(mt[1]):null,unit=mt?mt[2].trim():String(m.q).trim();
+  if(num===null){rows.push({n:m.n,num:null,unit});return}
+  const r=rows.find(x=>x.num!==null&&x.n.toLowerCase()===m.n.toLowerCase()&&x.unit.toLowerCase()===unit.toLowerCase());
+  if(r)r.num+=num;else rows.push({n:m.n,num,unit});
+ }));
+ return rows.sort((a,b)=>a.n.localeCompare(b.n,'de'));
+}
+const mq=r=>r.num===null?(r.unit||'–'):nfm.format(r.num)+(r.unit?' '+r.unit:'');
+function matText(c){return 'Materialliste '+c+(mz==='month'?' ('+zm.split('-').reverse().join('/')+')':'')+'\n\n'+matAgg(c,mz).map(r=>mq(r)+'  '+r.n).join('\n')}
+function vMat(){
+ const ns=[...new Set(S.days.flatMap(d=>d.visits.map(v=>v.customer)))].sort((a,b)=>a.localeCompare(b,'de'));
+ if(!ns.includes(mk))mk=ns[0]||'';
+ if(!ns.length)return '<h1>Materialliste</h1><section class="card"><p class="mut" style="margin:0">Sobald du bei einem Kunden Material einträgst, erscheint hier die Liste pro Kunde.</p></section>';
+ const rows=matAgg(mk,mz);
+ return `<h1>Materialliste</h1><section class="card noprint"><label>Kunde<select onchange="mk=this.value;render()">${ns.map(n=>`<option ${n===mk?'selected':''}>${esc(n)}</option>`).join('')}</select></label>
+ <label>Zeitraum<select onchange="mz=this.value;render()"><option value="all" ${mz==='all'?'selected':''}>Alle Termine</option><option value="month" ${mz==='month'?'selected':''}>Nur Monat ${zm.split('-').reverse().join('/')}</option></select></label></section>
+ <section class="card"><h2 style="margin-top:0">Materialliste ${esc(mk)}</h2>${rows.length?`<table><tr><th>Menge</th><th>Material</th></tr>${rows.map(r=>`<tr><td>${esc(mq(r))}</td><td>${esc(r.n)}</td></tr>`).join('')}</table>`:'<p class="mut">Kein Material für diese Auswahl.</p>'}</section>
+ <div class="row noprint"><button class="btn pri" onclick="cpM()">Text kopieren</button></div>
+ <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(matText(mk))}</textarea></details>`;
+}
+async function cpM(){try{await navigator.clipboard.writeText(matText(mk))}catch(e){$('#dt').open=true;$('#tx').select()}}
+function vUeber(){
+ const soll=Number(S.soll)||0;
+ const items=S.days.filter(d=>d.end).map(d=>({date:d.date,t:nf.format(dh(d))+' h',diff:dh(d)-soll}));
+ absList().forEach(a=>items.push({date:a.date,t:AT[a.type],diff:a.type==='abbau'?-soll:0}));
+ items.sort((a,b)=>b.date.localeCompare(a.date));
+ const sg=h=>(h<-0.0083?'−':h>0.0083?'+':'')+fmtMin(Math.round(Math.abs(h)*60));
+ const tot=items.reduce((s,i)=>s+i.diff,0)+(Number(S.saldo0)||0);
+ const ms={};items.forEach(i=>{const k=i.date.slice(0,7);(ms[k]=ms[k]||[]).push(i)});
+ return `<h1>Überstunden</h1><section class="card ${tot<0?'':'run'}"><p class="lbl">Aktueller Stand</p><p class="big"${tot<0?' style="color:var(--bad)"':''}>${sg(tot)}</p><p class="mut">${tot>0?'+':''}${nf.format(tot)} h${tot<0?', Minusstunden':''}</p></section>
+ <section class="card"><label>Soll pro Arbeitstag (Stunden)<input inputmode="decimal" value="${String(soll).replace('.',',')}" onchange="S.soll=pn(this.value);save();render()"></label>
+ <label>Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save();render()"></label>
+ <p class="mut" style="margin:0">Gezählt werden beendete Arbeitstage nach Abzug der Pause und Überstundenabbau. Urlaub, Krank und Feiertag ändern den Stand nicht. Tage ohne Eintrag zählen nicht als Minus.</p></section>
+ ${Object.keys(ms).sort().reverse().map(k=>`<details class="card"><summary><b>${k.split('-').reverse().join('/')}</b>, ${sg(ms[k].reduce((s,i)=>s+i.diff,0))}</summary>${ms[k].map(i=>`<div class="li"><span>${wd(i.date)} ${dm(i.date).slice(0,6)}, ${i.t}</span><b>${i.diff?sg(i.diff):'±0'}</b></div>`).join('')}</details>`).join('')}`;
+}
+function vUeberOld(){
+ const soll=Number(S.soll)||0;
+ const ds=S.days.filter(d=>d.end).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+ const sg=h=>(h<-0.0083?'−':h>0.0083?'+':'')+fmtMin(Math.round(Math.abs(h)*60));
+ const sum=a=>a.reduce((s,d)=>s+dh(d)-soll,0);
+ const tot=sum(ds)+(Number(S.saldo0)||0);
+ const ms={};ds.forEach(d=>{const k=d.date.slice(0,7);(ms[k]=ms[k]||[]).push(d)});
+ return `<h1>Überstunden</h1><section class="card ${tot<0?'':'run'}"><p class="lbl">Aktueller Stand</p><p class="big"${tot<0?' style="color:var(--bad)"':''}>${sg(tot)}</p><p class="mut">${tot>0?'+':''}${nf.format(tot)} h${tot<0?', Minusstunden':''}</p></section>
+ <section class="card"><label>Soll pro Arbeitstag (Stunden)<input inputmode="decimal" value="${String(soll).replace('.',',')}" onchange="S.soll=pn(this.value);save();render()"></label>
+ <label>Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save();render()"></label>
+ <p class="mut" style="margin:0">Gezählt werden beendete Arbeitstage nach Abzug der Pause. Tage ohne Eintrag wie Wochenende, Urlaub oder Krank zählen nicht als Minus.</p></section>
+ ${Object.keys(ms).sort().reverse().map(k=>`<details class="card"><summary><b>${k.split('-').reverse().join('/')}</b>, ${sg(sum(ms[k]))}</summary>${ms[k].map(d=>`<div class="li"><span>${wd(d.date)} ${dm(d.date).slice(0,6)}, ${nf.format(dh(d))} h</span><b>${sg(dh(d)-soll)}</b></div>`).join('')}</details>`).join('')}`;
+}
+function render(){
+ const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
+ $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
+ $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
+ $('#app').innerHTML={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,ue:vUeber,kunden:vKd,einst:vEinst}[T]();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===T));
+ if(ve){loadPh('ph',ve.photos,true);showTd()}
+ if(T==='heute'&&!ve&&!de&&!ab&&dv)S.days.filter(d=>d.date===dv).forEach(d=>d.visits.forEach(v=>{if((v.photos||[]).length)loadPh('cp-'+v.id,v.photos,false)}));
+ if(T==='kunden'&&kd){const ids=(custData()[kd]||[]).flatMap(x=>x.v.photos||[]);if(ids.length)loadPh('kph',ids,false)}
+ tick();
+}
+function tick(){
+ const d=openDay();if(!d)return;
+ const k=$('#ek');if(k){const nt=hm(new Date());k.textContent=fmtMin(d.visits.reduce((s,v)=>s+mins(v.from,v.to||nt),0))}
+ const a=$('#el');if(a)a.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+d.start+':00'))/60000)));
+ const ov=d.visits.find(v=>!v.to),b=$('#ev');
+ if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
+}
+setInterval(tick,1000);
+load();render();try{navigator.storage.persist()}catch(e){}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
