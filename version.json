@@ -1,9 +1,7 @@
 {
- "version": "1.10.1",
+ "version": "1.10.2",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Löschen und Bearbeiten gibt es jetzt überall als kleines Bild: Mülltonne und Stift.",
-  "Route und Anrufen haben ein kleines Bild vor dem Wort.",
-  "Der Zettel bei der Wohnung ist jetzt ein kleines Blatt-Bild."
+  "Steht beim Kunden schon eine Adresse, verschwindet die Zeile \"Adresse in Google Maps suchen\". Löschst du die Adresse, erscheint sie wieder."
  ]
 }

@@ -273,7 +273,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.10.1';
+const APP_VERSION='1.10.2';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -644,8 +644,8 @@ function kdCard(a,part){
  const tel=String(c.tel||'').replace(/[^\d+]/g,'');
  if(part==='b')return `<section class="card"><label>Name<input id="c-r" value="${esc(kd)}"></label><div class="ibs"><button class="ib" aria-label="Namen ändern" onclick="renameK()">${ICON_PEN}</button>${(a.length||(c.obj||[]).length)?'':`<button class="ib del" aria-label="Löschen" onclick="delK()">${ICON_BIN}</button>`}</div></section>`;
  return `<section class="card">${ko?'':`<label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
- <button type="button" class="btn wide" style="margin:0 0 8px" onclick="mapsPanel()">Adresse in Google Maps suchen</button>
- <div id="mp" hidden class="note"><label>Wonach soll ich suchen?<input id="mp-q" placeholder="z. B. Düngemittelwerk Coswig" onkeydown="if(event.key==='Enter')mapsGo()"></label><button type="button" class="btn pri wide" style="margin:0 0 8px" onclick="mapsGo()">In Maps öffnen</button><p class="mut" style="margin:0">Tippe in Maps auf den richtigen Eintrag, dann auf <b>Teilen</b> und wähle <b>ATWork</b>. Die Adresse kommt dann hierher.</p></div>`}
+ ${c.addr?'':`<button type="button" class="btn wide" style="margin:0 0 8px" onclick="mapsPanel()">Adresse in Google Maps suchen</button>
+ <div id="mp" hidden class="note"><label>Wonach soll ich suchen?<input id="mp-q" placeholder="z. B. Düngemittelwerk Coswig" onkeydown="if(event.key==='Enter')mapsGo()"></label><button type="button" class="btn pri wide" style="margin:0 0 8px" onclick="mapsGo()">In Maps öffnen</button><p class="mut" style="margin:0">Tippe in Maps auf den richtigen Eintrag, dann auf <b>Teilen</b> und wähle <b>ATWork</b>. Die Adresse kommt dann hierher.</p></div>`}`}
  <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
  ${tel||ad?`<div class="row">${tel?`<a class="btn ico" href="tel:${tel}">${ICON_PHONE}Anrufen</a>`:''}${ad?`<a class="btn ico" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">${ICON_PIN}Route</a>`:''}</div>`:''}</section>
  ${todoCard(c)}`;
