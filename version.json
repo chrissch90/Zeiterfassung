@@ -1,7 +1,7 @@
 {
- "version": "1.9.1",
+ "version": "1.9.2",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Stundenzettel: Der Lohn steht nicht mehr darauf, auch nicht im kopierten Text. Den Lohn siehst nur du in der App."
+  "Kalender: An Feiertagen ist nur das Datum rot, nicht mehr die ganze Kachel."
  ]
 }

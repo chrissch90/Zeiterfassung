@@ -136,6 +136,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .cd.we{color:var(--mut)}
 .cd.w{background:#1f6fd1;border-color:#6bbcff;color:#fff;font-weight:600;box-shadow:0 0 10px rgba(60,160,255,.5)}
 .cd.a{background:var(--sig);border-color:var(--sig);color:#14202E;font-weight:600}
+.cd.h:not(.w){color:#ff5c5c;font-weight:700}
 .cd.t{text-decoration:underline;text-underline-offset:3px}
 .cd{position:relative}
 .cd.p::after{content:"";position:absolute;bottom:4px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#F2B705;box-shadow:0 0 0 1.5px #07101a}
@@ -269,7 +270,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.9.1';
+const APP_VERSION='1.9.2';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -362,18 +363,18 @@ function calToday(){cd=ymd(new Date());cm=cd.slice(0,7);render()}
 function calHtml(){
  const p=cm.split('-').map(Number),y=p[0],m=p[1];
  const first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate();
- const wk=new Set(S.days.map(d=>d.date)),ak=new Set(absList().map(a=>a.date)),pk=new Set(plans().map(p=>p.date)),td=ymd(new Date());
+ const wk=new Set(S.days.map(d=>d.date)),al=absList(),ak=new Set(al.filter(a=>a.type!=='feiertag').map(a=>a.date)),fk=new Set(al.filter(a=>a.type==='feiertag').map(a=>a.date)),pk=new Set(plans().map(p=>p.date)),td=ymd(new Date());
  let c='';
  for(let i=0;i<first;i++)c+='<span></span>';
  for(let i=1;i<=n;i++){
   const k=cm+'-'+pad(i),dw=(first+i-1)%7;
-  const cl=['cd',wk.has(k)?'w':ak.has(k)?'a':'',dw>4?'we':'',pk.has(k)?'p':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
-  const lab=wd(k)+' '+dm(k)+(wk.has(k)?', gearbeitet':ak.has(k)?', Abwesenheit':'')+(pk.has(k)?', Termin geplant':'');
+  const hn=holName(k)||(fk.has(k)?'Feiertag':''),cl=['cd',wk.has(k)?'w':ak.has(k)?'a':'',dw>4?'we':'',hn?'h':'',pk.has(k)?'p':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
+  const lab=wd(k)+' '+dm(k)+(hn?', '+hn:'')+(wk.has(k)?', gearbeitet':ak.has(k)?', Abwesenheit':'')+(pk.has(k)?', Termin geplant':'');
   c+=`<button class="${cl}" aria-label="${lab}" aria-pressed="${k===cd}" onclick="pickD('${k}')">${i}</button>`;
  }
  return `<h2>Kalender</h2><section class="card cal"><div class="ch"><button class="btn" aria-label="Vorheriger Monat" onclick="cmv(-1)">&lsaquo;</button><b>${MN[m-1]} ${y}</b><button class="btn" aria-label="Nächster Monat" onclick="cmv(1)">&rsaquo;</button></div>
  <div class="cg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="wh">${x}</span>`).join('')}${c}</div>
- <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:var(--sig)"></i>Abwesenheit</span><span><i style="background:#F2B705;border-radius:50%"></i>Geplant</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
+ <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:var(--sig)"></i>Abwesenheit</span><span><i style="background:#F2B705;border-radius:50%"></i>Geplant</span><span><b style="color:#ff5c5c">12</b> Feiertag</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
  <p class="mut" style="margin:10px 0 0">Tippe auf ein Datum, um den Tag zu sehen.</p></section>`;
 }
 function backCal(){dv=null;render();const e=document.querySelector('.cal');if(e)e.scrollIntoView({block:'center'})}
