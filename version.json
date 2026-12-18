@@ -1,11 +1,7 @@
 {
- "version": "1.12.0",
+ "version": "1.12.1",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Die Heute-Seite ist aufgeräumt: kleinere Uhr, Nachtragen und Abwesenheit stehen neben Arbeitstag starten. Läuft der Tag, sind sie weg.",
-  "Der große Knopf Beim Kunden ist weg. Du nutzt den Blitz-Knopf unten.",
-  "Termine sind kompakter. Die Merkzettel-Punkte klappst du mit einem Tipp auf.",
-  "Im Kalender ist Urlaub grün, Krank nur die Zahl in Orange.",
-  "Im Kalender zeigt ein Tipp auf einen Tag erst einen Hinweis. Noch ein Tipp öffnet den Tag."
+  "In der Liste der Abwesenheiten hat jeder Eintrag einen farbigen Strich: Urlaub grün, Krank orange, Abbau gelb, Feiertag rot."
  ]
 }

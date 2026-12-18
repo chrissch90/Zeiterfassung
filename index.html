@@ -37,6 +37,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .ib.off{opacity:.35}
 .cmp{display:flex;align-items:center;gap:14px;text-align:left}.cmp .clk{width:92px;height:92px;flex:0 0 92px;margin:0}.cmp .big{font-size:1.9rem;margin:0}.cmp .lbl{font-size:.85rem}.cmp .mut{margin:2px 0 0;font-size:.85rem}
 .row3{display:flex;gap:8px;align-items:stretch;margin-top:12px}.row3 .xl{flex:1.5;min-height:64px;font-size:1.05rem;margin:0}.btn.sd{flex:1;flex-direction:column;gap:3px;min-height:64px;padding:6px 4px;font-size:.78rem;font-weight:500;margin:0}.btn.sd svg.pi{width:22px;height:22px}
+.ab-urlaub{border-left:5px solid #3ecf8e}.ab-urlaub b{color:#3ecf8e}.ab-krank{border-left:5px solid #ff9a3d}.ab-krank b{color:#ff9a3d}.ab-abbau{border-left:5px solid #F2B705}.ab-feiertag{border-left:5px solid #ff5c5c}
 .dayl{color:var(--mut);font-size:.85rem;margin:12px 0 0}.pc{border-left:5px solid var(--sig);padding:12px}.pc .l{display:flex;align-items:center;gap:8px}.pc .x{flex:1;min-width:0}.pc .x div{color:var(--mut);font-size:.9rem}.pc .badge{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--sig);background:#2a2410;border:0;border-radius:10px;padding:5px 10px;min-height:0;width:auto;cursor:pointer}
 .kh+select{margin-bottom:10px}.kh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.kl{font-size:.9rem;color:var(--mut)}.isw{display:flex;align-items:center;gap:8px;background:none;border:0;box-shadow:none;color:var(--mut);padding:4px 0;min-height:0;width:auto;font-size:.9rem;cursor:pointer}.isw b{font-weight:500}.isw.sn b{color:var(--ac)}.isw i{display:block;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:.2s}.isw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#e8f1fb;transition:.2s}.isw.sn i{background:#1f6fd1}.isw.sn i::after{left:23px}
 .ibs{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.ibs .ib{flex:0 0 46px}.btn svg.pi{width:20px;height:20px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.btn.ico{display:flex;align-items:center;justify-content:center;gap:7px}
@@ -280,7 +281,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.12.0';
+const APP_VERSION='1.12.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -628,7 +629,7 @@ function vAbs(){
  <div class="row"><label>Von<input id="a-f" type="date" value="${td}"></label><label>Bis<input id="a-b" type="date" value="${td}"></label></div>
  <p class="mut" style="margin-top:0">Wochenenden werden übersprungen.</p>
  <div class="row"><button class="btn pri" onclick="saveAbs()">Speichern</button><button class="btn" onclick="abBack()">Zurück</button></div></section>
- ${rs.length?'<h2>Eingetragen</h2>':''}${rs.map(a=>`<section class="card"><div class="li"><span><b>${AT[a.type]}</b><br>${dm(a.from)}${a.to!==a.from?' bis '+dm(a.to):''}</span><button class="ib del" aria-label="Löschen" onclick="delAbs('${a.id}')">${ICON_BIN}</button></div></section>`).join('')}`;
+ ${rs.length?'<h2>Eingetragen</h2>':''}${rs.map(a=>`<section class="card ab-${a.type}"><div class="li"><span><b>${AT[a.type]}</b><br>${dm(a.from)}${a.to!==a.from?' bis '+dm(a.to):''}</span><button class="ib del" aria-label="Löschen" onclick="delAbs('${a.id}')">${ICON_BIN}</button></div></section>`).join('')}`;
 }
 function abBack(){if(T==='abw')go('mehr');else{ab=null;render()}}
 function saveAbs(){const f=$('#a-f').value;if(!f)return;let b=$('#a-b').value||f;if(b<f)b=f;S.abs=S.abs||[];S.abs.push({id:uid(),from:f,to:b,type:$('#a-t').value});save();render()}
