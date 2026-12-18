@@ -1,7 +1,9 @@
 {
- "version": "1.13.2",
+ "version": "1.13.3",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel stehen."
+  "Kalender: Beim Antippen eines Tages siehst du die Kunden.",
+  "Updates: Nach dem Prüfen steht nur noch Kein Update oder die neue Version.",
+  "Mitarbeiter: Das Schildchen in Terminen ist weg."
  ]
 }

@@ -285,7 +285,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.13.2';
+const APP_VERSION='1.13.3';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -376,9 +376,9 @@ function calInfo(k){
  const hn=holName(k),al=absList().filter(a=>a.date===k),ds=S.days.filter(d=>d.date===k),pls=plans().filter(p=>p.date===k);let t=[];
  if(hn)t.push('Feiertag: '+esc(hn));
  al.forEach(a=>{if(!(hn&&a.type==='feiertag'))t.push(AT[a.type])});
- if(ds.length){const m=ds.reduce((x,d)=>x+(d.end?mins(d.start,d.end):0),0);t.push('Gearbeitet'+(m?', '+fmtMin(m):''))}
- if(pls.length)t.push(pls.length===1?'1 Termin geplant':pls.length+' Termine geplant');
- return `<p class="dinfo"><b>${wd(k)} ${dm(k)}</b><br>${t.length?t.join(' · '):'Kein Eintrag'}<br><span class="mut">Tippe noch einmal, um den Tag zu öffnen.</span></p>`}
+ const ks=[...new Set(ds.flatMap(d=>d.visits.map(v=>v.customer)).filter(Boolean))],kp=[...new Set(pls.map(p=>p.customer).filter(Boolean))].filter(c=>!ks.includes(c));
+ const kl=ks.map(c=>esc(c)).concat(kp.map(c=>esc(c)+' <span class="mut">(geplant)</span>'));
+ return `<p class="dinfo"><b>${wd(k)} ${dm(k)}</b><br>${t.length?t.join(' · ')+(kl.length?'<br>':''):''}${kl.join('<br>')}${!t.length&&!kl.length?(ds.length?'Gearbeitet':'Kein Eintrag'):''}<br><span class="mut">Tippe noch einmal, um den Tag zu öffnen.</span></p>`}
 function cmv(n){const p=cm.split('-').map(Number),d=new Date(p[0],p[1]-1+n,1);cm=d.getFullYear()+'-'+pad(d.getMonth()+1);cd='';render()}
 function calToday(){cd=ymd(new Date());cm=cd.slice(0,7);render()}
 function calHtml(){
@@ -546,9 +546,8 @@ async function chkUpd(){
   if(!d||!d.version)throw new Error('format');
   lss('atwork-newver',vgt(d.version,APP_VERSION)?d.version:'');paintDot();
   if(vgt(d.version,APP_VERSION)){
-   const li=(d.aenderungen||[]).map(x=>`<li>${esc(x)}</li>`).join('');
-   b.innerHTML=`<p style="margin:0 0 4px"><b>Neue Version ${esc(d.version)}</b>${d.datum?' vom '+dm(d.datum):''} ist verfügbar.</p>${li?'<p class="sub" style="margin:8px 0 4px">Neu:</p><ul class="pl">'+li+'</ul>':''}<p class="mut">Deine Daten bleiben erhalten.</p><div class="row"><button class="btn pri" onclick="applyUpd()">Jetzt laden</button><button class="btn" onclick="$('#upd').innerHTML=''">Später</button></div>`;
-  }else b.innerHTML=`<p style="margin:0">Du hast die neueste Version (${esc(APP_VERSION)}).</p>`;
+   b.innerHTML=`<p style="margin:0 0 8px"><b>Update da: ${esc(d.version)}</b></p><div class="row"><button class="btn pri" onclick="applyUpd()">Jetzt laden</button><button class="btn" onclick="$('#upd').innerHTML=''">Später</button></div>`;
+  }else b.innerHTML=`<p style="margin:0"><b>Kein Update</b></p>`;
  }catch(e){b.innerHTML='<p class="mut" style="margin:0">Die Prüfung hat nicht geklappt. Prüfe dein Netz und versuche es noch einmal.</p>'}
 }
 async function applyUpd(){
@@ -798,8 +797,8 @@ function crewBlock(){
  ${crew().map((c,i)=>{
  if(crE===i)return `<div class="edit"><label>Name<input id="ce-n" value="${esc(c.n)}"></label><label>Rolle<select id="ce-r"><option value="M" ${c.r!=='A'?'selected':''}>Monteur</option><option value="A" ${c.r==='A'?'selected':''}>Azubi</option></select></label><div class="row"><button class="btn pri" onclick="saveCrew(${i})">Speichern</button><button class="btn" onclick="crE=-1;render()">Abbrechen</button></div></div>`;
  if(crD===i)return `<div class="li" style="flex-wrap:wrap"><span><b>${esc(c.n)}</b> wirklich löschen?${u.has(c.n)?'<br><span class="mut">In alten Besuchen bleibt der Name auf dem Zettel stehen.</span>':''}</span><div class="row" style="flex:0 0 auto"><button class="btn bad" onclick="delCrew(${i})">Ja, löschen</button><button class="btn" onclick="crD=-1;render()">Nein</button></div></div>`;
- const used=u.has(c.n);
- return `<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span>${used?' <span class="rol">in Terminen</span>':''}</span><button class="ib" aria-label="Bearbeiten" onclick="crE=${i};crD=-1;render()">${ICON_PEN}</button><button class="ib del" aria-label="Löschen" onclick="crD=${i};crE=-1;render()">${ICON_BIN}</button></div>`}).join('')}</section>
+
+ return `<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span></span><button class="ib" aria-label="Bearbeiten" onclick="crE=${i};crD=-1;render()">${ICON_PEN}</button><button class="ib del" aria-label="Löschen" onclick="crD=${i};crE=-1;render()">${ICON_BIN}</button></div>`}).join('')}</section>
  <h2>Neuer Mitarbeiter</h2><section class="card"><label>Name<input id="cr-n" placeholder="z. B. Meier"></label><label>Rolle<select id="cr-r"><option value="M">Monteur</option><option value="A">Azubi</option></select></label><button class="btn pri wide" onclick="addCrew()">Hinzufügen</button></section>`;
 }
 function addCrew(){const n=$('#cr-n').value.trim();if(!n||crew().some(c=>c.n===n)||n===meName())return;crew().push({n,r:$('#cr-r').value});save();render()}
@@ -1009,7 +1008,7 @@ function vMehr(){
 
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel']},
+ {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel','Kalender: Tippst du einen Tag an, siehst du die Kunden dieses Tages','Updates: Nach dem Prüfen steht nur „Kein Update“ oder die neue Versionsnummer']},
  {v:'1.12',t:['Heute-Seite aufgeräumt: kleine Uhr, Nachtragen und Abwesenheit neben „Arbeitstag starten“','Kalender: Urlaub grün, Krank orange. Erst ein Hinweis, dann der Tag','In der Liste der Abwesenheiten gibt es einen Farbstrich']},
  {v:'1.11',t:['Schalter „Industrie“: ohne Haus und Wohnung']},
  {v:'1.10',t:['Adresse in Google Maps suchen und in ATWork teilen','Löschen, Bearbeiten und Zettel als kleines Bild','Route und Anrufen mit Bild']}
