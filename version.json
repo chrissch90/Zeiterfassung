@@ -1,8 +1,9 @@
 {
- "version": "1.10.0",
+ "version": "1.10.1",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Versuch: Beim Kunden gibt es \"Adresse in Google Maps suchen\". Du suchst in Maps, tippst auf Teilen und wählst ATWork. Dann wird die Adresse beim Kunden eingetragen.",
-  "Der Name des Kunden ändert sich dabei nicht."
+  "Löschen und Bearbeiten gibt es jetzt überall als kleines Bild: Mülltonne und Stift.",
+  "Route und Anrufen haben ein kleines Bild vor dem Wort.",
+  "Der Zettel bei der Wohnung ist jetzt ein kleines Blatt-Bild."
  ]
 }

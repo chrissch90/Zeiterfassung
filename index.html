@@ -35,6 +35,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .ib svg{width:22px;height:22px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ib.del svg{stroke:var(--bad)}.ib.del{border-color:#5a2f33}
 .ib.off{opacity:.35}
+.ibs{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.ibs .ib{flex:0 0 46px}.btn svg.pi{width:20px;height:20px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.btn.ico{display:flex;align-items:center;justify-content:center;gap:7px}
 .msh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
 .msb{position:absolute;left:50%;transform:translateX(-50%);width:100%;max-width:560px;bottom:0;max-height:84%;overflow-y:auto;background:#0d1827;border-top:1px solid #2b5079;border-radius:22px 22px 0 0;padding:8px 14px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
 .grab{width:44px;height:5px;border-radius:3px;background:#2b5079;margin:2px auto 10px}
@@ -272,7 +273,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.10.0';
+const APP_VERSION='1.10.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -345,7 +346,7 @@ function vHeute(){
  }else{
   const ov=d.visits.find(v=>!v.to);
   h+=`<section class="card run" style="text-align:center"><p class="lbl">Arbeitstag seit ${d.start} Uhr</p>${clockSvg()}<p class="big" id="el">–</p><p class="mut" style="margin:0 0 4px">von ${nf.format(sollFor(d.date)||Number(S.soll)||8.75)} h Arbeitstag</p><p class="mut" style="margin:0">Beim Kunden heute: <b id="ek">–</b></p></section>`;
-  if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b>${vsub(ov)}</p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="btn" onclick="editVisit('${d.id}','${ov.id}')">Bearbeiten</button></div></section>`;
+  if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b>${vsub(ov)}</p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="ib" aria-label="Bearbeiten" onclick="editVisit('${d.id}','${ov.id}')">${ICON_PEN}</button></div></section>`;
   else h+=`<button class="btn pri xl wide" onclick="startVisit()">Beim Kunden</button>`;
   if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
   h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`;
@@ -398,13 +399,13 @@ function vDayPage(){
    if((v.mats||[]).length)h+=`<p class="sub">Material</p><table><tr><th>Menge</th><th>Material</th></tr>${v.mats.map(m=>`<tr><td>${esc(m.q||'–')}</td><td>${esc(m.n)}</td></tr>`).join('')}</table>`;
    if(v.note)h+=`<p class="sub">Bemerkungen</p><p style="margin:0;white-space:pre-wrap">${esc(v.note)}</p>`;
    if((v.photos||[]).length)h+=`<p class="sub">Fotos</p><div class="chips" id="cp-${v.id}"></div>`;
-   h+=`<button class="btn wide" style="margin:12px 0 0" onclick="editVisit('${d.id}','${v.id}')">Termin bearbeiten</button></section>`;
+   h+=`<div class="ibs"><button class="ib" aria-label="Bearbeiten" onclick="editVisit('${d.id}','${v.id}')">${ICON_PEN}</button></div></section>`;
   });
   h+=`<section class="card"><p class="lbl">Arbeitstag</p>
   <div class="kv"><span>Arbeitszeit</span><b>${d.start} bis ${d.end||'offen'}</b></div>
   ${d.pause?`<div class="kv"><span>Pause</span><b>${d.pause} min</b></div>`:''}
   <div class="kv"><span>Stunden</span><b>${d.end?fmtMin(Math.round(dh(d)*60)):'läuft'}</b></div>
-  ${d.end?`<button class="btn wide" style="margin:12px 0 0" onclick="editDay('${d.id}')">Arbeitstag bearbeiten</button>`:''}</section>`;
+  ${d.end?`<div class="ibs"><button class="ib" aria-label="Bearbeiten" onclick="editDay('${d.id}')">${ICON_PEN}</button></div>`:''}</section>`;
  });
  if(k>ymd(new Date()))return h+`<button class="btn pri wide" onclick="newPlan('${k}')">Kundentermin planen</button>`;
  return h+`<button class="btn wide" onclick="newDay('${k}')">Arbeitstag für diesen Tag nachtragen</button>`;
@@ -432,7 +433,7 @@ function vDay(){
  <div class="row"><label>Beginn<input id="d-s" type="time" value="${de.start}"></label><label>Ende<input id="d-e" type="time" value="${de.end}"></label></div>
  <div class="row"><label>Pause (Minuten)<input id="d-p" inputmode="numeric" value="${de.pause}"></label><label>Stundenlohn (€)<input id="d-r" inputmode="decimal" value="${String(de.rate).replace('.',',')}"></label></div>
  <div class="row"><button class="btn pri" onclick="saveDay()">Speichern</button><button class="btn" onclick="de=null;render()">Abbrechen</button></div>
- ${ex&&!de.closing?'<button class="btn bad wide" style="margin-top:8px" onclick="delDay()">Tag löschen</button>':''}</section>
+ ${ex&&!de.closing?`<div class="ibs"><button class="ib del" aria-label="Löschen" onclick="delDay()">${ICON_BIN}</button></div>`:''}</section>
  ${de.closing&&openDay()?discardHtml(openDay()):''}
  ${ex&&!de.closing?'<h2>Kundentermine</h2>'+de.visits.map(v=>visItem(de,v,1)).join('')+'<button class="btn wide" onclick="addVisitToDay()">Kundentermin hinzufügen</button>':''}`;
 }
@@ -469,7 +470,7 @@ function vVisit(){ve.photos=[...(ve.photos||[])];if(ve._cn===undefined)ve._cn=ve
  <div class="row" style="margin:0 0 12px"><label class="btn pri" style="flex:1;display:flex;align-items:center;justify-content:center;margin:0;font-size:1rem">Foto aufnehmen<input type="file" accept="image/*" capture="environment" style="display:none" onchange="addPh(this)"></label><label class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;margin:0;font-size:1rem">Aus Galerie<input type="file" accept="image/*" multiple style="display:none" onchange="addPh(this)"></label></div>
  <label>Bemerkungen<textarea id="v-n">${esc(ve.note)}</textarea></label>
  <div class="row"><button class="btn pri" onclick="saveVisit()">Speichern</button><button class="btn" onclick="leaveVisit()">Abbrechen</button></div>
- ${ve.id?'<button class="btn bad wide" style="margin-top:8px" onclick="delVisit()">Termin löschen</button>':''}</section>`;
+ ${ve.id?`<div class="ibs"><button class="ib del" aria-label="Löschen" onclick="delVisit()">${ICON_BIN}</button></div>`:''}</section>`;
 }
 function matsHtml(){return ve.mats.map((m,i)=>`<div class="mrow"><input class="mq" value="${esc(m.q)}" placeholder="z. B. 20 m"><input class="mn" list="ml" value="${esc(m.n)}" placeholder="Material"><button type="button" class="btn bad" onclick="delRow(${i})">×</button></div>`).join('')||'<div class="mrow"><span class="mut" style="grid-column:1/-1;padding:10px">Noch kein Material eingetragen.</span></div>'}
 function readMats(){const q=[...document.querySelectorAll('.mq')],n=[...document.querySelectorAll('.mn')];return n.map((el,i)=>({q:q[i].value.trim(),n:el.value.trim()}))}
@@ -614,7 +615,7 @@ function vAbs(){
  <div class="row"><label>Von<input id="a-f" type="date" value="${td}"></label><label>Bis<input id="a-b" type="date" value="${td}"></label></div>
  <p class="mut" style="margin-top:0">Wochenenden werden übersprungen.</p>
  <div class="row"><button class="btn pri" onclick="saveAbs()">Speichern</button><button class="btn" onclick="abBack()">Zurück</button></div></section>
- ${rs.length?'<h2>Eingetragen</h2>':''}${rs.map(a=>`<section class="card"><div class="li"><span><b>${AT[a.type]}</b><br>${dm(a.from)}${a.to!==a.from?' bis '+dm(a.to):''}</span><button class="btn bad" onclick="delAbs('${a.id}')">Löschen</button></div></section>`).join('')}`;
+ ${rs.length?'<h2>Eingetragen</h2>':''}${rs.map(a=>`<section class="card"><div class="li"><span><b>${AT[a.type]}</b><br>${dm(a.from)}${a.to!==a.from?' bis '+dm(a.to):''}</span><button class="ib del" aria-label="Löschen" onclick="delAbs('${a.id}')">${ICON_BIN}</button></div></section>`).join('')}`;
 }
 function abBack(){if(T==='abw')go('mehr');else{ab=null;render()}}
 function saveAbs(){const f=$('#a-f').value;if(!f)return;let b=$('#a-b').value||f;if(b<f)b=f;S.abs=S.abs||[];S.abs.push({id:uid(),from:f,to:b,type:$('#a-t').value});save();render()}
@@ -641,12 +642,12 @@ function editKd(n){kd=n;ko='';kw='';kdE=true;render();window.scrollTo(0,0)}
 function kdCard(a,part){
  const c=ko?(objOf(kd,ko)||{}):((S.ci&&S.ci[kd])||{addr:'',tel:'',todos:[]});const ad=ko?ko:c.addr;
  const tel=String(c.tel||'').replace(/[^\d+]/g,'');
- if(part==='b')return `<section class="card"><label>Name<input id="c-r" value="${esc(kd)}"></label><button class="btn wide" style="margin:0" onclick="renameK()">Namen ändern</button>${(a.length||(c.obj||[]).length)?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delK()">Kunde löschen</button>'}</section>`;
+ if(part==='b')return `<section class="card"><label>Name<input id="c-r" value="${esc(kd)}"></label><div class="ibs"><button class="ib" aria-label="Namen ändern" onclick="renameK()">${ICON_PEN}</button>${(a.length||(c.obj||[]).length)?'':`<button class="ib del" aria-label="Löschen" onclick="delK()">${ICON_BIN}</button>`}</div></section>`;
  return `<section class="card">${ko?'':`<label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
  <button type="button" class="btn wide" style="margin:0 0 8px" onclick="mapsPanel()">Adresse in Google Maps suchen</button>
  <div id="mp" hidden class="note"><label>Wonach soll ich suchen?<input id="mp-q" placeholder="z. B. Düngemittelwerk Coswig" onkeydown="if(event.key==='Enter')mapsGo()"></label><button type="button" class="btn pri wide" style="margin:0 0 8px" onclick="mapsGo()">In Maps öffnen</button><p class="mut" style="margin:0">Tippe in Maps auf den richtigen Eintrag, dann auf <b>Teilen</b> und wähle <b>ATWork</b>. Die Adresse kommt dann hierher.</p></div>`}
  <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
- ${tel||ad?`<div class="row">${tel?`<a class="btn" href="tel:${tel}">Anrufen</a>`:''}${ad?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">Route</a>`:''}</div>`:''}</section>
+ ${tel||ad?`<div class="row">${tel?`<a class="btn ico" href="tel:${tel}">${ICON_PHONE}Anrufen</a>`:''}${ad?`<a class="btn ico" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">${ICON_PIN}Route</a>`:''}</div>`:''}</section>
  ${todoCard(c)}`;
 }
 function todoCard(c){return `<h2>Merkzettel</h2><section class="card">${(c.todos||[]).map(t=>`<div class="li"><input type="checkbox" style="width:26px;min-height:26px;margin:0" ${t.done?'checked':''} onchange="tgTodo('${t.id}')"><span${t.done?' style="text-decoration:line-through;color:var(--mut)"':''}>${esc(t.t)}</span><button class="btn bad" onclick="delTodo('${t.id}')">×</button></div>`).join('')}
@@ -703,12 +704,12 @@ function vObj(a){
  const o=objOf(kd,ko),b=a.filter(x=>x.v.obj===ko),used=w=>b.some(x=>x.v.wo===w);
  return `<button class="back" onclick="closeOb()">‹ ${esc(kd)}</button><h1>${esc(ko)}</h1>
  ${kdCard([],'t')}
- <h2>Wohnungen</h2><section class="card">${o.wo.map((w,i)=>{const n=((o.wt&&o.wt[w]&&o.wt[w].todos)||[]).filter(t=>!t.done).length,k=b.filter(x=>x.v.wo===w).length;return `<div class="li"><button type="button" class="wr" onclick="openWo(${i})"><b>${esc(w)}</b><span class="mut">${k} ${k===1?'Termin':'Termine'}${n?' · '+n+' offen':''}</span></button><button type="button" class="btn" style="display:flex;align-items:center;gap:6px" onclick="zFor(${i})"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>Zettel</button></div>`}).join('')||'<span class="mut">Noch keine Wohnung.</span>'}
+ <h2>Wohnungen</h2><section class="card">${o.wo.map((w,i)=>{const n=((o.wt&&o.wt[w]&&o.wt[w].todos)||[]).filter(t=>!t.done).length,k=b.filter(x=>x.v.wo===w).length;return `<div class="li"><button type="button" class="wr" onclick="openWo(${i})"><b>${esc(w)}</b><span class="mut">${k} ${k===1?'Termin':'Termine'}${n?' · '+n+' offen':''}</span></button><button type="button" class="ib" aria-label="Zettel" onclick="zFor(${i})">${ICON_DOC}</button></div>`}).join('')||'<span class="mut">Noch keine Wohnung.</span>'}
  <div class="row"><input id="o-nw" placeholder="Neue Wohnung, z. B. EG links" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="addWoK()">Hinzufügen</button></div></section>
  <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
  ${tItems(b)}
  <h2>Für den Zettel</h2><section class="card"><label>Kürzel bei „Projekt“<input value="${esc(o.kz||kd+' '+ko)}" onchange="setKz(this.value)"></label></section>
- <section class="card"><label>Name des Hauses<input id="o-r" value="${esc(ko)}"></label><button class="btn wide" style="margin:0" onclick="renameO()">Namen ändern</button>${b.length?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delO()">Haus löschen</button>'}</section>`;
+ <section class="card"><label>Name des Hauses<input id="o-r" value="${esc(ko)}"></label><div class="ibs"><button class="ib" aria-label="Namen ändern" onclick="renameO()">${ICON_PEN}</button>${b.length?'':`<button class="ib del" aria-label="Löschen" onclick="delO()">${ICON_BIN}</button>`}</div></section>`;
 }
 function openWo(i){kw=objOf(kd,ko).wo[i];render();window.scrollTo(0,0)}
 function closeWo(){kw='';render();window.scrollTo(0,0)}
@@ -725,7 +726,7 @@ function vWo(a){
  ${pls.length?'<h2>Geplant</h2>'+pls.map(planItem).join(''):''}
  <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
  ${tItems(b)}
- <section class="card"><label>Name der Wohnung<input id="w-r" value="${esc(kw)}"></label><button class="btn wide" style="margin:0" onclick="renameWo()">Namen ändern</button>${b.length||pls.length?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delWo()">Wohnung löschen</button>'}</section>`;
+ <section class="card"><label>Name der Wohnung<input id="w-r" value="${esc(kw)}"></label><div class="ibs"><button class="ib" aria-label="Namen ändern" onclick="renameWo()">${ICON_PEN}</button>${b.length||pls.length?'':`<button class="ib del" aria-label="Löschen" onclick="delWo()">${ICON_BIN}</button>`}</div></section>`;
 }
 function addWoK(){const v=$('#o-nw').value.trim();if(!v)return;const o=ciW();o.wo=o.wo||[];if(!o.wo.some(w=>w.toLowerCase()===v.toLowerCase()))o.wo.push(v);save();render()}
 function delWoK(i){ciW().wo.splice(i,1);save();render()}
@@ -855,7 +856,7 @@ const planTxt=p=>[p.customer,p.obj,p.wo].filter(Boolean).join(', ');
 function planItem(p){const n=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done).length;return `<button class="item" onclick="editPlan('${p.id}')"><b>${p.time?p.time+' Uhr, ':''}${esc(planTxt(p))}</b>${p.note?`<span>${esc(p.note)}</span>`:''}${n?`<span style="color:var(--sig)">${n} offene${n>1?'':'r'} Punkt${n>1?'e':''} im Merkzettel</span>`:''}</button>`}
 function planCard(p,today){
  const o=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done);
- return `<section class="card" style="border-left:6px solid var(--sig)"><p class="lbl">${p.time?p.time+' Uhr':'Ohne Uhrzeit'}</p><p style="margin:2px 0 6px"><b>${esc(planTxt(p))}</b></p>${p.note?`<p style="margin:0 0 6px">${esc(p.note)}</p>`:''}${o.length?`<p class="lbl" style="margin:6px 0 2px">Im Merkzettel offen</p><ul class="pl">${o.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}<div class="row" style="margin-top:8px">${today?`<button class="btn pri" onclick="startPlan('${p.id}')">Jetzt starten</button>`:''}<button class="btn" onclick="editPlan('${p.id}')">Ändern</button></div></section>`;
+ return `<section class="card" style="border-left:6px solid var(--sig)"><p class="lbl">${p.time?p.time+' Uhr':'Ohne Uhrzeit'}</p><p style="margin:2px 0 6px"><b>${esc(planTxt(p))}</b></p>${p.note?`<p style="margin:0 0 6px">${esc(p.note)}</p>`:''}${o.length?`<p class="lbl" style="margin:6px 0 2px">Im Merkzettel offen</p><ul class="pl">${o.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}<div class="row" style="margin-top:8px">${today?`<button class="btn pri" onclick="startPlan('${p.id}')">Jetzt starten</button>`:''}<button class="ib" aria-label="Bearbeiten" onclick="editPlan('${p.id}')">${ICON_PEN}</button></div></section>`;
 }
 function newPlan(k){pl={id:null,date:k,time:'08:00',customer:'',obj:'',wo:'',note:'',_cn:''};render();window.scrollTo(0,0)}
 function editPlan(id){const p=plans().find(x=>x.id===id);if(!p)return;pl=Object.assign({},p,{_cn:p.customer});render();window.scrollTo(0,0)}
@@ -867,7 +868,7 @@ function vPlan(){
  <button class="btn pri wide" onclick="savePlan()">Termin speichern</button>
  ${pl.id?'<button class="btn wide" onclick="planIcs()">In Handy-Kalender übernehmen</button>':''}
  <button class="btn wide" onclick="pl=null;render()">Abbrechen</button>
- ${pl.id?'<button class="btn bad wide" onclick="delPlan(this)">Termin löschen</button>':''}</section>`;
+ ${pl.id?`<div class="ibs"><button class="ib del" aria-label="Löschen" onclick="delPlan(this)">${ICON_BIN}</button></div>`:''}</section>`;
 }
 function savePlan(){
  const c=$('#v-c').value.trim();if(!c){toast('Bitte einen Kunden wählen.');return}
@@ -910,7 +911,7 @@ function delVisit(){const d=S.days.find(x=>x.id===ve.dayId);const o=d.visits.fin
 /* Arbeiten */
 function vArbeiten(){
  return `<h1>Arbeiten</h1><section class="card"><label>Neue Arbeit<input id="a-n" placeholder="z. B. FI-Schalter getauscht"></label><button class="btn pri wide" onclick="addA()">Arbeit speichern</button></section>
- <section class="card">${S.tasks.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delA(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch keine Arbeiten gespeichert.</p>'}</section>`;
+ <section class="card">${S.tasks.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="ib del" aria-label="Löschen" onclick="delA(${i})">${ICON_BIN}</button></div>`).join('')||'<p class="mut">Noch keine Arbeiten gespeichert.</p>'}</section>`;
 }
 function addA(){const v=$('#a-n').value.trim();if(v&&!S.tasks.includes(v)){S.tasks.push(v);save()}render()}
 function delA(i){S.tasks.splice(i,1);save();render()}
@@ -958,6 +959,7 @@ function matMaster(){
  <section class="card"><p class="mut" style="margin-top:0">Die Zeilen vom Materialzettel (Kabel, Gira, Kanal, Eaton …) in deine Liste übernehmen. Schon vorhandene bleiben unverändert.</p><button class="btn wide" style="margin:0" onclick="importCat()">Liste vom Zettel übernehmen</button></section>
  <section class="card">${S.mats.map((t,i)=>`<div class="li" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(t)}</span><select style="flex:1;margin:0" onchange="setMatG(${i},this.value)"><option value="">Automatisch: ${matGrp(t)}</option>${MG.map(g=>`<option ${((S.matg||{})[t]===g)?'selected':''}>${g}</option>`).join('')}</select><button class="ib del" aria-label="Löschen" onclick="delM(${i})">${ICON_BIN}</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
 }
+const ICON_PHONE='<svg class="pi" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',ICON_PIN='<svg class="pi" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',ICON_DOC='<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
 const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
 let crE=-1,crD=-1;
 const NI={
