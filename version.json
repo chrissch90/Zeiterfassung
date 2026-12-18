@@ -1,7 +1,8 @@
 {
- "version": "1.9.4",
+ "version": "1.9.5",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Monatszettel: Oben bei \"Ü\" steht jetzt der Überstunden-Stand vom Monatsanfang, also der Übertrag aus dem Vormonat. Vorher stand dort die Summe des laufenden Monats."
+  "Pause: Beim Beenden eines Arbeitstags wird jetzt die Pause von diesem Wochentag vorgeschlagen, auch wenn der Tag früher gestartet wurde.",
+  "Ändert du die Pause in Benutzer, gilt sie auch für den Arbeitstag, der gerade läuft."
  ]
 }

@@ -270,7 +270,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.9.4';
+const APP_VERSION='1.9.5';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -419,7 +419,7 @@ function discardHtml(d){
  return `<section class="card" style="border-color:#5a2b2b;margin-top:8px"><p style="margin:0 0 6px"><b>Diesen Arbeitstag wirklich löschen?</b></p><p class="mut" style="margin:0 0 10px">Begonnen um ${d.start} Uhr${n?'. '+n+' Kundentermin'+(n>1?'e werden':' wird')+' mit gelöscht':''}. Das geht nicht rückgängig.</p><div class="row"><button class="btn bad" onclick="discardDay()">Ja, löschen</button><button class="btn" onclick="render()">Nein</button></div></section>`;
 }
 function discardDay(){const d=openDay();if(d){d.visits.forEach(v=>(v.photos||[]).forEach(pDel));S.days=S.days.filter(x=>x.id!==d.id)}save();de=null;dq=false;render()}
-function closeDay(){const d=openDay();de=Object.assign({},d,{end:hm(new Date()),closing:true});render()}
+function closeDay(){const d=openDay();de=Object.assign({},d,{end:hm(new Date()),closing:true});if(Number(de.pause)===(Number(S.pause)||0))de.pause=pauseFor(de.date);render()}
 function editDay(id){de=Object.assign({},S.days.find(x=>x.id===id));render()}
 
 /* Tag bearbeiten */
@@ -995,7 +995,7 @@ const wzFr=r=>r.S.every(d=>d==='Sa'||d==='So');
 function wzTg(k,d){const r=wzR()[k];if(r.S.includes(d)){if(r.S.length>1)r.S=r.S.filter(x=>x!==d)}else r.S.push(d);r.S.sort((a,b)=>WZD.indexOf(a)-WZD.indexOf(b));wzNorm();save();render()}
 function wzRes(r){return r.free?'Frei, keine Arbeitszeit':'= <b>'+hz(sollOf(r))+' Std.</b> pro Tag'+(r.S.length>1?', '+r.S.length+' Tage':'')}
 function wzSum(){return hz(wzR().reduce((a,r)=>a+sollOf(r)*r.S.length,0))+' Std.'}
-function wzSet(k,f,v){wzR()[k][f]=v;save();const e=$('#wz-r'+k);if(e)e.innerHTML=wzRes(wzR()[k]);const t=$('#wz-sum');if(t)t.textContent=wzSum()}
+function wzSet(k,f,v){const r=wzR()[k],old=Number(r.pa)||0;r[f]=v;if(f==='pa'){const od=openDay();if(od&&r.S.includes(wdName(od.date))&&Number(od.pause)===old)od.pause=Number(v)||0}save();const e=$('#wz-r'+k);if(e)e.innerHTML=wzRes(wzR()[k]);const t=$('#wz-sum');if(t)t.textContent=wzSum()}
 function wzFree(k){const r=wzR()[k];r.free=!r.free;save();render()}
 const wdName=dt=>WZD[(new Date(dt+'T12:00:00').getDay()+6)%7];
 function wzRowFor(dt){const n=wdName(dt);return wzR().find(r=>r.S.includes(n))}
