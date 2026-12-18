@@ -35,6 +35,7 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .ib svg{width:22px;height:22px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ib.del svg{stroke:var(--bad)}.ib.del{border-color:#5a2f33}
 .ib.off{opacity:.35}
+.kh+select{margin-bottom:10px}.kh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.kl{font-size:.9rem;color:var(--mut)}.isw{display:flex;align-items:center;gap:8px;background:none;border:0;box-shadow:none;color:var(--mut);padding:4px 0;min-height:0;width:auto;font-size:.9rem;cursor:pointer}.isw b{font-weight:500}.isw.sn b{color:var(--ac)}.isw i{display:block;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:.2s}.isw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#e8f1fb;transition:.2s}.isw.sn i{background:#1f6fd1}.isw.sn i::after{left:23px}
 .ibs{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.ibs .ib{flex:0 0 46px}.btn svg.pi{width:20px;height:20px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.btn.ico{display:flex;align-items:center;justify-content:center;gap:7px}
 .msh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
 .msb{position:absolute;left:50%;transform:translateX(-50%);width:100%;max-width:560px;bottom:0;max-height:84%;overflow-y:auto;background:#0d1827;border-top:1px solid #2b5079;border-radius:22px 22px 0 0;padding:8px 14px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
@@ -273,7 +274,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.10.3';
+const APP_VERSION='1.11.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -643,7 +644,7 @@ function kdCard(a,part){
  const c=ko?(objOf(kd,ko)||{}):((S.ci&&S.ci[kd])||{addr:'',tel:'',todos:[]});const ad=ko?ko:c.addr;
  const tel=String(c.tel||'').replace(/[^\d+]/g,'');
  if(part==='b')return `<section class="card"><label>Name<input id="c-r" value="${esc(kd)}"></label><div class="ibs"><button class="ib" aria-label="Namen ändern" onclick="renameK()">${ICON_PEN}</button>${(a.length||(c.obj||[]).length)?'':`<button class="ib del" aria-label="Löschen" onclick="delK()">${ICON_BIN}</button>`}</div></section>`;
- return `<section class="card">${ko?'':`<label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
+ return `<section class="card">${ko?'':`<div class="kh" style="margin-bottom:10px"><span class="kl">Ohne Häuser und Wohnungen</span>${swHtml(indOf(kd))}</div><label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
  ${c.addr?'':`<button type="button" class="btn wide" style="margin:0 0 8px" onclick="mapsPanel()">Adresse in Google Maps suchen</button>
  <div id="mp" hidden class="note"><label>Wonach soll ich suchen?<input id="mp-q" placeholder="z. B. Düngemittelwerk Coswig" onkeydown="if(event.key==='Enter')mapsGo()"></label><button type="button" class="btn pri wide" style="margin:0 0 8px" onclick="mapsGo()">In Maps öffnen</button><p class="mut" style="margin:0">Tippe in Maps auf den richtigen Eintrag, dann auf <b>Teilen</b> und wähle <b>ATWork</b>. Die Adresse kommt dann hierher.</p></div>`}`}
  <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
@@ -682,8 +683,8 @@ function vKd(){
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
   ${kdCard(a,'t')}
-  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
-  <section class="card"><div class="row"><input id="no" placeholder="Neues Haus: Straße und Nr." style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>
+  ${indOf(kd)?'':`  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
+  <section class="card"><div class="row"><input id="no" placeholder="Neues Haus: Straße und Nr." style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>`}
   <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
   ${tItems(a)}
   ${ids.length?'<h2>Fotos</h2><div class="chips" id="kph"></div>':''}
@@ -738,13 +739,16 @@ const cname=()=>{const e=$('#v-c');return (e?e.value:cx().customer||'').trim()};
 function recentK(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{const k=d.date+(v.from||'');if(!m[v.customer]||m[v.customer]<k)m[v.customer]=k}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=''});return Object.keys(m).sort((a,b)=>m[b].localeCompare(m[a])||a.localeCompare(b,'de')).slice(0,6)}
 function kSel(cur){
  const a=Object.keys(custData());if(cur&&!a.includes(cur))a.push(cur);a.sort((x,y)=>x.localeCompare(y,'de'));
- return `<label>Kunde<select id="v-cs" onchange="kPick(this.value)"><option value="">Kunde wählen …</option>${a.map(n=>`<option value="${esc(n)}" ${n===cur?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">＋ Neuer Kunde …</option></select></label><input type="hidden" id="v-c" value="${esc(cur||'')}"><div id="kn" hidden><label>Name des neuen Kunden<input id="v-cn" placeholder="Name oder Ort" oninput="kNew()"></label></div>`;
+ return `<div class="kh"><span class="kl">Kunde</span>${swHtml(indOf(cur))}</div><select id="v-cs" aria-label="Kunde" onchange="kPick(this.value)"><option value="">Kunde wählen …</option>${a.map(n=>`<option value="${esc(n)}" ${n===cur?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">＋ Neuer Kunde …</option></select><input type="hidden" id="v-c" value="${esc(cur||'')}"><div id="kn" hidden><label>Name des neuen Kunden<input id="v-cn" placeholder="Name oder Ort" oninput="kNew()"></label></div>`;
 }
+const indOf=n=>!!(S.ci&&S.ci[n]&&S.ci[n].ind);
+const swHtml=on=>`<button type="button" class="isw${on?' sn':''}" id="ksw" role="switch" aria-checked="${on?'true':'false'}" onclick="toggleInd()"><b>Industrie</b><i></i></button>`;
+function toggleInd(){const f=!!$('#v-c'),n=f?cname():kd;if(!n){toast('Bitte zuerst einen Kunden wählen.');return}S.ci=S.ci||{};const c=S.ci[n]||(S.ci[n]={addr:'',tel:'',todos:[]});c.ind=!c.ind;if(c.ind&&f){cx().obj='';cx().wo=''}save();if(f)custChg();else render()}
 function kPick(v){const h=$('#v-c');if(v==='+'){h.value='';$('#kn').hidden=false;$('#v-cn').value='';$('#v-cn').focus()}else{h.value=v;$('#kn').hidden=true}custChg()}
 function kNew(){$('#v-c').value=$('#v-cn').value;custChg()}
-function custChg(){const n=cname();if(n!==cx()._cn){cx()._cn=n;cx().obj='';cx().wo=''}showTd();const b=$('#ob');if(b)b.innerHTML=obHtml()}
+function custChg(){const n=cname();if(n!==cx()._cn){cx()._cn=n;cx().obj='';cx().wo=''}showTd();const b=$('#ob');if(b)b.innerHTML=obHtml();const w=$('#ksw');if(w){const on=indOf(n);w.classList.toggle('sn',on);w.setAttribute('aria-checked',on)}}
 function obHtml(){
- const n=cname();if(!n)return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,cx().obj);let h='';
+ const n=cname();if(!n||indOf(n))return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,cx().obj);let h='';
  if(os.length)h+=`<label>Haus<select onchange="pickOs(this.value)"><option value="">Kein Haus</option>${os.map(x=>`<option value="${esc(x.n)}" ${cx().obj===x.n?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`;
  if(o&&o.wo.length)h+=`<label>Wohnung (kann leer bleiben)<select onchange="pickWs(this.value)"><option value="">Keine Wohnung</option>${o.wo.map(w=>`<option value="${esc(w)}" ${cx().wo===w?'selected':''}>${esc(w)}</option>`).join('')}</select></label>`;
  if(o)h+=`<details style="margin-bottom:10px"><summary class="mut">Neue Wohnung</summary><div class="row" style="margin-top:8px"><input id="v-nw" placeholder="z. B. EG links" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addWo()">Hinzufügen</button></div></details>`;

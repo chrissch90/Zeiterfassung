@@ -1,7 +1,9 @@
 {
- "version": "1.10.3",
+ "version": "1.11.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Hat ein Haus keine Wohnung, steht dort nicht mehr \"0 Wohnungen\"."
+  "Neuer Schalter \"Industrie\" neben dem Kunden. Ist er an, entfallen Haus und Wohnung.",
+  "Die App merkt sich den Schalter beim Kunden. Bei einem Industrie-Kunden fehlen auch auf der Kundenseite die Häuser.",
+  "Auf der Kundenseite kannst du den Schalter auch ein- und ausschalten. Bestehende Häuser bleiben gespeichert."
  ]
 }
