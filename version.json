@@ -1,11 +1,8 @@
 {
- "version": "1.7.0",
+ "version": "1.7.1",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Neue Seite \"Mitarbeiter\" unter Mehr (Name und Rolle).",
-  "Beim Kundentermin gibt es \"Wer ist dabei?\". Die Stunden der Kollegen rechnen sich aus deiner Zeit. Bei Bedarf änderst du ihre Zeit.",
-  "Jede Wohnung zeigt jetzt Stunden und Material aller Tage zusammen.",
-  "Knopf \"Zettel als PDF ansehen\": Stundenzettel und Materialzettel wie dein Vordruck.",
-  "Unter Material: \"Liste vom Zettel übernehmen\"."
+  "Kunden ändern: Oben rechts bei der Kundenliste gibt es jetzt einen Stift. Tippst du ihn an und dann auf einen Kunden, kannst du den Namen ändern oder den Kunden löschen.",
+  "Die Kundenseite ist dadurch aufgeräumter."
  ]
 }

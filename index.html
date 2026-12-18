@@ -184,7 +184,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .tile{position:relative}
 .tile .dot{top:8px;left:auto;right:8px;border-color:#142234}
 .clk{display:block;width:190px;height:190px;margin:2px auto 6px;filter:drop-shadow(0 0 14px rgba(60,160,255,.4))}
-.sr{margin:0 24px 8px 0}
+.sr{margin:0 24px 8px 0;display:flex;gap:8px}.sr .btn{flex:0 0 auto;min-width:52px;padding:0 12px}.sr .btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .sr input{margin:0}
 .grp{scroll-margin-top:14px;font-size:.8rem;font-weight:800;color:var(--sig);margin:12px 0 4px;letter-spacing:.08em}
 #kdl .item{width:calc(100% - 24px)}
@@ -223,9 +223,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.7.0';
+const APP_VERSION='1.7.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
-let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',pl=null,ab=null;
+let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -244,7 +244,7 @@ const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
-function go(t){T=t;pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
+function go(t){T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
  if(t==='upd'){const v=lsg('atwork-newver');if(v&&vgt(v,APP_VERSION)){lss('atwork-seenver',v);paintDot();chkUpd()}}}
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
@@ -545,9 +545,11 @@ function renameK(){
  S.days.forEach(d=>d.visits.forEach(v=>{if(v.customer===kd)v.customer=nn}));
  S.ci=S.ci||{};const o=S.ci[kd];
  if(o){const t=S.ci[nn];if(t){t.addr=t.addr||o.addr;t.tel=t.tel||o.tel;t.todos=[...(t.todos||[]),...(o.todos||[])];t.obj=[...(t.obj||[]),...(o.obj||[])]}else S.ci[nn]=o;delete S.ci[kd]}
- kd=nn;save();render();
+ plans().forEach(p=>{if(p.customer===kd)p.customer=nn});
+ kd='';kdE=false;ked=false;save();render();window.scrollTo(0,0);
 }
-function delK(){if(S.ci)delete S.ci[kd];kd='';save();render()}
+function delK(){if(S.ci)delete S.ci[kd];kd='';kdE=false;ked=false;save();render();window.scrollTo(0,0)}
+function editKd(n){kd=n;ko='';kw='';kdE=true;render();window.scrollTo(0,0)}
 function kdCard(a,part){
  const c=ko?(objOf(kd,ko)||{}):((S.ci&&S.ci[kd])||{addr:'',tel:'',todos:[]});const ad=ko?ko:c.addr;
  const tel=String(c.tel||'').replace(/[^\d+]/g,'');
@@ -571,8 +573,8 @@ function tdDone(id){const x=cx(),t=todosFor(cname(),x.obj,x.wo).find(y=>y.id===i
 function custData(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{(m[v.customer]=m[v.customer]||[]).push({d,v})}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=[]});return m}
 const vmin=x=>x.v.to?mins(x.v.from,x.v.to):0;
 const kl1=n=>{const c=String(n||'').trim().charAt(0).normalize('NFD').charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#'};
-function openKd(n){kd=n;ko='';kw='';render();window.scrollTo(0,0)}
-function closeKd(){kd='';ko='';kw='';render();window.scrollTo(0,0)}
+function openKd(n){kd=n;ko='';kw='';kdE=false;render();window.scrollTo(0,0)}
+function closeKd(){kd='';ko='';kw='';kdE=false;render();window.scrollTo(0,0)}
 function kdFilter(v){
  v=v.trim().toLowerCase();
  document.querySelectorAll('#kdl .item').forEach(e=>{e.style.display=e.dataset.n.toLowerCase().includes(v)?'':'none'});
@@ -584,6 +586,7 @@ function vKd(){
  if(kd&&m[kd]){
   const a=m[kd].sort((x,y)=>(y.d.date+y.v.from).localeCompare(x.d.date+x.v.from));
   const ids=a.flatMap(x=>x.v.photos||[]);
+  if(kdE)return `<button class="back" onclick="kdE=false;kd='';render()">‹ Zurück</button><h1>Kunde ändern</h1><p class="mut">Wenn du den Namen eines anderen Kunden eingibst, werden beide zusammengelegt.</p>${kdCard(a,'b')}`;
   if(ko&&objOf(kd,ko)){const oo=objOf(kd,ko);if(kw&&oo.wo.includes(kw))return vWo(a);kw='';return vObj(a)}ko='';kw='';
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
@@ -593,14 +596,14 @@ function vKd(){
   <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
   ${tItems(a)}
   ${ids.length?'<h2>Fotos</h2><div class="chips" id="kph"></div>':''}
-  ${kdCard(a,'b')}`;
+  `;
  }
  kd='';
  const names=Object.keys(m).sort((a,b)=>a.localeCompare(b,'de'));
  const have=new Set(names.map(kl1));let cur='',g='';
- names.forEach(n=>{const l=kl1(n);if(l!==cur){cur=l;g+=`<div class="grp" id="gp-${l==='#'?'hash':l}">${l}</div>`}g+=`<button class="item" data-n="${esc(n)}" onclick="openKd(this.dataset.n)"><b>${esc(n)}</b></button>`});
+ names.forEach(n=>{const l=kl1(n);if(l!==cur){cur=l;g+=`<div class="grp" id="gp-${l==='#'?'hash':l}">${l}</div>`}g+=`<button class="item"${ked?' style="border-color:#F2B705"':''} data-n="${esc(n)}" onclick="${ked?'editKd':'openKd'}(this.dataset.n)"><b>${esc(n)}</b></button>`});
  const letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ#'.split('').filter(l=>l!=='#'||have.has('#'));
- return '<h1>Kunden</h1>'+(names.length?`<div class="sr"><input id="ks" type="search" placeholder="Kunde suchen …" oninput="kdFilter(this.value)"></div><div id="kdl">${g}</div><div class="idx">${letters.map(l=>have.has(l)?`<button class="il" onclick="kdJump('${l}')">${l}</button>`:`<span class="il">${l}</span>`).join('')}</div>`:'<section class="card"><p class="mut" style="margin:0">Hier erscheinen deine Kunden, sobald du den ersten Kundentermin gespeichert hast.</p></section>')+'<h2>Neuer Kunde</h2><section class="card" style="margin-right:24px"><div class="row"><input id="nk" placeholder="Name oder Ort" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newK()">Anlegen</button></div></section>';
+ return '<h1>Kunden</h1>'+(names.length?`<div class="sr"><input id="ks" type="search" placeholder="Kunde suchen …" oninput="kdFilter(this.value)"><button class="btn ${ked?'pri':''}" aria-label="Kunden bearbeiten" aria-pressed="${ked}" onclick="ked=!ked;render()"><svg viewBox="0 0 24 24"><path d="M14 5l5 5L8 21H3v-5z"/><path d="M12 7l5 5"/></svg></button></div>${ked?'<p class="mut" style="margin:0 24px 8px 0">Tippe auf den Kunden, den du ändern oder löschen willst.</p>':''}<div id="kdl">${g}</div><div class="idx">${letters.map(l=>have.has(l)?`<button class="il" onclick="kdJump('${l}')">${l}</button>`:`<span class="il">${l}</span>`).join('')}</div>`:'<section class="card"><p class="mut" style="margin:0">Hier erscheinen deine Kunden, sobald du den ersten Kundentermin gespeichert hast.</p></section>')+'<h2>Neuer Kunde</h2><section class="card" style="margin-right:24px"><div class="row"><input id="nk" placeholder="Name oder Ort" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newK()">Anlegen</button></div></section>';
 }
 function tItems(a){return a.map(x=>`<button class="item" onclick="editVisitK('${x.d.id}','${x.v.id}')"><b>${wd(x.d.date)} ${dm(x.d.date)}</b>${(x.v.obj||x.v.wo)&&!ko?`<span>${esc([x.v.obj,x.v.wo].filter(Boolean).join(', '))}</span>`:(ko&&x.v.wo?`<span>${esc(x.v.wo)}</span>`:'')}<span>${x.v.from} bis ${x.v.to||'offen'}${x.v.to?', '+fmtMin(vmin(x)):''}</span><span>${esc((x.v.works||[]).join(', '))}</span>${(x.v.photos||[]).length?`<span>${x.v.photos.length} Foto${x.v.photos.length>1?'s':''}</span>`:''}</button>`).join('')}
 function openOb(n){ko=n;kw='';render();window.scrollTo(0,0)}
