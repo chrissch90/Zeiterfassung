@@ -1,12 +1,11 @@
 {
- "version": "1.6.0",
+ "version": "1.7.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Auf Tagen in der Zukunft kannst du jetzt einen Kundentermin planen (Kunde, Haus, Wohnung, Uhrzeit, Notiz).",
-  "Geplante Tage haben im Kalender einen gelben Punkt.",
-  "Am Tag selbst steht der Termin auf der Startseite. \"Jetzt starten\" macht daraus einen echten Kundentermin.",
-  "Am Vortag erinnert dich die Startseite (\"Morgen geplant\") mit einem roten Punkt bei \"Heute\".",
-  "Jede Wohnung hat jetzt ihren eigenen Merkzettel. Beim Planen und beim Termin siehst du die offenen Punkte.",
-  "Geplante Termine kannst du mit Erinnerung in den Handy-Kalender übernehmen."
+  "Neue Seite \"Mitarbeiter\" unter Mehr (Name und Rolle).",
+  "Beim Kundentermin gibt es \"Wer ist dabei?\". Die Stunden der Kollegen rechnen sich aus deiner Zeit. Bei Bedarf änderst du ihre Zeit.",
+  "Jede Wohnung zeigt jetzt Stunden und Material aller Tage zusammen.",
+  "Knopf \"Zettel als PDF ansehen\": Stundenzettel und Materialzettel wie dein Vordruck.",
+  "Unter Material: \"Liste vom Zettel übernehmen\"."
  ]
 }

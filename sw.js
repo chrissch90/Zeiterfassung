@@ -1,6 +1,6 @@
 // Zeiterfassung: Offline-Speicher der App-Dateien.
 // Bei einer neuen App-Version die Zahl bei CACHE erhöhen.
-const CACHE = 'zeiterfassung-v14';
+const CACHE = 'zeiterfassung-v15';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'logo-start.png'];
 
 self.addEventListener('install', e => {

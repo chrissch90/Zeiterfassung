@@ -160,6 +160,20 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 #ab .fo .nm i{font-weight:600;color:#fff}
 @media (prefers-reduced-motion:reduce){#ab *{animation:none!important;transition:none!important}#ab .ft{opacity:1;transform:none}}
 @media print{#ab,.abbtn{display:none!important}}
+#zpv{display:none;position:fixed;inset:0;z-index:150;background:#cfd6dd;overflow:auto;padding:10px}
+#zpv .zbar{position:sticky;top:0;z-index:2;background:#07101a;padding:8px;border-radius:12px;margin:0 0 10px;display:flex;gap:8px}
+#zpv .zbar .btn{margin:0;flex:1}
+.ztw{margin:0 auto 10px;width:210mm}
+.ztp{width:210mm;height:297mm;background:#fff;color:#000;font-family:Calibri,Carlito,Arial,sans-serif;padding:10mm 14mm;position:relative;overflow:hidden}
+.zth{display:flex;justify-content:space-between;font-size:11pt;margin:0 0 6mm 4mm}
+.ztf{border:2px solid #000}.zph{height:14mm;border-bottom:2px solid #000}
+.ztp table{border-collapse:collapse;width:100%}.ztp td{border:1px solid #333;height:5.2mm;line-height:1;padding:0 2mm;font-size:10pt;text-align:center;color:#000;background:#fff}
+.ztb{border-bottom:2px solid #000}.zhd td{border-bottom:2px solid #000;border-top:2px solid #000}.znm{text-align:left!important;width:26%}.zsm{border-left:2px solid #000!important;width:15%;font-weight:600}
+.zfo{position:relative;height:21mm;border-top:2px solid #000}.zfs,.zfr{position:absolute;right:20mm;font-size:11pt}.zfs{top:2mm}.zf1{top:9mm}.zf2{top:15mm}
+.ztm td{height:4.95mm!important;text-align:left!important}.ztm td.zq{width:22%;text-align:center!important;font-weight:600}.ztm .zex td{color:#0a3d91}
+.zsn{position:absolute;bottom:6mm;right:14mm;font-size:12pt}
+@media print{@page{size:A4;margin:0}html:has(body.ztp-on),body.ztp-on{background:#fff!important;padding:0!important}body.ztp-on #app,body.ztp-on nav,body.ztp-on #toast,body.ztp-on #ab,body.ztp-on #zpv .zbar{display:none!important}body.ztp-on #zpv{display:block!important;position:static;padding:0;background:#fff;overflow:visible}body.ztp-on .ztw{margin:0;zoom:1!important;page-break-after:always;break-after:page}}
+
 .toast{position:fixed;left:16px;right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:20;padding:12px 14px;border-radius:12px;background:#0b1522;border:1px solid #6bbcff;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 22px rgba(60,160,255,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:none}
 .pulse{animation:pls 0.7s ease-in-out 3}
@@ -183,6 +197,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <div id="intro"><div class="gl"></div><div class="lw"><img src="logo-start.png" alt="ATWork"><div class="sh"></div></div><div class="sl">Zeiterfassung für das Handwerk</div><div class="ln"></div><div class="nm">Entwickelt von <b>Christopher Schwarz</b></div><div class="hn">Tippen zum Überspringen</div></div>
 <script>(function(){var e=document.getElementById('intro'),done=false,seen=false;try{seen=sessionStorage.getItem('atwork-intro')==='1';sessionStorage.setItem('atwork-intro','1')}catch(x){}if(seen){e.remove();return}function weg(){if(done)return;done=true;e.classList.add('aus');setTimeout(function(){e.remove()},480)}e.addEventListener('click',weg);setTimeout(weg,2600);window.__introWeg=weg})();</script>
 <main id="app"></main>
+<div id="zpv"></div>
 <div id="toast" class="toast noprint" role="status" aria-live="polite"></div>
 <nav class="noprint">
 <button class="ni" data-t="heute" onclick="go('heute')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Heute<i class="dot" id="dheute" hidden></i></button>
@@ -208,7 +223,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.6.0';
+const APP_VERSION='1.7.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -394,7 +409,7 @@ function tg(i){const all=[...S.tasks];ve.works.forEach(w=>{if(!all.includes(w))a
 function addW(){const v=$('#v-w').value.trim();if(!v)return;if(!S.tasks.includes(v))S.tasks.push(v);if(!ve.works.includes(v))ve.works.push(v);$('#v-w').value='';save();$('#chips').innerHTML=chipsHtml()}
 function vVisit(){ve.photos=[...(ve.photos||[])];if(ve._cn===undefined)ve._cn=ve.customer;
  return `<h1>Beim Kunden</h1><section class="card">
- <label>Kunde<input id="v-c" list="kl" value="${esc(ve.customer)}" placeholder="Name oder Ort" oninput="custChg()"></label><div class="chips" id="kc">${kcHtml()}</div><div id="ob">${obHtml()}</div><div id="td"></div>
+ <label>Kunde<input id="v-c" list="kl" value="${esc(ve.customer)}" placeholder="Name oder Ort" oninput="custChg()"></label><div class="chips" id="kc">${kcHtml()}</div><div id="ob">${obHtml()}</div><div id="cr">${crHtml()}</div><div id="td"></div>
  <div class="row"><label>Ankunft<input id="v-f" type="time" value="${ve.from}"></label><label>Ende<input id="v-t" type="time" value="${ve.to}"></label></div>
  <h2 style="margin-top:0">Erledigte Arbeiten</h2><div class="chips" id="chips">${chipsHtml()}</div>
  <div class="row" style="margin-bottom:12px"><input id="v-w" placeholder="Neue Arbeit eintragen" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addW()">Hinzufügen</button></div>
@@ -517,7 +532,7 @@ function abBack(){if(T==='abw')go('mehr');else{ab=null;render()}}
 function saveAbs(){const f=$('#a-f').value;if(!f)return;let b=$('#a-b').value||f;if(b<f)b=f;S.abs=S.abs||[];S.abs.push({id:uid(),from:f,to:b,type:$('#a-t').value});save();render()}
 function delAbs(id){S.abs=(S.abs||[]).filter(x=>x.id!==id);save();render()}
 const vloc=v=>[v.customer,v.obj,v.wo].filter(Boolean).join(', ');
-const vsub=v=>{const t=[v.obj,v.wo].filter(Boolean).join(', ');return t?`<br><span class="mut">${esc(t)}</span>`:''};
+const vsub=v=>{const t=[[v.obj,v.wo].filter(Boolean).join(', '),(v.crew||[]).length?'Dabei: '+v.crew.join(', '):''].filter(Boolean).join(' · ');return t?`<br><span class="mut">${esc(t)}</span>`:''};
 const objOf=(cn,on)=>{const c=S.ci&&S.ci[cn];return on&&c?(c.obj||[]).find(o=>o.n===on):null};
 function ciW(){S.ci=S.ci||{};const c=S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]});if(ko){const o=(c.obj||[]).find(x=>x.n===ko);if(o)return kw?woT(o,kw):o}return c}
 function setCi(k,v){ciW()[k]=v.trim();save();render()}
@@ -599,6 +614,7 @@ function vObj(a){
  <div class="row"><input id="o-nw" placeholder="Neue Wohnung, z. B. EG links" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="addWoK()">Hinzufügen</button></div></section>
  <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
  ${tItems(b)}
+ <h2>Für den Zettel</h2><section class="card"><label>Kürzel bei „Projekt“<input value="${esc(o.kz||kd+' '+ko)}" onchange="setKz(this.value)"></label></section>
  <section class="card"><label>Name des Hauses<input id="o-r" value="${esc(ko)}"></label><button class="btn wide" style="margin:0" onclick="renameO()">Namen ändern</button>${b.length?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delO()">Haus löschen</button>'}</section>`;
 }
 function openWo(i){kw=objOf(kd,ko).wo[i];render();window.scrollTo(0,0)}
@@ -610,6 +626,8 @@ function delWo(){const o=objOf(kd,ko);o.wo=o.wo.filter(w=>w!==kw);if(o.wt)delete
 function vWo(a){
  const b=a.filter(x=>x.v.obj===ko&&x.v.wo===kw),pls=plans().filter(p=>p.customer===kd&&p.obj===ko&&p.wo===kw).sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
  return `<button class="back" onclick="closeWo()">‹ ${esc(ko)}</button><h1>${esc(kw)}</h1><p class="mut" style="margin:-6px 0 12px">${esc(kd)}, ${esc(ko)}</p>
+ <button class="btn pri wide" onclick="zOpen()">Zettel als PDF ansehen</button>
+ ${woStat(b)}
  ${todoCard(ciW())}
  ${pls.length?'<h2>Geplant</h2>'+pls.map(planItem).join(''):''}
  <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
@@ -639,6 +657,88 @@ function pickO(i){const o=S.ci[cname()].obj[i];cx().obj=cx().obj===o.n?'':o.n;cx
 function pickW(i){const w=objOf(cname(),cx().obj).wo[i];cx().wo=cx().wo===w?'':w;$('#ob').innerHTML=obHtml();showTd()}
 function addWo(){const v=$('#v-nw').value.trim();if(!v)return;const o=objOf(cname(),cx().obj);if(!o.wo.includes(v))o.wo.push(v);cx().wo=v;save();$('#ob').innerHTML=obHtml()}
 function addOb(){const v=$('#v-no').value.trim(),n=cname();if(!v||!n)return;S.ci=S.ci||{};const c=S.ci[n]||(S.ci[n]={addr:'',tel:'',todos:[]});c.obj=c.obj||[];const ex=c.obj.find(o=>o.n.toLowerCase()===v.toLowerCase());if(!ex)c.obj.push({n:v,tel:'',todos:[],wo:[]});cx().obj=ex?ex.n:v;cx().wo='';save();custChg()}
+
+/* Mitarbeiter und Zettel der Wohnung */
+const ZG2=[["Nym-J 3x1,5","Nym-J 5x1,5","Nym-J 3x2,5","Nym-J 5x2,5","Nym-J 5x4","Nym-J 5x6","Nym-J 5x10"],
+["PROT Datenkabel Cat7","PROT Koaxial Kabel","J-Y(ST)Y 2x2x0,6 RG100m grau","J-Y(ST)Y 2x2x0,8 RG100m grau","J-Y(ST)Y 4x2x0,8 RG100m grau","KNX/EIB-Busleitung Eca J-Y(ST)Y 2x2x0,8"],
+["Gira Steckdose UP","Gira Schalter UP + Wippe","Gira Serienschalter + Wippe","Gira Kreuzschalter + Wippe","Gira Taster UP 230V + Wippe"],
+["Gira Rahmen 1F","Gira Rahmen 2F","Gira Rahmen 3F","Gira Rahmen 4F","Gira Rahmen 5F"],
+["Kanal 2020","Kanal 4040","Kanal 4060","Kanal 60110"],
+["Eaton LS B10","Eaton LS B13","Eaton LS B16","Eaton LS B16 3pol","Eaton LS","Eaton FI 4pol 30mA","Eaton Variöschiene EVG-3PHAS/12MODU","Eaton FI LS B16","Hager D02 Element 3pol","D02 Sicherung","Hager AP Verteiler 2 / 3 / 4 Reihig","Hauptleitungsabzweigklemme 4 Anschl.","Hauptleitungsabzweigklemme 6 Anschl.","Hauptleitungsabzweigklemme 8 Anschl.","Aderleitung H07 v-k 10qmm"]],ZG3=[["Gira Steckdose AP WG 1F","Gira Steckdose AP WG 2F","Gira Schalter AP WG","Gira Schalter Steckdosen Kombi"],["CEE Steckdose 16A","CEE Steckdose 32A"],["PVC Rohr M16","PVC Rohr M25","PVC Rohr M32","PVC Rohr M40"],
+["PROT Kabelklammer einseitig 125mm PKK1 125","PROT Kabelklammer zweiseitig 220mm PKK2 220","1 Paket Schlaufendübel","Unterputzdosen","PROT Geräteverbindungsdose PSGVD Schnellmontage (05106824)","Hohlwanddosen"]],ZCAT=[...ZG2.flat(),...ZG3.flat()];
+const crew=()=>S.crew||(S.crew=[]);
+const meName=()=>{const p=String(S.name||'').trim().split(/\s+/);return p[p.length-1]||'Ich'};
+const vh=(v,k)=>{if(!v.to)return 0;if(k==='#me')return mins(v.from,v.to)/60;if(!(v.crew||[]).includes(k))return 0;const o=(v.cx||{})[k]||{};return mins(o.from||v.from,o.to||v.to)/60};
+const fh=x=>x?String(+x.toFixed(2)).replace('.',','):'';
+function vMit(){
+ const u=new Set(S.days.flatMap(d=>d.visits.flatMap(v=>v.crew||[])));
+ return `<h1>Mitarbeiter</h1><section class="card"><p class="mut" style="margin-top:0">Diese Namen stehen auf dem Stundenzettel der Wohnung. Sie bleiben nur auf deinem Handy.</p>
+ <div class="li"><span><b>${esc(meName())}</b> (du)<br><span class="mut">Monteur</span></span></div>
+ ${crew().map((c,i)=>`<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span></span>${u.has(c.n)?'<span class="mut">in Terminen</span>':`<button class="btn bad" onclick="delCrew(${i})">Löschen</button>`}</div>`).join('')}</section>
+ <h2>Neuer Mitarbeiter</h2><section class="card"><label>Name<input id="cr-n" placeholder="z. B. Meier"></label><label>Rolle<select id="cr-r"><option value="M">Monteur</option><option value="A">Azubi</option></select></label><button class="btn pri wide" onclick="addCrew()">Hinzufügen</button></section>`;
+}
+function addCrew(){const n=$('#cr-n').value.trim();if(!n||crew().some(c=>c.n===n)||n===meName())return;crew().push({n,r:$('#cr-r').value});save();render()}
+function delCrew(i){crew().splice(i,1);save();render()}
+function crHtml(){
+ const c=crew();if(!c.length||!ve)return '';
+ ve.crew=[...(ve.crew||[])];ve.cx=JSON.parse(JSON.stringify(ve.cx||{}));
+ let h=`<p class="lbl">Wer ist dabei?</p><div class="chips">${c.map((p,i)=>`<button type="button" class="chip ${ve.crew.includes(p.n)?'on':''}" onclick="tgCrew(${i})">${esc(p.n)}</button>`).join('')}</div>`;
+ ve.crew.forEach(n=>{const o=ve.cx[n];h+=o?`<div class="row" style="margin:0 0 8px;align-items:center"><span style="flex:0 0 76px">${esc(n)}</span><input type="time" value="${o.from||''}" onchange="setCx('${esc(n)}','from',this.value)" style="margin:0"><input type="time" value="${o.to||''}" onchange="setCx('${esc(n)}','to',this.value)" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="cxOff('${esc(n)}')">×</button></div>`:`<p class="mut" style="margin:0 0 8px">${esc(n)}: gleiche Zeit wie du. <span style="color:var(--ac);text-decoration:underline" onclick="cxOn('${esc(n)}')">Zeit ändern</span></p>`});
+ return h;
+}
+function crRef(){const e=$('#cr');if(e)e.innerHTML=crHtml()}
+function tgCrew(i){const n=crew()[i].n;ve.crew=ve.crew||[];if(ve.crew.includes(n)){ve.crew=ve.crew.filter(x=>x!==n);if(ve.cx)delete ve.cx[n]}else ve.crew.push(n);crRef()}
+function cxOn(n){ve.cx=ve.cx||{};ve.cx[n]={from:'',to:''};crRef()}
+function cxOff(n){delete ve.cx[n];crRef()}
+function setCx(n,k,v){ve.cx[n][k]=v}
+function setKz(v){ciW().kz=v.trim();save()}
+function importCat(){let n=0;ZCAT.forEach(x=>{if(!S.mats.some(m=>m.toLowerCase()===x.toLowerCase())){S.mats.push(x);n++}});save();render();toast(n?n+' Materialien übernommen.':'Alle Materialien sind schon in deiner Liste.')}
+function matSumB(b){
+ const cat={},ex={},ci=n=>ZCAT.find(c=>c.toLowerCase()===String(n).trim().toLowerCase());
+ b.forEach(x=>(x.v.mats||[]).forEach(m=>{const c=ci(m.n),T=c?cat:ex,k=c||String(m.n).trim();const o=T[k]||(T[k]={u:{},t:[]});const q=String(m.q||'').trim();if(!q)return;const mt=q.match(/^([\d.,]+)\s*(.*)$/);if(mt&&!isNaN(parseFloat(mt[1].replace(',','.')))){const un=mt[2].trim();o.u[un]=(o.u[un]||0)+parseFloat(mt[1].replace(',','.'))}else o.t.push(q)}));
+ return {cat,ex};
+}
+const qtxt=o=>o?[...Object.keys(o.u).map(u=>fh(o.u[u])+(u?' '+u:'')),...o.t].join(' + '):'';
+function woStat(b){
+ const P=[{n:meName(),k:'#me'},...crew().map(c=>({n:c.n,k:c.n}))],ds=[...new Set(b.map(x=>x.d.date))].sort();
+ const hr=(p,d)=>b.filter(x=>x.d.date===d).reduce((s,x)=>s+vh(x.v,p.k),0);
+ const tot=p=>ds.reduce((a,d)=>a+hr(p,d),0),act=P.filter((p,i)=>i===0||tot(p)>0);
+ const ms=matSumB(b),mk=[...Object.keys(ms.cat),...Object.keys(ms.ex)];
+ return `<h2>Stunden der Wohnung</h2><section class="card" style="overflow:auto">${ds.length?`<table><tr><th>Name</th>${ds.map(d=>`<th>${dm(d).slice(0,6)}</th>`).join('')}<th>Summe</th></tr>${act.map(p=>`<tr><td>${esc(p.n)}</td>${ds.map(d=>`<td>${fh(hr(p,d))}</td>`).join('')}<td><b>${fh(tot(p))}</b></td></tr>`).join('')}</table><p class="mut" style="margin:8px 0 0">Gesamt ${fh(P.reduce((a,p)=>a+tot(p),0))} h</p>`:'<p class="mut" style="margin:0">Noch keine beendeten Termine.</p>'}</section>
+ <h2>Material der Wohnung</h2><section class="card">${mk.map(k=>{const o=ms.cat[k]||ms.ex[k];return `<div class="li"><span>${esc(k)}${ms.ex[k]?' <span class="mut">(nicht auf der Liste)</span>':''}</span><b>${esc(qtxt(o))}</b></div>`}).join('')||'<p class="mut" style="margin:0">Noch kein Material.</p>'}</section>`;
+}
+function zWeeks(ds){const W={};ds.forEach(d=>{const t=new Date(d+'T12:00:00'),w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);const k=ymd(t);(W[k]=W[k]||[]).push(d)});const B=[];Object.keys(W).sort().forEach(k=>{W[k].sort();for(let i=0;i<W[k].length;i+=5)B.push(W[k].slice(i,i+5))});return B}
+function zettelHtml(b,projekt,adresse){
+ const P=[{n:meName(),k:'#me',r:'M'},...crew().map(c=>({n:c.n,k:c.n,r:c.r}))];
+ const hr=(p,d)=>b.filter(x=>x.d.date===d).reduce((s,x)=>s+vh(x.v,p.k),0);
+ const ds=[...new Set(b.map(x=>x.d.date))].sort(),B=zWeeks(ds),rows=Math.max(7,P.length+2);
+ const hd=`<div class="zth"><span>Projekt&nbsp;&nbsp;<b>${esc(projekt)}</b></span><span>Adresse&nbsp;&nbsp;<b>${esc(adresse)}</b></span></div>`;
+ const blk=dt=>{let r=`<table class="ztb"><tr class="zhd"><td class="znm"><b>Name Datum</b></td>`+[0,1,2,3,4].map(i=>`<td>${dt&&dt[i]?dm(dt[i]).slice(0,6):''}</td>`).join('')+`<td class="zsm"><b>Summe</b></td></tr>`;
+  for(let i=0;i<rows;i++){const p=P[i];let sm=0;r+=`<tr><td class="znm">${p?esc(p.n):''}</td>`+[0,1,2,3,4].map(c=>{const x=p&&dt&&dt[c]?hr(p,dt[c]):0;sm+=x;return `<td>${fh(x)}</td>`}).join('')+`<td class="zsm">${fh(sm)}</td></tr>`}return r+'</table>'};
+ let tM=0,tA=0;P.forEach(p=>ds.forEach(d=>{const x=hr(p,d);if(p.r==='A')tA+=x;else tM+=x}));
+ const np=Math.max(1,Math.ceil(B.length/5)),ms=matSumB(b),ex=Object.keys(ms.ex);
+ const mrow=(q,n,c)=>`<tr${c?` class="${c}"`:''}><td class="zq">${esc(q)}</td><td>${esc(n)}</td></tr>`;
+ const grp=(G,exs,blank)=>{let r=mrow('','');G.forEach(g=>{g.forEach(n=>r+=mrow(qtxt(ms.cat[n]),n));r+=mrow('','')});exs.forEach(k=>r+=mrow(qtxt(ms.ex[k]),k,'zex'));for(let i=0;i<blank;i++)r+=mrow('','');return r};
+ const first=ex.slice(0,22),rest=ex.slice(22),more=[];for(let i=0;i<rest.length;i+=44)more.push(rest.slice(i,i+44));
+ const tot=np+2+more.length,pg=[];let n=0;
+ const sn=()=>`<div class="zsn">Seite ${++n} von ${tot}</div>`;
+ for(let p=0;p<np;p++){let bl='';for(let i=0;i<5;i++)bl+=blk(B[p*5+i]);const last=p===np-1;
+  pg.push(`<div class="ztw"><div class="ztp">${hd}<div class="ztf"><div class="zph"></div>${bl}<div class="zfo">${last?`<div class="zfs">Summe&nbsp;&nbsp;<b>${fh(tM+tA)} h</b></div><div class="zfr zf1">Monteur&nbsp;&nbsp;<b>${fh(tM)} h</b></div><div class="zfr zf2">Azubi&nbsp;&nbsp;<b>${fh(tA)} h</b></div>`:''}</div></div>${sn()}</div></div>`)}
+ pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${grp(ZG2,[],2)}</table>${sn()}</div></div>`);
+ pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${grp(ZG3,first,Math.max(2,24-first.length))}</table>${sn()}</div></div>`);
+ more.forEach(m=>pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${m.map(k=>mrow(qtxt(ms.ex[k]),k,'zex')).join('')+mrow('','').repeat(Math.max(2,44-m.length))}</table>${sn()}</div></div>`));
+ return pg.join('');
+}
+function zOpen(){
+ const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&x.v.wo===kw);
+ const z=Math.min(window.innerWidth,560)-20,sc=z/794;
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,o.kz||(kd+' '+ko),ko+', '+kw).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
+ $('#zpv').style.display='block';$('#zpv').scrollTop=0;
+}
+function zClose(){$('#zpv').style.display='none';$('#zpv').innerHTML=''}
+function zPrint(){document.body.classList.add('ztp-on');window.print()}
+window.addEventListener('afterprint',()=>document.body.classList.remove('ztp-on'));
+
 /* Geplante Termine */
 const plans=()=>S.plan||(S.plan=[]);
 const planTxt=p=>[p.customer,p.obj,p.wo].filter(Boolean).join(', ');
@@ -688,7 +788,8 @@ function leaveVisit(){const b=ve.back,id=ve.dayId,rt=ve.ret;ve=null;if(rt)T=rt;i
 function saveVisit(){
  const c=$('#v-c').value.trim();if(!c){$('#v-c').focus();return}
  const d=S.days.find(x=>x.id===ve.dayId);
- const ob=objOf(c,ve.obj),v={id:ve.id||uid(),photos:ve.photos||[],customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(ve.wo)?ve.wo:'',from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
+ const ob=objOf(c,ve.obj),cw=(ve.crew||[]).filter(n=>crew().some(x=>x.n===n)),cxo={};cw.forEach(n=>{const o=(ve.cx||{})[n];if(o&&(o.from||o.to))cxo[n]={from:o.from||'',to:o.to||''}});
+ const v={id:ve.id||uid(),photos:ve.photos||[],crew:cw,cx:cxo,customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(ve.wo)?ve.wo:'',from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
  const i=d.visits.findIndex(x=>x.id===v.id);if(i>=0){(d.visits[i].photos||[]).filter(p=>!v.photos.includes(p)).forEach(pDel);d.visits[i]=v}else d.visits.push(v);
  v.mats.forEach(m=>{if(!S.mats.includes(m.n))S.mats.push(m.n)});
  if(ve.planId)S.plan=plans().filter(x=>x.id!==ve.planId);
@@ -744,10 +845,12 @@ function vUpd(){
 }
 function matMaster(){
  return `<h2>Meine Materialien</h2><section class="card"><label>Neues Material<input id="m-n" placeholder="z. B. PVC-Rohr M16"></label><button class="btn pri wide" onclick="addM()">Material speichern</button></section>
+ <section class="card"><p class="mut" style="margin-top:0">Die Zeilen vom Materialzettel (Kabel, Gira, Kanal, Eaton …) in deine Liste übernehmen. Schon vorhandene bleiben unverändert.</p><button class="btn wide" style="margin:0" onclick="importCat()">Liste vom Zettel übernehmen</button></section>
  <section class="card">${S.mats.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delM(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
 }
 const NI={
  arb:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>',
+ mit:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/>',
  mat:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/>',
  ue:'<path d="M3 17l6-7 4 4 8-10"/><path d="M15 4h6v6"/>',
  abw:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
@@ -758,7 +861,7 @@ const NI={
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['opt','Optionen','Lohn, Pause, Name',"go('einst')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['mit','Mitarbeiter','für den Zettel',"go('mit')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['opt','Optionen','Lohn, Pause, Name',"go('einst')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
@@ -852,8 +955,8 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- const SUB=['arbeiten','mat','ue','abw','sich','einst','upd'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
+ const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
  $('#app').innerHTML=(SUB.includes(T)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
  const nt=SUB.includes(T)?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
