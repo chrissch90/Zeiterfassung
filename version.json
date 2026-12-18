@@ -1,8 +1,8 @@
 {
- "version": "1.9.5",
+ "version": "1.10.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Pause: Beim Beenden eines Arbeitstags wird jetzt die Pause von diesem Wochentag vorgeschlagen, auch wenn der Tag früher gestartet wurde.",
-  "Ändert du die Pause in Benutzer, gilt sie auch für den Arbeitstag, der gerade läuft."
+  "Versuch: Beim Kunden gibt es \"Adresse in Google Maps suchen\". Du suchst in Maps, tippst auf Teilen und wählst ATWork. Dann wird die Adresse beim Kunden eingetragen.",
+  "Der Name des Kunden ändert sich dabei nicht."
  ]
 }

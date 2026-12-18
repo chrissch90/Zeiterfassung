@@ -9,6 +9,11 @@
  "background_color": "#0A1420",
  "theme_color": "#0B1320",
  "lang": "de",
+ "share_target": {
+  "action": "./",
+  "method": "GET",
+  "params": {"title": "title", "text": "text", "url": "url"}
+ },
  "icons": [
   {
    "src": "icon-192.png",

@@ -1,6 +1,6 @@
 // Zeiterfassung: Offline-Speicher der App-Dateien.
 // Bei einer neuen App-Version die Zahl bei CACHE erhöhen.
-const CACHE = 'zeiterfassung-v24';
+const CACHE = 'zeiterfassung-v25';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'logo-start.png'];
 
 self.addEventListener('install', e => {
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(e.request, { ignoreSearch: true }).then(hit => {
       const net = fetch(url.href, { cache: 'no-cache' }).then(res => {
-        if (res && res.ok && url.origin === location.origin) {
+        if (res && res.ok && url.origin === location.origin && !url.search) {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put(e.request, copy));
         }

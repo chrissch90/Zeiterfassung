@@ -54,6 +54,8 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .mi .bd{margin-left:auto;background:#1f6fd1;color:#fff;border-radius:12px;padding:2px 9px;font-size:.85rem}
 .edit{background:var(--bg);border:1px solid #2f6aa8;border-radius:12px;padding:10px;margin:6px 0 10px}
 .wr{flex:1;min-height:48px;padding:6px 0;text-align:left;font:inherit;color:var(--ink);background:none;border:0;cursor:pointer}.wr b,.wr span{display:block}
+.note{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#10243a;border:1px solid #2b5079;color:#cfe6ff}
+.note[hidden]{display:none}
 .sw{flex:0 0 58px;height:34px;border-radius:17px;border:1px solid #2b5079;background:#0c1623;position:relative;padding:0;cursor:pointer}
 .sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#93A1B0;transition:.2s}
 .sw.on{background:#1f6fd1;border-color:#6bbcff}.sw.on i{left:27px;background:#fff}
@@ -270,7 +272,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.9.5';
+const APP_VERSION='1.10.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -640,7 +642,9 @@ function kdCard(a,part){
  const c=ko?(objOf(kd,ko)||{}):((S.ci&&S.ci[kd])||{addr:'',tel:'',todos:[]});const ad=ko?ko:c.addr;
  const tel=String(c.tel||'').replace(/[^\d+]/g,'');
  if(part==='b')return `<section class="card"><label>Name<input id="c-r" value="${esc(kd)}"></label><button class="btn wide" style="margin:0" onclick="renameK()">Namen ändern</button>${(a.length||(c.obj||[]).length)?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delK()">Kunde löschen</button>'}</section>`;
- return `<section class="card">${ko?'':`<label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>`}
+ return `<section class="card">${ko?'':`<label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
+ <button type="button" class="btn wide" style="margin:0 0 8px" onclick="mapsPanel()">Adresse in Google Maps suchen</button>
+ <div id="mp" hidden class="note"><label>Wonach soll ich suchen?<input id="mp-q" placeholder="z. B. Düngemittelwerk Coswig" onkeydown="if(event.key==='Enter')mapsGo()"></label><button type="button" class="btn pri wide" style="margin:0 0 8px" onclick="mapsGo()">In Maps öffnen</button><p class="mut" style="margin:0">Tippe in Maps auf den richtigen Eintrag, dann auf <b>Teilen</b> und wähle <b>ATWork</b>. Die Adresse kommt dann hierher.</p></div>`}
  <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
  ${tel||ad?`<div class="row">${tel?`<a class="btn" href="tel:${tel}">Anrufen</a>`:''}${ad?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">Route</a>`:''}</div>`:''}</section>
  ${todoCard(c)}`;
@@ -975,6 +979,38 @@ function vMehr(){
  return `<h1>Mehr</h1><div class="grid">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
 
+/* Von Google Maps teilen */
+let SH=null;
+function readShare(){
+ try{const q=new URLSearchParams(location.search),ti=(q.get('title')||'').trim(),tx=q.get('text')||'',ur=q.get('url')||'';
+  if(!ti&&!tx&&!ur)return;
+  const link=((tx+'\n'+ur).match(/https?:\/\/\S+/)||[''])[0];
+  const lines=tx.replace(/https?:\/\/\S+/g,'').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  let name=ti,addr='';
+  if(lines.length>=2){if(!name)name=lines[0];addr=(lines[0]===name?lines.slice(1):lines).join(', ')}
+  else if(lines.length===1){if(/\d{5}/.test(lines[0])||(lines[0].includes(',')&&name))addr=lines[0];else if(!name)name=lines[0]}
+  SH={name,addr,link};T='teilen';history.replaceState(null,'',location.pathname)}catch(e){}}
+function vTeilen(){
+ const all=Object.keys(custData()).sort((a,b)=>a.localeCompare(b,'de')),pre=(()=>{try{const o=JSON.parse(lsg('atwork-sharefor')||'null');return o&&Date.now()-o.t<18e5?o.k:''}catch(e){return ''}})();
+ return `<h1>Von Maps übernommen</h1><section class="card">
+ ${SH.addr?'':'<p class="mut" style="margin-top:0">Maps hat keine Adresse mitgeschickt. Trage sie hier von Hand ein.</p>'}
+ ${SH.name?`<p class="mut" style="margin:0 0 8px">Gefunden: <b>${esc(SH.name)}</b></p>`:''}
+ <label>Adresse<input id="sh-a" value="${esc(SH.addr)}" placeholder="Straße, PLZ Ort"></label>
+ <label>Für welchen Kunden?<select id="sh-k" onchange="$('#sh-nk').hidden=this.value!=='+'"><option value="">Kunde wählen …</option>${all.map(n=>`<option value="${esc(n)}" ${n===pre?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">＋ Neuer Kunde …</option></select></label>
+ <div id="sh-nk" hidden><label>Name des neuen Kunden<input id="sh-kn" value="${esc(SH.name)}"></label></div>
+ <div class="row"><button class="btn pri" onclick="shDo()">Übernehmen</button><button class="btn" onclick="shNo()">Verwerfen</button></div></section>
+ <p class="mut">Der Name des Kunden ändert sich nicht. Es wird nur die Adresse eingetragen.</p>`}
+function shDo(){
+ let k=$('#sh-k').value;if(k==='+')k=$('#sh-kn').value.trim();
+ if(!k){toast('Bitte einen Kunden wählen.');return}
+ S.ci=S.ci||{};if(!S.ci[k])S.ci[k]={addr:'',tel:'',todos:[],obj:[]};
+ const a=$('#sh-a').value.trim();if(a)S.ci[k].addr=a;
+ save();try{localStorage.removeItem('atwork-sharefor')}catch(e){}SH=null;kd=k;ko='';kw='';kdE=false;T='kunden';render();toast('Adresse für '+k+' übernommen.')}
+function shNo(){try{localStorage.removeItem('atwork-sharefor')}catch(e){}SH=null;T='heute';render()}
+function mapsPanel(){const e=$('#mp');e.hidden=!e.hidden;if(!e.hidden)setTimeout(()=>$('#mp-q').focus(),50)}
+function mapsGo(){const q=$('#mp-q').value.trim();if(!q){toast('Bitte einen Namen eingeben.');return}
+ try{localStorage.setItem('atwork-sharefor',JSON.stringify({k:kd,t:Date.now()}))}catch(e){}
+ window.open('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q),'_blank','noopener')}
 /* Arbeitszeit, Feiertage, Monatszettel */
 const WZD=['Mo','Di','Mi','Do','Fr','Sa','So'];
 const LAENDER=[['BW','Baden-Württemberg'],['BY','Bayern'],['BE','Berlin'],['BB','Brandenburg'],['HB','Bremen'],['HH','Hamburg'],['HE','Hessen'],['MV','Mecklenburg-Vorpommern'],['NI','Niedersachsen'],['NW','Nordrhein-Westfalen'],['RP','Rheinland-Pfalz'],['SL','Saarland'],['SN','Sachsen'],['ST','Sachsen-Anhalt'],['SH','Schleswig-Holstein'],['TH','Thüringen']];
@@ -1157,7 +1193,7 @@ function render(){
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
  const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
  $('#app').innerHTML=(SUB.includes(T)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
  const nt=SUB.includes(T)?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
@@ -1181,7 +1217,7 @@ function tick(){
  if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
 }
 setInterval(tick,1000);
-load();render();try{navigator.storage.persist()}catch(e){}
+load();readShare();render();try{navigator.storage.persist()}catch(e){}
 checkNew();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
