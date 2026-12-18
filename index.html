@@ -158,12 +158,17 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 #ab .fo .nm i{font-weight:600;color:#fff}
 @media (prefers-reduced-motion:reduce){#ab *{animation:none!important;transition:none!important}#ab .ft{opacity:1;transform:none}}
 @media print{#ab,.abbtn{display:none!important}}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:20;padding:12px 14px;border-radius:12px;background:#0b1522;border:1px solid #6bbcff;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 22px rgba(60,160,255,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:none}
+.pulse{animation:pls 0.7s ease-in-out 3}
+@keyframes pls{0%,100%{box-shadow:0 0 20px rgba(60,160,255,.4)}50%{box-shadow:0 0 0 4px rgba(242,183,5,.9),0 0 30px rgba(242,183,5,.7)}}
 </style>
 </head>
 <body>
 <div id="intro"><div class="gl"></div><div class="lw"><img src="logo-start.png" alt="ATWork"><div class="sh"></div></div><div class="sl">Zeiterfassung für das Handwerk</div><div class="ln"></div><div class="nm">Entwickelt von <b>Christopher Schwarz</b></div><div class="hn">Tippen zum Überspringen</div></div>
 <script>(function(){var e=document.getElementById('intro'),done=false,seen=false;try{seen=sessionStorage.getItem('atwork-intro')==='1';sessionStorage.setItem('atwork-intro','1')}catch(x){}if(seen){e.remove();return}function weg(){if(done)return;done=true;e.classList.add('aus');setTimeout(function(){e.remove()},480)}e.addEventListener('click',weg);setTimeout(weg,2600);window.__introWeg=weg})();</script>
 <main id="app"></main>
+<div id="toast" class="toast noprint" role="status" aria-live="polite"></div>
 <nav class="noprint">
 <button class="ni" data-t="heute" onclick="go('heute')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Heute</button>
 <button class="ni" data-t="kunden" onclick="kd='';go('kunden')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/></svg>Kunden</button>
@@ -188,7 +193,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.3.2';
+const APP_VERSION='1.3.3';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -210,9 +215,13 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
 function go(t){T=t;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0)}
+let toastT=null;
+function toast(m){const e=$('#toast');e.textContent=m;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),3500)}
+function pulse(sel){const b=document.querySelector(sel);if(b){b.classList.add('pulse');setTimeout(()=>b.classList.remove('pulse'),2200)}}
 function fab(){
  const d=openDay();
- if(!d||d.visits.some(v=>!v.to)){go('heute');return}
+ if(!d){go('heute');toast('Starte zuerst deinen Arbeitstag.');pulse('#app button.xl');return}
+ if(d.visits.some(v=>!v.to)){go('heute');toast('Du bist schon bei einem Kunden. Beende zuerst den Kundentermin.');pulse('#app .run .btn.pri');return}
  go('heute');startVisit();window.scrollTo(0,0);
 }
 

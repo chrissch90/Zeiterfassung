@@ -1,7 +1,7 @@
 {
- "version": "1.3.2",
+ "version": "1.3.3",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Neu: Auf der Seite „Arbeitstag beenden“ gibt es „Arbeitstag verwerfen“, um einen versehentlich gestarteten Tag zu löschen"
+  "Der runde Knopf „Beim Kunden“ sagt jetzt, was fehlt: Wenn noch kein Arbeitstag läuft oder schon ein Kundentermin läuft, erscheint ein Hinweis"
  ]
 }
