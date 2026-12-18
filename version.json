@@ -1,7 +1,7 @@
 {
- "version": "1.9.2",
+ "version": "1.9.3",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Kalender: An Feiertagen ist nur das Datum rot, nicht mehr die ganze Kachel."
+  "Sicherung: Du kannst jetzt auch eine Import-Datei einlesen. Sie fügt nur neue Arbeitstage und Kunden hinzu und ersetzt nichts."
  ]
 }

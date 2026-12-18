@@ -270,7 +270,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.9.2';
+const APP_VERSION='1.9.3';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -565,12 +565,33 @@ async function pickBk(inp){
  const m=$('#bk-m');m.textContent='';$('#bk-go').innerHTML='';
  try{
   const d=JSON.parse(await inp.files[0].text());
+  if(d.app==='zeiterfassung-import'&&Array.isArray(d.days)){
+   IM=d;m.textContent='Import-Datei gefunden: '+d.days.length+' Arbeitstage. Deine Daten bleiben erhalten. Es kommen nur Tage dazu, die es am gleichen Datum noch nicht gibt.';
+   $('#bk-go').innerHTML='<button class="btn pri wide" onclick="doImport()">Tage hinzufügen</button>';inp.value='';return}
   if(d.app!=='zeiterfassung'||!d.S||!Array.isArray(d.S.days))throw 0;
   BK=d;
   m.textContent='Sicherung vom '+dm(d.saved.slice(0,10))+' mit '+d.S.days.length+' Arbeitstagen gefunden. Beim Einlesen werden die Daten auf diesem Gerät ersetzt.';
   $('#bk-go').innerHTML='<button class="btn bad wide" onclick="doRestore()">Jetzt wiederherstellen</button>';
  }catch(e){m.textContent='Das ist keine gültige Sicherung.'}
  inp.value='';
+}
+let IM=null;
+function doImport(){
+ const d=IM;if(!d)return;S.ci=S.ci||{};S.abs=S.abs||[];let nd=0,sk=0,nk=0,nh=0;
+ const names=()=>[...Object.keys(S.ci),...S.days.flatMap(x=>x.visits.map(v=>v.customer))];
+ const canon=n=>names().find(x=>x.toLowerCase()===String(n).toLowerCase())||n;
+ Object.keys(d.ci||{}).forEach(n0=>{const n=canon(n0),src=d.ci[n0];if(!S.ci[n]){S.ci[n]={addr:'',tel:'',todos:[],obj:[]};nk++}const c=S.ci[n];c.obj=c.obj||[];
+  (src.obj||[]).forEach(o=>{let t=c.obj.find(x=>x.n.toLowerCase()===o.n.toLowerCase());
+   if(!t){t={n:o.n,tel:'',todos:[],wo:[],wt:{}};c.obj.push(t);nh++}
+   if(o.kz&&!t.kz)t.kz=o.kz;t.wo=t.wo||[];
+   (o.wo||[]).forEach(w=>{if(!t.wo.some(x=>x.toLowerCase()===w.toLowerCase()))t.wo.push(w)})})});
+ const have=new Set(S.days.map(x=>x.date));
+ d.days.forEach(x=>{if(have.has(x.date)){sk++;return}
+  S.days.push({id:uid(),date:x.date,start:x.start,end:x.end,pause:x.pause,rate:S.rate,visits:(x.visits||[]).map(v=>({id:uid(),customer:canon(v.customer),obj:v.obj||'',wo:v.wo||'',crew:[],cx:{},from:v.from,to:v.to,mats:[],works:[],note:'',photos:[]}))});nd++});
+ (d.abs||[]).forEach(a=>{if(!S.abs.some(x=>x.type===a.type&&x.from<=a.from&&x.to>=a.to))S.abs.push({id:uid(),type:a.type,from:a.from,to:a.to})});
+ if(typeof d.saldo0==='number')S.saldo0=d.saldo0;
+ save();IM=null;$('#bk-go').innerHTML='';
+ $('#bk-m').textContent=nd+' Arbeitstage hinzugefügt'+(sk?', '+sk+' übersprungen (gab es schon)':'')+(nk?', '+nk+' neue Kunden':'')+(nh?', '+nh+' neue Häuser':'')+'.';
 }
 async function doRestore(){
  try{for(const id in BK.photos)await pPut(id,BK.photos[id]);S=Object.assign({},S,BK.S);save();BK=null;render()}
