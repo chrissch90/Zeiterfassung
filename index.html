@@ -285,7 +285,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.13.1';
+const APP_VERSION='1.13.2';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -786,6 +786,7 @@ const ZG2=[["Nym-J 3x1,5","Nym-J 5x1,5","Nym-J 3x2,5","Nym-J 5x2,5","Nym-J 5x4",
 ["Eaton LS B10","Eaton LS B13","Eaton LS B16","Eaton LS B16 3pol","Eaton LS","Eaton FI 4pol 30mA","Eaton Variöschiene EVG-3PHAS/12MODU","Eaton FI LS B16","Hager D02 Element 3pol","D02 Sicherung","Hager AP Verteiler 2 / 3 / 4 Reihig","Hauptleitungsabzweigklemme 4 Anschl.","Hauptleitungsabzweigklemme 6 Anschl.","Hauptleitungsabzweigklemme 8 Anschl.","Aderleitung H07 v-k 10qmm"]],ZG3=[["Gira Steckdose AP WG 1F","Gira Steckdose AP WG 2F","Gira Schalter AP WG","Gira Schalter Steckdosen Kombi"],["CEE Steckdose 16A","CEE Steckdose 32A"],["PVC Rohr M16","PVC Rohr M25","PVC Rohr M32","PVC Rohr M40"],
 ["PROT Kabelklammer einseitig 125mm PKK1 125","PROT Kabelklammer zweiseitig 220mm PKK2 220","1 Paket Schlaufendübel","Unterputzdosen","PROT Geräteverbindungsdose PSGVD Schnellmontage (05106824)","Hohlwanddosen"]],ZCAT=[...ZG2.flat(),...ZG3.flat()];
 const crew=()=>S.crew||(S.crew=[]);
+const crewAll=()=>[...crew(),...(S.crewOld||[]).filter(o=>!crew().some(c=>c.n===o.n))];
 const meName=()=>{const p=String(S.name||'').trim().split(/\s+/);return p[p.length-1]||'Ich'};
 const vh=(v,k)=>{if(!v.to)return 0;if(k==='#me')return mins(v.from,v.to)/60;if(!(v.crew||[]).includes(k))return 0;const o=(v.cx||{})[k]||{};return mins(o.from||v.from,o.to||v.to)/60};
 const fh=x=>x?String(+x.toFixed(2)).replace('.',','):'';
@@ -796,13 +797,13 @@ function crewBlock(){
  <div class="li"><span><b>${esc(meName())}</b> (du)<br><span class="mut">Monteur</span></span></div>
  ${crew().map((c,i)=>{
  if(crE===i)return `<div class="edit"><label>Name<input id="ce-n" value="${esc(c.n)}"></label><label>Rolle<select id="ce-r"><option value="M" ${c.r!=='A'?'selected':''}>Monteur</option><option value="A" ${c.r==='A'?'selected':''}>Azubi</option></select></label><div class="row"><button class="btn pri" onclick="saveCrew(${i})">Speichern</button><button class="btn" onclick="crE=-1;render()">Abbrechen</button></div></div>`;
- if(crD===i)return `<div class="li" style="flex-wrap:wrap"><span><b>${esc(c.n)}</b> wirklich löschen?</span><div class="row" style="flex:0 0 auto"><button class="btn bad" onclick="delCrew(${i})">Ja, löschen</button><button class="btn" onclick="crD=-1;render()">Nein</button></div></div>`;
+ if(crD===i)return `<div class="li" style="flex-wrap:wrap"><span><b>${esc(c.n)}</b> wirklich löschen?${u.has(c.n)?'<br><span class="mut">In alten Besuchen bleibt der Name auf dem Zettel stehen.</span>':''}</span><div class="row" style="flex:0 0 auto"><button class="btn bad" onclick="delCrew(${i})">Ja, löschen</button><button class="btn" onclick="crD=-1;render()">Nein</button></div></div>`;
  const used=u.has(c.n);
- return `<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span>${used?' <span class="rol">in Terminen</span>':''}</span><button class="ib" aria-label="Bearbeiten" onclick="crE=${i};crD=-1;render()">${ICON_PEN}</button><button class="ib del ${used?'off':''}" aria-label="Löschen" onclick="${used?`toast('${esc(c.n).replace(/'/g,'')} ist in Terminen und kann nicht gelöscht werden.')`:`crD=${i};crE=-1;render()`}">${ICON_BIN}</button></div>`}).join('')}</section>
+ return `<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span>${used?' <span class="rol">in Terminen</span>':''}</span><button class="ib" aria-label="Bearbeiten" onclick="crE=${i};crD=-1;render()">${ICON_PEN}</button><button class="ib del" aria-label="Löschen" onclick="crD=${i};crE=-1;render()">${ICON_BIN}</button></div>`}).join('')}</section>
  <h2>Neuer Mitarbeiter</h2><section class="card"><label>Name<input id="cr-n" placeholder="z. B. Meier"></label><label>Rolle<select id="cr-r"><option value="M">Monteur</option><option value="A">Azubi</option></select></label><button class="btn pri wide" onclick="addCrew()">Hinzufügen</button></section>`;
 }
 function addCrew(){const n=$('#cr-n').value.trim();if(!n||crew().some(c=>c.n===n)||n===meName())return;crew().push({n,r:$('#cr-r').value});save();render()}
-function delCrew(i){crew().splice(i,1);crD=-1;save();render()}
+function delCrew(i){const c=crew()[i];if(c&&S.days.some(d=>d.visits.some(v=>(v.crew||[]).includes(c.n)))){S.crewOld=S.crewOld||[];if(!S.crewOld.some(o=>o.n===c.n))S.crewOld.push({n:c.n,r:c.r})}crew().splice(i,1);crD=-1;save();render()}
 function saveCrew(i){const c=crew()[i],n=$('#ce-n').value.trim();if(!n||n===meName()||crew().some((x,k)=>k!==i&&x.n===n)){toast('Dieser Name geht nicht.');return}
  if(n!==c.n)S.days.forEach(d=>d.visits.forEach(v=>{if((v.crew||[]).includes(n))return;v.crew=(v.crew||[]).map(x=>x===c.n?n:x);if(v.cx&&v.cx[c.n]){v.cx[n]=v.cx[c.n];delete v.cx[c.n]}}));
  c.n=n;c.r=$('#ce-r').value;crE=-1;save();render()}
@@ -831,7 +832,7 @@ function matSumB(b){
 }
 const qtxt=o=>o?[...Object.keys(o.u).map(u=>fh(o.u[u])+(u?' '+u:'')),...o.t].join(' + '):'';
 function woStat(b){
- const P=[{n:meName(),k:'#me'},...crew().map(c=>({n:c.n,k:c.n}))],ds=[...new Set(b.map(x=>x.d.date))].sort();
+ const P=[{n:meName(),k:'#me'},...crewAll().map(c=>({n:c.n,k:c.n}))],ds=[...new Set(b.map(x=>x.d.date))].sort();
  const hr=(p,d)=>b.filter(x=>x.d.date===d).reduce((s,x)=>s+vh(x.v,p.k),0);
  const tot=p=>ds.reduce((a,d)=>a+hr(p,d),0),act=P.filter((p,i)=>i===0||tot(p)>0);
  const ms=matSumB(b),mk=[...Object.keys(ms.cat),...Object.keys(ms.ex)];
@@ -840,7 +841,7 @@ function woStat(b){
 }
 function zWeeks(ds){const W={};ds.forEach(d=>{const t=new Date(d+'T12:00:00'),w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);const k=ymd(t);(W[k]=W[k]||[]).push(d)});const B=[];Object.keys(W).sort().forEach(k=>{W[k].sort();for(let i=0;i<W[k].length;i+=5)B.push(W[k].slice(i,i+5))});return B}
 function zettelHtml(b,projekt,adresse){
- const P=[{n:meName(),k:'#me',r:'M'},...crew().map(c=>({n:c.n,k:c.n,r:c.r}))];
+ const P=[{n:meName(),k:'#me',r:'M'},...crewAll().map(c=>({n:c.n,k:c.n,r:c.r}))];
  const hr=(p,d)=>b.filter(x=>x.d.date===d).reduce((s,x)=>s+vh(x.v,p.k),0);
  const ds=[...new Set(b.map(x=>x.d.date))].sort(),B=zWeeks(ds),rows=Math.max(7,P.length+2);
  const hd=`<div class="zth"><span>Projekt&nbsp;&nbsp;<b>${esc(projekt)}</b></span><span>Adresse&nbsp;&nbsp;<b>${esc(adresse)}</b></span></div>`;
@@ -920,7 +921,7 @@ function leaveVisit(){const b=ve.back,id=ve.dayId,rt=ve.ret;ve=null;if(rt)T=rt;i
 function saveVisit(){
  const c=$('#v-c').value.trim();if(!c){toast('Bitte einen Kunden wählen.');return}
  const d=S.days.find(x=>x.id===ve.dayId);
- const ob=objOf(c,ve.obj),cw=(ve.crew||[]).filter(n=>crew().some(x=>x.n===n)),cxo={};cw.forEach(n=>{const o=(ve.cx||{})[n];if(o&&(o.from||o.to))cxo[n]={from:o.from||'',to:o.to||''}});
+ const ob=objOf(c,ve.obj),cw=(ve.crew||[]).filter(n=>crewAll().some(x=>x.n===n)),cxo={};cw.forEach(n=>{const o=(ve.cx||{})[n];if(o&&(o.from||o.to))cxo[n]={from:o.from||'',to:o.to||''}});
  const v={id:ve.id||uid(),photos:ve.photos||[],crew:cw,cx:cxo,customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(ve.wo)?ve.wo:'',from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
  const i=d.visits.findIndex(x=>x.id===v.id);if(i>=0){(d.visits[i].photos||[]).filter(p=>!v.photos.includes(p)).forEach(pDel);d.visits[i]=v}else d.visits.push(v);
  v.mats.forEach(m=>{if(!S.mats.includes(m.n))S.mats.push(m.n)});
@@ -1008,7 +1009,7 @@ function vMehr(){
 
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte']},
+ {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel']},
  {v:'1.12',t:['Heute-Seite aufgeräumt: kleine Uhr, Nachtragen und Abwesenheit neben „Arbeitstag starten“','Kalender: Urlaub grün, Krank orange. Erst ein Hinweis, dann der Tag','In der Liste der Abwesenheiten gibt es einen Farbstrich']},
  {v:'1.11',t:['Schalter „Industrie“: ohne Haus und Wohnung']},
  {v:'1.10',t:['Adresse in Google Maps suchen und in ATWork teilen','Löschen, Bearbeiten und Zettel als kleines Bild','Route und Anrufen mit Bild']}
