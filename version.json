@@ -1,9 +1,11 @@
 {
- "version": "1.11.0",
+ "version": "1.12.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Neuer Schalter \"Industrie\" neben dem Kunden. Ist er an, entfallen Haus und Wohnung.",
-  "Die App merkt sich den Schalter beim Kunden. Bei einem Industrie-Kunden fehlen auch auf der Kundenseite die Häuser.",
-  "Auf der Kundenseite kannst du den Schalter auch ein- und ausschalten. Bestehende Häuser bleiben gespeichert."
+  "Die Heute-Seite ist aufgeräumt: kleinere Uhr, Nachtragen und Abwesenheit stehen neben Arbeitstag starten. Läuft der Tag, sind sie weg.",
+  "Der große Knopf Beim Kunden ist weg. Du nutzt den Blitz-Knopf unten.",
+  "Termine sind kompakter. Die Merkzettel-Punkte klappst du mit einem Tipp auf.",
+  "Im Kalender ist Urlaub grün, Krank nur die Zahl in Orange.",
+  "Im Kalender zeigt ein Tipp auf einen Tag erst einen Hinweis. Noch ein Tipp öffnet den Tag."
  ]
 }

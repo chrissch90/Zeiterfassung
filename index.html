@@ -35,6 +35,9 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .ib svg{width:22px;height:22px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .ib.del svg{stroke:var(--bad)}.ib.del{border-color:#5a2f33}
 .ib.off{opacity:.35}
+.cmp{display:flex;align-items:center;gap:14px;text-align:left}.cmp .clk{width:92px;height:92px;flex:0 0 92px;margin:0}.cmp .big{font-size:1.9rem;margin:0}.cmp .lbl{font-size:.85rem}.cmp .mut{margin:2px 0 0;font-size:.85rem}
+.row3{display:flex;gap:8px;align-items:stretch;margin-top:12px}.row3 .xl{flex:1.5;min-height:64px;font-size:1.05rem;margin:0}.btn.sd{flex:1;flex-direction:column;gap:3px;min-height:64px;padding:6px 4px;font-size:.78rem;font-weight:500;margin:0}.btn.sd svg.pi{width:22px;height:22px}
+.dayl{color:var(--mut);font-size:.85rem;margin:12px 0 0}.pc{border-left:5px solid var(--sig);padding:12px}.pc .l{display:flex;align-items:center;gap:8px}.pc .x{flex:1;min-width:0}.pc .x div{color:var(--mut);font-size:.9rem}.pc .badge{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--sig);background:#2a2410;border:0;border-radius:10px;padding:5px 10px;min-height:0;width:auto;cursor:pointer}
 .kh+select{margin-bottom:10px}.kh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.kl{font-size:.9rem;color:var(--mut)}.isw{display:flex;align-items:center;gap:8px;background:none;border:0;box-shadow:none;color:var(--mut);padding:4px 0;min-height:0;width:auto;font-size:.9rem;cursor:pointer}.isw b{font-weight:500}.isw.sn b{color:var(--ac)}.isw i{display:block;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:.2s}.isw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#e8f1fb;transition:.2s}.isw.sn i{background:#1f6fd1}.isw.sn i::after{left:23px}
 .ibs{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.ibs .ib{flex:0 0 46px}.btn svg.pi{width:20px;height:20px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.btn.ico{display:flex;align-items:center;justify-content:center;gap:7px}
 .msh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
@@ -140,6 +143,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .cd.we{color:var(--mut)}
 .cd.w{background:#1f6fd1;border-color:#6bbcff;color:#fff;font-weight:600;box-shadow:0 0 10px rgba(60,160,255,.5)}
 .cd.a{background:var(--sig);border-color:var(--sig);color:#14202E;font-weight:600}
+.cd.u:not(.w){background:#3ecf8e;border-color:#7be3b4;color:#04140c;font-weight:600}
+.cd.k:not(.w){color:#ff9a3d;font-weight:800}
+.dinfo{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}.dinfo b{color:var(--ink)}
 .cd.h:not(.w){color:#ff5c5c;font-weight:700}
 .cd.t{text-decoration:underline;text-underline-offset:3px}
 .cd{position:relative}
@@ -274,7 +280,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.11.0';
+const APP_VERSION='1.12.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -342,44 +348,50 @@ function vHeute(){
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
  if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
  if(!d){
-  h+=`<section class="card" style="text-align:center"><p class="lbl">Es läuft kein Arbeitstag</p>${clockSvg()}<p class="big" id="nw">–</p></section><section class="card"><label>Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><button class="btn pri xl wide" onclick="startDay()">Arbeitstag starten</button></section>
+  h+=`<section class="card"><div class="cmp">${clockSvg()}<div><p class="lbl">Es läuft kein Arbeitstag</p><p class="big" id="nw">–</p></div></div><label style="margin:12px 0 0">Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><div class="row3"><button class="btn sd" onclick="newDay()">${ICON_CAL}<span>Nachtragen</span></button><button class="btn pri xl" onclick="startDay()">Arbeitstag starten</button><button class="btn sd" onclick="ab=true;render()">${ICON_ABS}<span>Abwesenheit</span></button></div></section>
   `;
  }else{
   const ov=d.visits.find(v=>!v.to);
-  h+=`<section class="card run" style="text-align:center"><p class="lbl">Arbeitstag seit ${d.start} Uhr</p>${clockSvg()}<p class="big" id="el">–</p><p class="mut" style="margin:0 0 4px">von ${nf.format(sollFor(d.date)||Number(S.soll)||8.75)} h Arbeitstag</p><p class="mut" style="margin:0">Beim Kunden heute: <b id="ek">–</b></p></section>`;
+  h+=`<section class="card run"><div class="cmp">${clockSvg()}<div><p class="lbl">Arbeitstag seit ${d.start} Uhr</p><p class="big" id="el">–</p><p class="mut">von ${nf.format(sollFor(d.date)||Number(S.soll)||8.75)} h · Kunde <b id="ek">–</b></p></div></div><button class="btn wide" style="margin:12px 0 0" onclick="closeDay()">Arbeitstag beenden</button></section>`;
   if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b>${vsub(ov)}</p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="ib" aria-label="Bearbeiten" onclick="editVisit('${d.id}','${ov.id}')">${ICON_PEN}</button></div></section>`;
-  else h+=`<button class="btn pri xl wide" onclick="startVisit()">Beim Kunden</button>`;
   if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
-  h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`;
  }
  {const t0=ymd(new Date()),t1=tmrw(),srt=(a,b)=>(a.time||'').localeCompare(b.time||''),pt=plans().filter(p=>p.date===t0).sort(srt),pm=plans().filter(p=>p.date===t1).sort(srt);
-  if(pt.length)h+='<h2>Heute geplant</h2>'+pt.map(p=>planCard(p,true)).join('');
-  if(pm.length){h+='<h2>Morgen geplant</h2>'+pm.map(p=>planCard(p,false)).join('');lss('atwork-planseen',t0)}}
- h+='<button class="btn wide" style="margin-top:8px" onclick="newDay()">Arbeitstag nachtragen</button><button class="btn wide" onclick="ab=true;render()">Abwesenheit eintragen</button>';
+  if(pt.length||pm.length)h+='<h2>Termine</h2>';
+  if(pt.length)h+='<p class="dayl">Heute</p>'+pt.map(p=>planCard(p,true)).join('');
+  if(pm.length){h+='<p class="dayl">Morgen</p>'+pm.map(p=>planCard(p,false)).join('');lss('atwork-planseen',t0)}}
  h+=calHtml();
  return h;
 }
 const MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 let cm=ymd(new Date()).slice(0,7),cd='',dv=null;
 function pickD(k){cd=k;dv=k;render();window.scrollTo(0,0)}
+function calTap(k){if(cd===k)pickD(k);else{cd=k;render()}}
+function calInfo(k){
+ const hn=holName(k),al=absList().filter(a=>a.date===k),ds=S.days.filter(d=>d.date===k),pls=plans().filter(p=>p.date===k);let t=[];
+ if(hn)t.push('Feiertag: '+esc(hn));
+ al.forEach(a=>{if(!(hn&&a.type==='feiertag'))t.push(AT[a.type])});
+ if(ds.length){const m=ds.reduce((x,d)=>x+(d.end?mins(d.start,d.end):0),0);t.push('Gearbeitet'+(m?', '+fmtMin(m):''))}
+ if(pls.length)t.push(pls.length===1?'1 Termin geplant':pls.length+' Termine geplant');
+ return `<p class="dinfo"><b>${wd(k)} ${dm(k)}</b><br>${t.length?t.join(' · '):'Kein Eintrag'}<br><span class="mut">Tippe noch einmal, um den Tag zu öffnen.</span></p>`}
 function cmv(n){const p=cm.split('-').map(Number),d=new Date(p[0],p[1]-1+n,1);cm=d.getFullYear()+'-'+pad(d.getMonth()+1);cd='';render()}
 function calToday(){cd=ymd(new Date());cm=cd.slice(0,7);render()}
 function calHtml(){
  const p=cm.split('-').map(Number),y=p[0],m=p[1];
  const first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate();
- const wk=new Set(S.days.map(d=>d.date)),al=absList(),ak=new Set(al.filter(a=>a.type!=='feiertag').map(a=>a.date)),fk=new Set(al.filter(a=>a.type==='feiertag').map(a=>a.date)),pk=new Set(plans().map(p=>p.date)),td=ymd(new Date());
+ const wk=new Set(S.days.map(d=>d.date)),al=absList(),ak=new Set(al.filter(a=>a.type!=='feiertag').map(a=>a.date)),at={};al.forEach(a=>{if(a.type!=='feiertag')at[a.date]=a.type}),fk=new Set(al.filter(a=>a.type==='feiertag').map(a=>a.date)),pk=new Set(plans().map(p=>p.date)),td=ymd(new Date());
  let c='';
  for(let i=0;i<first;i++)c+='<span></span>';
  for(let i=1;i<=n;i++){
   const k=cm+'-'+pad(i),dw=(first+i-1)%7;
-  const hn=holName(k)||(fk.has(k)?'Feiertag':''),cl=['cd',wk.has(k)?'w':ak.has(k)?'a':'',dw>4?'we':'',hn?'h':'',pk.has(k)?'p':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
+  const hn=holName(k)||(fk.has(k)?'Feiertag':''),cl=['cd',wk.has(k)?'w':ak.has(k)?(at[k]==='urlaub'?'u':at[k]==='krank'?'k':'a'):'',dw>4?'we':'',hn?'h':'',pk.has(k)?'p':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
   const lab=wd(k)+' '+dm(k)+(hn?', '+hn:'')+(wk.has(k)?', gearbeitet':ak.has(k)?', Abwesenheit':'')+(pk.has(k)?', Termin geplant':'');
-  c+=`<button class="${cl}" aria-label="${lab}" aria-pressed="${k===cd}" onclick="pickD('${k}')">${i}</button>`;
+  c+=`<button class="${cl}" aria-label="${lab}" aria-pressed="${k===cd}" onclick="calTap('${k}')">${i}</button>`;
  }
  return `<h2>Kalender</h2><section class="card cal"><div class="ch"><button class="btn" aria-label="Vorheriger Monat" onclick="cmv(-1)">&lsaquo;</button><b>${MN[m-1]} ${y}</b><button class="btn" aria-label="Nächster Monat" onclick="cmv(1)">&rsaquo;</button></div>
  <div class="cg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="wh">${x}</span>`).join('')}${c}</div>
- <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:var(--sig)"></i>Abwesenheit</span><span><i style="background:#F2B705;border-radius:50%"></i>Geplant</span><span><b style="color:#ff5c5c">12</b> Feiertag</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
- <p class="mut" style="margin:10px 0 0">Tippe auf ein Datum, um den Tag zu sehen.</p></section>`;
+ <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:#3ecf8e"></i>Urlaub</span><span><b style="color:#ff9a3d">12</b> Krank</span><span><i style="background:var(--sig)"></i>Abbau</span><span><i style="background:#F2B705;border-radius:50%"></i>Geplant</span><span><b style="color:#ff5c5c">12</b> Feiertag</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
+ ${cd&&cd.slice(0,7)===cm?calInfo(cd):'<p class="mut" style="margin:10px 0 0">Tippe auf ein Datum. Noch einmal tippen öffnet den Tag.</p>'}</section>`;
 }
 function backCal(){dv=null;render();const e=document.querySelector('.cal');if(e)e.scrollIntoView({block:'center'})}
 function vDayPage(){
@@ -859,8 +871,8 @@ const plans=()=>S.plan||(S.plan=[]);
 const planTxt=p=>[p.customer,p.obj,p.wo].filter(Boolean).join(', ');
 function planItem(p){const n=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done).length;return `<button class="item" onclick="editPlan('${p.id}')"><b>${p.time?p.time+' Uhr, ':''}${esc(planTxt(p))}</b>${p.note?`<span>${esc(p.note)}</span>`:''}${n?`<span style="color:var(--sig)">${n} offene${n>1?'':'r'} Punkt${n>1?'e':''} im Merkzettel</span>`:''}</button>`}
 function planCard(p,today){
- const o=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done);
- return `<section class="card" style="border-left:6px solid var(--sig)"><p class="lbl">${p.time?p.time+' Uhr':'Ohne Uhrzeit'}</p><p style="margin:2px 0 6px"><b>${esc(planTxt(p))}</b></p>${p.note?`<p style="margin:0 0 6px">${esc(p.note)}</p>`:''}${o.length?`<p class="lbl" style="margin:6px 0 2px">Im Merkzettel offen</p><ul class="pl">${o.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}<div class="row" style="margin-top:8px">${today?`<button class="btn pri" onclick="startPlan('${p.id}')">Jetzt starten</button>`:''}<button class="ib" aria-label="Bearbeiten" onclick="editPlan('${p.id}')">${ICON_PEN}</button></div></section>`;
+ const o=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done),l2=p.note||(p.time?'':'Ohne Uhrzeit');
+ return `<section class="card pc"><div class="l"><div class="x"><b>${p.time?p.time+' · ':''}${esc(planTxt(p))}</b>${l2?`<div>${esc(l2)}</div>`:''}</div>${today?`<button class="ib" aria-label="Jetzt starten" onclick="startPlan('${p.id}')">${ICON_PLAY}</button>`:''}<button class="ib" aria-label="Bearbeiten" onclick="editPlan('${p.id}')">${ICON_PEN}</button></div>${o.length?`<button type="button" class="badge" onclick="const u=this.nextElementSibling;u.hidden=!u.hidden">${o.length} im Merkzettel offen ▾</button><ul class="pl" hidden style="margin-top:6px">${o.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}</section>`;
 }
 function newPlan(k){pl={id:null,date:k,time:'08:00',customer:'',obj:'',wo:'',note:'',_cn:''};render();window.scrollTo(0,0)}
 function editPlan(id){const p=plans().find(x=>x.id===id);if(!p)return;pl=Object.assign({},p,{_cn:p.customer});render();window.scrollTo(0,0)}
@@ -964,6 +976,7 @@ function matMaster(){
  <section class="card">${S.mats.map((t,i)=>`<div class="li" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(t)}</span><select style="flex:1;margin:0" onchange="setMatG(${i},this.value)"><option value="">Automatisch: ${matGrp(t)}</option>${MG.map(g=>`<option ${((S.matg||{})[t]===g)?'selected':''}>${g}</option>`).join('')}</select><button class="ib del" aria-label="Löschen" onclick="delM(${i})">${ICON_BIN}</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
 }
 const ICON_PHONE='<svg class="pi" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',ICON_PIN='<svg class="pi" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',ICON_DOC='<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+const ICON_CAL='<svg class="pi" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',ICON_ABS='<svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg>';
 const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
 let crE=-1,crD=-1;
 const NI={
