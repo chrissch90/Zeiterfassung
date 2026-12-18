@@ -206,7 +206,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.5.0';
+const APP_VERSION='1.5.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -391,7 +391,7 @@ function vVisit(){ve.photos=[...(ve.photos||[])];if(ve._cn===undefined)ve._cn=ve
  <button class="btn wide" style="margin:8px 0" onclick="addRow()">Zeile hinzufügen</button>
  ${S.mats.length?'<p class="lbl">Aus deiner Liste:</p><div class="chips">'+S.mats.map((m,i)=>`<button type="button" class="chip" onclick="addMat(${i})">${esc(m)}</button>`).join('')+'</div>':''}
  <h2 style="margin-top:0">Fotos</h2><div class="chips" id="ph"></div><p class="mut" id="phm"></p>
- <label class="btn wide" style="display:flex;align-items:center;justify-content:center;margin:0 0 12px;font-size:1rem">Foto hinzufügen<input type="file" accept="image/*" multiple style="display:none" onchange="addPh(this)"></label>
+ <div class="row" style="margin:0 0 12px"><label class="btn pri" style="flex:1;display:flex;align-items:center;justify-content:center;margin:0;font-size:1rem">Foto aufnehmen<input type="file" accept="image/*" capture="environment" style="display:none" onchange="addPh(this)"></label><label class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;margin:0;font-size:1rem">Aus Galerie<input type="file" accept="image/*" multiple style="display:none" onchange="addPh(this)"></label></div>
  <label>Bemerkungen<textarea id="v-n">${esc(ve.note)}</textarea></label>
  <div class="row"><button class="btn pri" onclick="saveVisit()">Speichern</button><button class="btn" onclick="leaveVisit()">Abbrechen</button></div>
  ${ve.id?'<button class="btn bad wide" style="margin-top:8px" onclick="delVisit()">Termin löschen</button>':''}</section>`;
