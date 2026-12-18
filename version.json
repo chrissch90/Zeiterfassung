@@ -1,7 +1,7 @@
 {
- "version": "1.9.3",
+ "version": "1.9.4",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Sicherung: Du kannst jetzt auch eine Import-Datei einlesen. Sie fügt nur neue Arbeitstage und Kunden hinzu und ersetzt nichts."
+  "Monatszettel: Oben bei \"Ü\" steht jetzt der Überstunden-Stand vom Monatsanfang, also der Übertrag aus dem Vormonat. Vorher stand dort die Summe des laufenden Monats."
  ]
 }

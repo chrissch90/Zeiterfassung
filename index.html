@@ -270,7 +270,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.9.3';
+const APP_VERSION='1.9.4';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1038,7 +1038,7 @@ function mzHtml(m){
  const th=['Tag','Arbeits-<br>beginn','Arbeits-<br>ende','Pause','Arbeits-<br>zeit','Urlaub<br>Krank<br>Feiertag','Über-<br>std.','Abbum-<br>meln','Baustellen'];
  return `<div class="ztw"><div class="ztp"><div style="font-size:11pt;margin:0 0 2mm 1mm">${esc(S.firma||'')}</div>
  <div class="zth" style="margin:0 0 2mm 1mm"><span>Stundennachweis Mitarbeiter: <b>${esc(meName())}</b></span><span>Monat: <b>${MON[z.M-1]} ’${String(z.Y).slice(2)}</b></span></div>
- <div class="zth" style="justify-content:flex-end;margin:0 0 3mm"><span>Ü: <b>${hz(z.su+z.sb)||'0'} h</b></span></div>
+ <div class="zth" style="justify-content:flex-end;margin:0 0 3mm"><span>Ü: <b>${hz(ueStand(m+'-01'))} h</b></span></div>
  <table class="zmt"><colgroup><col style="width:8mm"><col style="width:17mm"><col style="width:17mm"><col style="width:14mm"><col style="width:16mm"><col style="width:17mm"><col style="width:14mm"><col style="width:16mm"><col></colgroup>
  <tr class="zmh">${th.map(x=>`<td>${x}</td>`).join('')}</tr>
  ${z.rows.map(o=>`<tr class="${o.line?'zwe':''}"><td>${o.d}</td><td>${o.st}</td><td>${o.en}</td><td>${o.pa}</td><td>${c(o.az)}</td><td class="zk">${o.uk}</td><td>${c(o.ue)}</td><td>${c(o.abb)}</td><td class="zb">${esc(o.bs)}</td></tr>`).join('')}
@@ -1123,9 +1123,13 @@ function vMat(){
  <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(matText(mk))}</textarea></details>${matMaster()}`;
 }
 async function cpM(){try{await navigator.clipboard.writeText(matText(mk))}catch(e){$('#dt').open=true;$('#tx').select()}}
-function vUeber(){
+function ueItems(){
  const items=S.days.filter(d=>d.end).map(d=>({date:d.date,t:nf.format(dh(d))+' h',diff:dh(d)-sollFor(d.date)}));
  absList().forEach(a=>items.push({date:a.date,t:AT[a.type],diff:a.type==='abbau'?-sollFor(a.date):0}));
+ return items}
+function ueStand(before){return (Number(S.saldo0)||0)+ueItems().filter(i=>i.date<before).reduce((t,i)=>t+i.diff,0)}
+function vUeber(){
+ const items=ueItems();
  items.sort((a,b)=>b.date.localeCompare(a.date));
  const sg=h=>(h<-0.0083?'−':h>0.0083?'+':'')+fmtMin(Math.round(Math.abs(h)*60));
  const tot=items.reduce((s,i)=>s+i.diff,0)+(Number(S.saldo0)||0);
