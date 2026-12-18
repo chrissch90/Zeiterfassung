@@ -206,7 +206,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.4.0';
+const APP_VERSION='1.4.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -271,7 +271,7 @@ function vHeute(){
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
  if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
  if(!d){
-  h+=`<section class="card"><label>Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><button class="btn pri xl wide" onclick="startDay()">Arbeitstag starten</button></section>
+  h+=`<section class="card" style="text-align:center"><p class="lbl">Es läuft kein Arbeitstag</p>${clockSvg()}<p class="big" id="nw">–</p></section><section class="card"><label>Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><button class="btn pri xl wide" onclick="startDay()">Arbeitstag starten</button></section>
   `;
  }else{
   const ov=d.visits.find(v=>!v.to);
@@ -745,13 +745,15 @@ function render(){
  paintDot();tick();
 }
 function tick(){
- const d=openDay();if(!d)return;
- const k=$('#ek');if(k){const nt=hm(new Date());k.textContent=fmtMin(d.visits.reduce((s,v)=>s+mins(v.from,v.to||nt),0))}
- const a=$('#el'),es=Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+d.start+':00'))/1000));
- if(a)a.textContent=p2(Math.floor(es/3600))+':'+p2(Math.floor(es%3600/60))+':'+p2(es%60);
+ const d=openDay();
+ if(d){const k=$('#ek');if(k){const nt=hm(new Date());k.textContent=fmtMin(d.visits.reduce((s,v)=>s+mins(v.from,v.to||nt),0))}}
+ const a=$('#el'),es=d?Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+d.start+':00'))/1000)):0;
+ if(a&&d)a.textContent=p2(Math.floor(es/3600))+':'+p2(Math.floor(es%3600/60))+':'+p2(es%60);
  const ch=$('#ck-h');if(ch){const n=new Date(),sc=n.getSeconds(),mi=n.getMinutes()+sc/60,hr=(n.getHours()%12)+mi/60;
+  const nw=$('#nw');if(nw)nw.textContent=p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(sc);
   ch.setAttribute('transform','rotate('+hr*30+' 100 100)');$('#ck-m').setAttribute('transform','rotate('+mi*6+' 100 100)');$('#ck-s').setAttribute('transform','rotate('+sc*6+' 100 100)');
-  const fr=Math.min(1,es/((Number(S.soll)||8.75)*3600));$('#ck-r').setAttribute('stroke-dashoffset',(584.3*(1-fr)).toFixed(1))}
+  const fr=d?Math.min(1,es/((Number(S.soll)||8.75)*3600)):0;$('#ck-r').setAttribute('stroke-dashoffset',(584.3*(1-fr)).toFixed(1))}
+ if(!d)return;
  const ov=d.visits.find(v=>!v.to),b=$('#ev');
  if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
 }
