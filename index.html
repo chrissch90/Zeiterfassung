@@ -27,6 +27,33 @@ h2{font-size:1.05rem;margin:18px 0 8px}
 label{display:block;font-size:.9rem;color:var(--mut);margin-bottom:10px}
 input,select,textarea{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
 textarea{min-height:76px}
+select{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2393A1B0' stroke-width='2'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:38px}
+.seg{display:flex;gap:8px;margin:6px 0 12px}
+.seg button{flex:1;min-height:48px;font:inherit;font-weight:700;font-size:1.05rem;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.seg button.on{background:#1f6fd1;border-color:#6bbcff;color:#fff;box-shadow:0 0 12px rgba(60,160,255,.5)}
+.ib{flex:0 0 46px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer;padding:0}
+.ib svg{width:22px;height:22px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib.del svg{stroke:var(--bad)}.ib.del{border-color:#5a2f33}
+.ib.off{opacity:.35}
+.msh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
+.msb{position:absolute;left:50%;transform:translateX(-50%);width:100%;max-width:560px;bottom:0;max-height:84%;overflow-y:auto;background:#0d1827;border-top:1px solid #2b5079;border-radius:22px 22px 0 0;padding:8px 14px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
+.grab{width:44px;height:5px;border-radius:3px;background:#2b5079;margin:2px auto 10px}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:1.1rem}
+.sh-h .btn{min-height:40px}
+.mg{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;overflow:hidden;background:#0c1623}
+.mgh{display:flex;align-items:center;width:100%;min-height:48px;padding:0 12px;font:inherit;font-weight:700;color:var(--ink);background:none;border:0;text-align:left;cursor:pointer}
+.mgh .n{margin-left:8px;color:var(--mut);font-weight:400;font-size:.85rem}
+.mgh .cnt{margin-left:auto;margin-right:8px;background:#1f6fd1;color:#fff;border-radius:12px;padding:0 9px;font-size:.8rem;min-height:22px;display:flex;align-items:center}
+.mgh .ar{margin-left:auto;color:var(--mut);transition:.2s}
+.mgh .cnt+.ar{margin-left:0}
+.mg.open .ar{transform:rotate(180deg)}
+.mgb{display:none;padding:0 12px 6px}
+.mg.open .mgb{display:block}
+.mi{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;font:inherit;color:var(--ink);background:none;border:0;border-top:1px solid var(--line);text-align:left;padding:0;cursor:pointer}
+.mi .pl{margin-left:auto;flex:0 0 32px;height:32px;border-radius:50%;background:#10243a;border:1px solid #2b5079;color:var(--ac);display:flex;align-items:center;justify-content:center;font-weight:800}
+.mi .bd{margin-left:auto;background:#1f6fd1;color:#fff;border-radius:12px;padding:2px 9px;font-size:.85rem}
+.edit{background:var(--bg);border:1px solid #2f6aa8;border-radius:12px;padding:10px;margin:6px 0 10px}
+.rol{display:inline-block;font-size:.78rem;color:#cfe6ff;background:#10243a;border:1px solid #2b5079;border-radius:10px;padding:0 8px;margin-top:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
 .btn{min-height:46px;padding:0 16px;font:inherit;font-weight:600;color:var(--ink);background:var(--sf);border:1px solid #2b5079;border-radius:12px;cursor:pointer}
@@ -223,7 +250,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.7.1';
+const APP_VERSION='1.8.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -409,13 +436,13 @@ function tg(i){const all=[...S.tasks];ve.works.forEach(w=>{if(!all.includes(w))a
 function addW(){const v=$('#v-w').value.trim();if(!v)return;if(!S.tasks.includes(v))S.tasks.push(v);if(!ve.works.includes(v))ve.works.push(v);$('#v-w').value='';save();$('#chips').innerHTML=chipsHtml()}
 function vVisit(){ve.photos=[...(ve.photos||[])];if(ve._cn===undefined)ve._cn=ve.customer;
  return `<h1>Beim Kunden</h1><section class="card">
- <label>Kunde<input id="v-c" list="kl" value="${esc(ve.customer)}" placeholder="Name oder Ort" oninput="custChg()"></label><div class="chips" id="kc">${kcHtml()}</div><div id="ob">${obHtml()}</div><div id="cr">${crHtml()}</div><div id="td"></div>
+ ${kSel(ve.customer)}<div id="ob">${obHtml()}</div><div id="cr">${crHtml()}</div><div id="td"></div>
  <div class="row"><label>Ankunft<input id="v-f" type="time" value="${ve.from}"></label><label>Ende<input id="v-t" type="time" value="${ve.to}"></label></div>
  <h2 style="margin-top:0">Erledigte Arbeiten</h2><div class="chips" id="chips">${chipsHtml()}</div>
  <div class="row" style="margin-bottom:12px"><input id="v-w" placeholder="Neue Arbeit eintragen" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addW()">Hinzufügen</button></div>
  <h2 style="margin-top:0">Materialien</h2><div class="mt"><div class="mrow mh"><span>Menge</span><span>Material</span><span></span></div><div id="mats">${matsHtml()}</div></div>
  <button class="btn wide" style="margin:8px 0" onclick="addRow()">Zeile hinzufügen</button>
- ${S.mats.length?'<p class="lbl">Aus deiner Liste:</p><div class="chips">'+S.mats.map((m,i)=>`<button type="button" class="chip" onclick="addMat(${i})">${esc(m)}</button>`).join('')+'</div>':''}
+ ${S.mats.length?'<p class="lbl">Oft benutzt</p><div class="chips">'+oftMat().map(n=>`<button type="button" class="chip" data-n="${esc(n)}" onclick="msAdd(this.dataset.n,1)">${esc(n)}</button>`).join('')+'</div><button type="button" class="btn pri wide" onclick="msOpen()">Material aus Liste wählen</button>':''}
  <h2 style="margin-top:0">Fotos</h2><div class="chips" id="ph"></div><p class="mut" id="phm"></p>
  <div class="row" style="margin:0 0 12px"><label class="btn pri" style="flex:1;display:flex;align-items:center;justify-content:center;margin:0;font-size:1rem">Foto aufnehmen<input type="file" accept="image/*" capture="environment" style="display:none" onchange="addPh(this)"></label><label class="btn" style="flex:1;display:flex;align-items:center;justify-content:center;margin:0;font-size:1rem">Aus Galerie<input type="file" accept="image/*" multiple style="display:none" onchange="addPh(this)"></label></div>
  <label>Bemerkungen<textarea id="v-n">${esc(ve.note)}</textarea></label>
@@ -427,6 +454,24 @@ function readMats(){const q=[...document.querySelectorAll('.mq')],n=[...document
 function pushMat(m){ve.mats=readMats();ve.mats.push(m);$('#mats').innerHTML=matsHtml();const r=document.querySelectorAll('.mq');r[r.length-1].focus()}
 function addRow(){pushMat({q:'',n:''})}
 function addMat(i){pushMat({q:'',n:S.mats[i]})}
+/* Material: Gruppen, oft benutzt, Auswahlfenster */
+const MG=['Kabel und Rohre','Schalter und Rahmen','Gehäuse und Dosen','Leuchten','Befestigung','Sonstiges'];
+const MGK=[[4,/dübel|schraube|klammer|schelle|nagel|clip|haken|binder/i],[0,/^(nym|jy|j-y|h0\d|ylym|cat)|kabel|leitung|rohr|draht|litze|schlauch|kanal/i],[1,/schalter|taster|rahmen|wippe|steckdose|abdeckung|dimmer|einsatz/i],[2,/gehäuse|dose|abox|verteiler|kasten|sicherung|klemme/i],[3,/leuchte|lampe|led|strahler|birne/i]];
+function matGrp(n){const o=(S.matg||{})[n];if(o&&MG.includes(o))return o;for(const [g,r] of MGK)if(r.test(n))return MG[g];return MG[5]}
+function setMatG(i,v){S.matg=S.matg||{};if(v)S.matg[S.mats[i]]=v;else delete S.matg[S.mats[i]];save()}
+function oftMat(){const c={};S.days.forEach(d=>d.visits.forEach(v=>(v.mats||[]).forEach(m=>{if(m.n)c[m.n]=(c[m.n]||0)+1})));
+ return S.mats.map((n,i)=>({n,i,c:c[n]||0})).sort((a,b)=>b.c-a.c||a.i-b.i).slice(0,5).map(x=>x.n)}
+let msOp=new Set(),msL=[];
+function msCnt(n){return readMats().filter(m=>m.n===n).length}
+function msAdd(n,chip){ve.mats=readMats();const e=ve.mats.findIndex(m=>!m.q&&!m.n);if(e>=0)ve.mats[e].n=n;else ve.mats.push({q:'',n});$('#mats').innerHTML=matsHtml();toast(n+' hinzugefügt');if(!chip)msPaint()}
+function msOpen(){msOp=new Set();const d=document.createElement('div');d.className='msh';d.id='msh';d.onclick=e=>{if(e.target===d)msClose()};d.innerHTML=`<div class="msb"><div class="grab"></div><div class="sh-h"><b>Material wählen</b><button class="btn" onclick="msClose()">Fertig</button></div><input id="ms-q" placeholder="Suchen, z. B. Rahmen" oninput="msPaint()" style="margin:0 0 8px"><div id="ms-g"></div></div>`;document.body.appendChild(d);msPaint()}
+function msClose(){const d=$('#msh');if(d)d.remove()}
+function msTg(g){msOp.has(g)?msOp.delete(g):msOp.add(g);msPaint()}
+function msPaint(){const q=($('#ms-q').value||'').trim().toLowerCase(),by={};msL=[];
+ S.mats.forEach(n=>{if(q&&!n.toLowerCase().includes(q))return;const g=matGrp(n);(by[g]=by[g]||[]).push(n)});
+ let h='';MG.forEach((g,gi)=>{const f=by[g];if(!f)return;const c=f.reduce((a,n)=>a+msCnt(n),0),o=q||msOp.has(g);
+  h+=`<div class="mg ${o?'open':''}"><button class="mgh" onclick="msTg(MG[${gi}])">${g}<span class="n">${f.length}</span>${c?`<span class="cnt">${c}</span>`:''}<span class="ar">▾</span></button><div class="mgb">${f.map(n=>{msL.push(n);const k=msL.length-1,m=msCnt(n);return `<button type="button" class="mi" onclick="msAdd(msL[${k}])">${esc(n)}${m?`<span class="bd">${m}×</span>`:'<span class="pl">＋</span>'}</button>`}).join('')}</div></div>`});
+ $('#ms-g').innerHTML=h||'<p class="mut">Nichts gefunden.</p>'}
 function delRow(i){ve.mats=readMats();ve.mats.splice(i,1);$('#mats').innerHTML=matsHtml()}
 function matStr(v){return (v.mats||[]).map(m=>(m.q?m.q+' ':'')+m.n).join(', ')}
 let DB=null;
@@ -645,19 +690,23 @@ function delO(){const c=S.ci[kd];c.obj=(c.obj||[]).filter(o=>o.n!==ko);ko='';sav
 /* Haus und Wohnung im Kundentermin */
 const cname=()=>{const e=$('#v-c');return (e?e.value:cx().customer||'').trim()};
 function recentK(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{const k=d.date+(v.from||'');if(!m[v.customer]||m[v.customer]<k)m[v.customer]=k}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=''});return Object.keys(m).sort((a,b)=>m[b].localeCompare(m[a])||a.localeCompare(b,'de')).slice(0,6)}
-function kcHtml(){return recentK().map((n,i)=>`<button type="button" class="chip ${cname()===n?'on':''}" onclick="pickK(${i})">${esc(n)}</button>`).join('')}
-function pickK(i){const n=recentK()[i];$('#v-c').value=n;custChg()}
-function custChg(){const n=cname();if(n!==cx()._cn){cx()._cn=n;cx().obj='';cx().wo=''}showTd();const k=$('#kc');if(k)k.innerHTML=kcHtml();const b=$('#ob');if(b)b.innerHTML=obHtml()}
+function kSel(cur){
+ const a=Object.keys(custData());if(cur&&!a.includes(cur))a.push(cur);a.sort((x,y)=>x.localeCompare(y,'de'));
+ return `<label>Kunde<select id="v-cs" onchange="kPick(this.value)"><option value="">Kunde wählen …</option>${a.map(n=>`<option value="${esc(n)}" ${n===cur?'selected':''}>${esc(n)}</option>`).join('')}<option value="+">＋ Neuer Kunde …</option></select></label><input type="hidden" id="v-c" value="${esc(cur||'')}"><div id="kn" hidden><label>Name des neuen Kunden<input id="v-cn" placeholder="Name oder Ort" oninput="kNew()"></label></div>`;
+}
+function kPick(v){const h=$('#v-c');if(v==='+'){h.value='';$('#kn').hidden=false;$('#v-cn').value='';$('#v-cn').focus()}else{h.value=v;$('#kn').hidden=true}custChg()}
+function kNew(){$('#v-c').value=$('#v-cn').value;custChg()}
+function custChg(){const n=cname();if(n!==cx()._cn){cx()._cn=n;cx().obj='';cx().wo=''}showTd();const b=$('#ob');if(b)b.innerHTML=obHtml()}
 function obHtml(){
  const n=cname();if(!n)return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,cx().obj);let h='';
- if(os.length)h+=`<p class="lbl">Haus</p><div class="chips">${os.map((x,i)=>`<button type="button" class="chip ${cx().obj===x.n?'on':''}" onclick="pickO(${i})">${esc(x.n)}</button>`).join('')}</div>`;
- if(o)h+=`<p class="lbl">Wohnung (kann leer bleiben)</p><div class="chips">${o.wo.map((w,i)=>`<button type="button" class="chip ${cx().wo===w?'on':''}" onclick="pickW(${i})">${esc(w)}</button>`).join('')}</div>
- <div class="row" style="margin-bottom:8px"><input id="v-nw" placeholder="Neue Wohnung, z. B. EG links" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addWo()">Hinzufügen</button></div>`;
+ if(os.length)h+=`<label>Haus<select onchange="pickOs(this.value)"><option value="">Kein Haus</option>${os.map(x=>`<option value="${esc(x.n)}" ${cx().obj===x.n?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`;
+ if(o&&o.wo.length)h+=`<label>Wohnung (kann leer bleiben)<select onchange="pickWs(this.value)"><option value="">Keine Wohnung</option>${o.wo.map(w=>`<option value="${esc(w)}" ${cx().wo===w?'selected':''}>${esc(w)}</option>`).join('')}</select></label>`;
+ if(o)h+=`<details style="margin-bottom:10px"><summary class="mut">Neue Wohnung</summary><div class="row" style="margin-top:8px"><input id="v-nw" placeholder="z. B. EG links" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addWo()">Hinzufügen</button></div></details>`;
  h+=`<details style="margin-bottom:10px"><summary class="mut">Neues Haus für diesen Kunden</summary><div class="row" style="margin-top:8px"><input id="v-no" placeholder="Straße und Nr." style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addOb()">Hinzufügen</button></div></details>`;
  return h;
 }
-function pickO(i){const o=S.ci[cname()].obj[i];cx().obj=cx().obj===o.n?'':o.n;cx().wo='';custChg()}
-function pickW(i){const w=objOf(cname(),cx().obj).wo[i];cx().wo=cx().wo===w?'':w;$('#ob').innerHTML=obHtml();showTd()}
+function pickOs(v){cx().obj=v;cx().wo='';custChg()}
+function pickWs(v){cx().wo=v;showTd()}
 function addWo(){const v=$('#v-nw').value.trim();if(!v)return;const o=objOf(cname(),cx().obj);if(!o.wo.includes(v))o.wo.push(v);cx().wo=v;save();$('#ob').innerHTML=obHtml()}
 function addOb(){const v=$('#v-no').value.trim(),n=cname();if(!v||!n)return;S.ci=S.ci||{};const c=S.ci[n]||(S.ci[n]={addr:'',tel:'',todos:[]});c.obj=c.obj||[];const ex=c.obj.find(o=>o.n.toLowerCase()===v.toLowerCase());if(!ex)c.obj.push({n:v,tel:'',todos:[],wo:[]});cx().obj=ex?ex.n:v;cx().wo='';save();custChg()}
 
@@ -677,18 +726,29 @@ function vMit(){
  const u=new Set(S.days.flatMap(d=>d.visits.flatMap(v=>v.crew||[])));
  return `<h1>Mitarbeiter</h1><section class="card"><p class="mut" style="margin-top:0">Diese Namen stehen auf dem Stundenzettel der Wohnung. Sie bleiben nur auf deinem Handy.</p>
  <div class="li"><span><b>${esc(meName())}</b> (du)<br><span class="mut">Monteur</span></span></div>
- ${crew().map((c,i)=>`<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span></span>${u.has(c.n)?'<span class="mut">in Terminen</span>':`<button class="btn bad" onclick="delCrew(${i})">Löschen</button>`}</div>`).join('')}</section>
+ ${crew().map((c,i)=>{
+ if(crE===i)return `<div class="edit"><label>Name<input id="ce-n" value="${esc(c.n)}"></label><label>Rolle<select id="ce-r"><option value="M" ${c.r!=='A'?'selected':''}>Monteur</option><option value="A" ${c.r==='A'?'selected':''}>Azubi</option></select></label><div class="row"><button class="btn pri" onclick="saveCrew(${i})">Speichern</button><button class="btn" onclick="crE=-1;render()">Abbrechen</button></div></div>`;
+ if(crD===i)return `<div class="li" style="flex-wrap:wrap"><span><b>${esc(c.n)}</b> wirklich löschen?</span><div class="row" style="flex:0 0 auto"><button class="btn bad" onclick="delCrew(${i})">Ja, löschen</button><button class="btn" onclick="crD=-1;render()">Nein</button></div></div>`;
+ const used=u.has(c.n);
+ return `<div class="li"><span><b>${esc(c.n)}</b><br><span class="mut">${c.r==='A'?'Azubi':'Monteur'}</span>${used?' <span class="rol">in Terminen</span>':''}</span><button class="ib" aria-label="Bearbeiten" onclick="crE=${i};crD=-1;render()">${ICON_PEN}</button><button class="ib del ${used?'off':''}" aria-label="Löschen" onclick="${used?`toast('${esc(c.n).replace(/'/g,'')} ist in Terminen und kann nicht gelöscht werden.')`:`crD=${i};crE=-1;render()`}">${ICON_BIN}</button></div>`}).join('')}</section>
  <h2>Neuer Mitarbeiter</h2><section class="card"><label>Name<input id="cr-n" placeholder="z. B. Meier"></label><label>Rolle<select id="cr-r"><option value="M">Monteur</option><option value="A">Azubi</option></select></label><button class="btn pri wide" onclick="addCrew()">Hinzufügen</button></section>`;
 }
 function addCrew(){const n=$('#cr-n').value.trim();if(!n||crew().some(c=>c.n===n)||n===meName())return;crew().push({n,r:$('#cr-r').value});save();render()}
-function delCrew(i){crew().splice(i,1);save();render()}
+function delCrew(i){crew().splice(i,1);crD=-1;save();render()}
+function saveCrew(i){const c=crew()[i],n=$('#ce-n').value.trim();if(!n||n===meName()||crew().some((x,k)=>k!==i&&x.n===n)){toast('Dieser Name geht nicht.');return}
+ if(n!==c.n)S.days.forEach(d=>d.visits.forEach(v=>{if((v.crew||[]).includes(n))return;v.crew=(v.crew||[]).map(x=>x===c.n?n:x);if(v.cx&&v.cx[c.n]){v.cx[n]=v.cx[c.n];delete v.cx[c.n]}}));
+ c.n=n;c.r=$('#ce-r').value;crE=-1;save();render()}
 function crHtml(){
  const c=crew();if(!c.length||!ve)return '';
  ve.crew=[...(ve.crew||[])];ve.cx=JSON.parse(JSON.stringify(ve.cx||{}));
- let h=`<p class="lbl">Wer ist dabei?</p><div class="chips">${c.map((p,i)=>`<button type="button" class="chip ${ve.crew.includes(p.n)?'on':''}" onclick="tgCrew(${i})">${esc(p.n)}</button>`).join('')}</div>`;
+ if(ve._al===undefined)ve._al=!ve.crew.length;
+ let h=`<p class="lbl">Bist du allein?</p><div class="seg"><button type="button" class="${ve._al?'on':''}" onclick="setAl(true)">Ja</button><button type="button" class="${ve._al?'':'on'}" onclick="setAl(false)">Nein</button></div>`;
+ if(ve._al)return h;
+ h+=`<p class="lbl">Wer ist dabei?</p><div class="chips">${c.map((p,i)=>`<button type="button" class="chip ${ve.crew.includes(p.n)?'on':''}" onclick="tgCrew(${i})">${esc(p.n)}</button>`).join('')}</div>`;
  ve.crew.forEach(n=>{const o=ve.cx[n];h+=o?`<div class="row" style="margin:0 0 8px;align-items:center"><span style="flex:0 0 76px">${esc(n)}</span><input type="time" value="${o.from||''}" onchange="setCx('${esc(n)}','from',this.value)" style="margin:0"><input type="time" value="${o.to||''}" onchange="setCx('${esc(n)}','to',this.value)" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="cxOff('${esc(n)}')">×</button></div>`:`<p class="mut" style="margin:0 0 8px">${esc(n)}: gleiche Zeit wie du. <span style="color:var(--ac);text-decoration:underline" onclick="cxOn('${esc(n)}')">Zeit ändern</span></p>`});
  return h;
 }
+function setAl(a){ve._al=a;if(a){ve.crew=[];ve.cx={}}crRef()}
 function crRef(){const e=$('#cr');if(e)e.innerHTML=crHtml()}
 function tgCrew(i){const n=crew()[i].n;ve.crew=ve.crew||[];if(ve.crew.includes(n)){ve.crew=ve.crew.filter(x=>x!==n);if(ve.cx)delete ve.cx[n]}else ve.crew.push(n);crRef()}
 function cxOn(n){ve.cx=ve.cx||{};ve.cx[n]={from:'',to:''};crRef()}
@@ -754,7 +814,7 @@ function newPlan(k){pl={id:null,date:k,time:'08:00',customer:'',obj:'',wo:'',not
 function editPlan(id){const p=plans().find(x=>x.id===id);if(!p)return;pl=Object.assign({},p,{_cn:p.customer});render();window.scrollTo(0,0)}
 function vPlan(){
  return `<h1>${pl.id?'Termin ändern':'Kundentermin planen'}</h1><section class="card"><p class="lbl" style="font-size:1rem">${wd(pl.date)} ${dm(pl.date)}</p>
- <label>Kunde<input id="v-c" list="kl" value="${esc(pl.customer)}" placeholder="Name oder Ort" oninput="custChg()"></label><div class="chips" id="kc">${kcHtml()}</div><div id="ob">${obHtml()}</div><div id="td"></div>
+ ${kSel(pl.customer)}<div id="ob">${obHtml()}</div><div id="td"></div>
  <label>Uhrzeit<input id="p-t" type="time" value="${esc(pl.time||'')}"></label>
  <label>Notiz<textarea id="p-n" placeholder="z. B. Zähler tauschen">${esc(pl.note||'')}</textarea></label>
  <button class="btn pri wide" onclick="savePlan()">Termin speichern</button>
@@ -763,7 +823,7 @@ function vPlan(){
  ${pl.id?'<button class="btn bad wide" onclick="delPlan(this)">Termin löschen</button>':''}</section>`;
 }
 function savePlan(){
- const c=$('#v-c').value.trim();if(!c){$('#v-c').focus();return}
+ const c=$('#v-c').value.trim();if(!c){toast('Bitte einen Kunden wählen.');return}
  const ob=objOf(c,pl.obj),p={id:pl.id||uid(),date:pl.date,time:$('#p-t').value||'',customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(pl.wo)?pl.wo:'',note:$('#p-n').value.trim()};
  S.ci=S.ci||{};if(!S.ci[c])S.ci[c]={addr:'',tel:'',todos:[]};
  const a=plans(),i=a.findIndex(x=>x.id===p.id);if(i>=0)a[i]=p;else a.push(p);
@@ -789,7 +849,7 @@ function planIcs(){
 function editVisitK(did,vid){const v=S.days.find(x=>x.id===did).visits.find(x=>x.id===vid);ve=Object.assign({},v,{dayId:did,back:false,ret:'kunden',works:[...(v.works||[])],mats:(v.mats||[]).map(m=>({...m}))});de=null;T='heute';render()}
 function leaveVisit(){const b=ve.back,id=ve.dayId,rt=ve.ret;ve=null;if(rt)T=rt;if(b)de=Object.assign({},S.days.find(x=>x.id===id));render()}
 function saveVisit(){
- const c=$('#v-c').value.trim();if(!c){$('#v-c').focus();return}
+ const c=$('#v-c').value.trim();if(!c){toast('Bitte einen Kunden wählen.');return}
  const d=S.days.find(x=>x.id===ve.dayId);
  const ob=objOf(c,ve.obj),cw=(ve.crew||[]).filter(n=>crew().some(x=>x.n===n)),cxo={};cw.forEach(n=>{const o=(ve.cx||{})[n];if(o&&(o.from||o.to))cxo[n]={from:o.from||'',to:o.to||''}});
  const v={id:ve.id||uid(),photos:ve.photos||[],crew:cw,cx:cxo,customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(ve.wo)?ve.wo:'',from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
@@ -809,7 +869,7 @@ function addA(){const v=$('#a-n').value.trim();if(v&&!S.tasks.includes(v)){S.tas
 function delA(i){S.tasks.splice(i,1);save();render()}
 
 function addM(){const v=$('#m-n').value.trim();if(v&&!S.mats.includes(v)){S.mats.push(v);save()}render()}
-function delM(i){S.mats.splice(i,1);save();render()}
+function delM(i){if(S.matg)delete S.matg[S.mats[i]];S.mats.splice(i,1);save();render()}
 
 /* Über ATWork */
 let abT=null,abIO=null;
@@ -849,8 +909,10 @@ function vUpd(){
 function matMaster(){
  return `<h2>Meine Materialien</h2><section class="card"><label>Neues Material<input id="m-n" placeholder="z. B. PVC-Rohr M16"></label><button class="btn pri wide" onclick="addM()">Material speichern</button></section>
  <section class="card"><p class="mut" style="margin-top:0">Die Zeilen vom Materialzettel (Kabel, Gira, Kanal, Eaton …) in deine Liste übernehmen. Schon vorhandene bleiben unverändert.</p><button class="btn wide" style="margin:0" onclick="importCat()">Liste vom Zettel übernehmen</button></section>
- <section class="card">${S.mats.map((t,i)=>`<div class="li"><span>${esc(t)}</span><button class="btn bad" onclick="delM(${i})">Löschen</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
+ <section class="card">${S.mats.map((t,i)=>`<div class="li" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(t)}</span><select style="flex:1;margin:0" onchange="setMatG(${i},this.value)"><option value="">Automatisch: ${matGrp(t)}</option>${MG.map(g=>`<option ${((S.matg||{})[t]===g)?'selected':''}>${g}</option>`).join('')}</select><button class="ib del" aria-label="Löschen" onclick="delM(${i})">${ICON_BIN}</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
 }
+const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
+let crE=-1,crD=-1;
 const NI={
  arb:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>',
  mit:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/>',

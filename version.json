@@ -1,8 +1,11 @@
 {
- "version": "1.7.1",
+ "version": "1.8.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Kunden ändern: Oben rechts bei der Kundenliste gibt es jetzt einen Stift. Tippst du ihn an und dann auf einen Kunden, kannst du den Namen ändern oder den Kunden löschen.",
-  "Die Kundenseite ist dadurch aufgeräumter."
+  "Beim Kunden: Kunde, Haus und Wohnung wählst du jetzt aus einem Auswahlmenü.",
+  "Neu: Die Frage \"Bist du allein?\". Nur bei \"Nein\" siehst du die Mitarbeiter.",
+  "Material: oben stehen die 5 Sachen, die du am häufigsten nutzt. Alles andere findest du im Auswahlfenster, nach Gruppen sortiert und mit Suche.",
+  "Mehr → Material: Du kannst für jedes Material die Gruppe ändern.",
+  "Mitarbeiter: Stift zum Ändern und Mülltonne zum Löschen."
  ]
 }
