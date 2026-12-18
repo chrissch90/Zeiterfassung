@@ -1,7 +1,7 @@
 {
- "version": "1.10.2",
+ "version": "1.10.3",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Steht beim Kunden schon eine Adresse, verschwindet die Zeile \"Adresse in Google Maps suchen\". Löschst du die Adresse, erscheint sie wieder."
+  "Hat ein Haus keine Wohnung, steht dort nicht mehr \"0 Wohnungen\"."
  ]
 }

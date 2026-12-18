@@ -273,7 +273,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.10.2';
+const APP_VERSION='1.10.3';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -682,7 +682,7 @@ function vKd(){
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
   ${kdCard(a,'t')}
-  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length} Wohnung${o.wo.length===1?'':'en'}, ${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
+  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
   <section class="card"><div class="row"><input id="no" placeholder="Neues Haus: Straße und Nr." style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>
   <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
   ${tItems(a)}
