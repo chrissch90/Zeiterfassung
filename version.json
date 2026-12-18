@@ -1,11 +1,8 @@
 {
- "version": "1.8.0",
+ "version": "1.8.1",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Beim Kunden: Kunde, Haus und Wohnung wählst du jetzt aus einem Auswahlmenü.",
-  "Neu: Die Frage \"Bist du allein?\". Nur bei \"Nein\" siehst du die Mitarbeiter.",
-  "Material: oben stehen die 5 Sachen, die du am häufigsten nutzt. Alles andere findest du im Auswahlfenster, nach Gruppen sortiert und mit Suche.",
-  "Mehr → Material: Du kannst für jedes Material die Gruppe ändern.",
-  "Mitarbeiter: Stift zum Ändern und Mülltonne zum Löschen."
+  "Hausseite: Jede Wohnung hat jetzt einen eigenen Knopf \"Zettel\". Ein Tipp und der Zettel öffnet sich direkt.",
+  "Tippst du auf den Namen der Wohnung, kommst du wie vorher auf die Wohnungsseite."
  ]
 }
