@@ -91,6 +91,8 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .cd.w{background:#1f6fd1;border-color:#6bbcff;color:#fff;font-weight:600;box-shadow:0 0 10px rgba(60,160,255,.5)}
 .cd.a{background:var(--sig);border-color:var(--sig);color:#14202E;font-weight:600}
 .cd.t{text-decoration:underline;text-underline-offset:3px}
+.cd{position:relative}
+.cd.p::after{content:"";position:absolute;bottom:4px;left:50%;width:7px;height:7px;margin-left:-3px;border-radius:50%;background:#F2B705;box-shadow:0 0 0 1.5px #07101a}
 .cd.s,.cd:focus-visible{outline:3px solid var(--ink);outline-offset:1px}
 .lg{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--mut);margin:10px 0 0}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
@@ -183,7 +185,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <main id="app"></main>
 <div id="toast" class="toast noprint" role="status" aria-live="polite"></div>
 <nav class="noprint">
-<button class="ni" data-t="heute" onclick="go('heute')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Heute</button>
+<button class="ni" data-t="heute" onclick="go('heute')"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Heute<i class="dot" id="dheute" hidden></i></button>
 <button class="ni" data-t="kunden" onclick="kd='';go('kunden')"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/></svg>Kunden</button>
 <button class="fab" onclick="fab()"><span class="fb"><svg viewBox="0 0 24 24"><path d="M13 2L5 14h6l-1 8 9-13h-6z"/></svg></span><span class="fl">Beim Kunden</span></button>
 <button class="ni" data-t="zettel" onclick="go('zettel')"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Stunden&shy;zettel</button>
@@ -206,9 +208,9 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.5.1';
+const APP_VERSION='1.6.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
-let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',ab=null;
+let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
 const $=s=>document.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -227,14 +229,16 @@ const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
-function go(t){T=t;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
+function go(t){T=t;pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
  if(t==='upd'){const v=lsg('atwork-newver');if(v&&vgt(v,APP_VERSION)){lss('atwork-seenver',v);paintDot();chkUpd()}}}
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
 function dotUpd(){const v=lsg('atwork-newver');return !!v&&vgt(v,APP_VERSION)&&lsg('atwork-seenver')!==v}
 function bkDays(){return S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null}
 function dotSich(){if(!S.days.length)return false;const n=bkDays();return n===null||n>=7}
-function paintDot(){const e=$('#dmehr');if(e)e.hidden=!(dotUpd()||dotSich())}
+function tmrw(){const d=new Date();d.setDate(d.getDate()+1);return ymd(d)}
+function dotHeute(){return T!=='heute'&&plans().some(p=>p.date===tmrw())&&lsg('atwork-planseen')!==ymd(new Date())}
+function paintDot(){const e=$('#dmehr');if(e)e.hidden=!(dotUpd()||dotSich());const h=$('#dheute');if(h)h.hidden=!dotHeute()}
 let lastChk=0;
 async function checkNew(){
  if(!navigator.onLine||Date.now()-lastChk<30*60000)return;lastChk=Date.now();
@@ -260,6 +264,7 @@ function clockSvg(){
 }
 function vHeute(){
  if(ve)return vVisit();
+ if(pl)return vPlan();
  if(de)return vDay();
  if(ab)return vAbs();
  if(dv)return vDayPage();
@@ -281,6 +286,9 @@ function vHeute(){
   if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
   h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`;
  }
+ {const t0=ymd(new Date()),t1=tmrw(),srt=(a,b)=>(a.time||'').localeCompare(b.time||''),pt=plans().filter(p=>p.date===t0).sort(srt),pm=plans().filter(p=>p.date===t1).sort(srt);
+  if(pt.length)h+='<h2>Heute geplant</h2>'+pt.map(p=>planCard(p,true)).join('');
+  if(pm.length){h+='<h2>Morgen geplant</h2>'+pm.map(p=>planCard(p,false)).join('');lss('atwork-planseen',t0)}}
  h+='<button class="btn wide" style="margin-top:8px" onclick="newDay()">Arbeitstag nachtragen</button><button class="btn wide" onclick="ab=true;render()">Abwesenheit eintragen</button>';
  h+=calHtml();
  return h;
@@ -293,18 +301,18 @@ function calToday(){cd=ymd(new Date());cm=cd.slice(0,7);render()}
 function calHtml(){
  const p=cm.split('-').map(Number),y=p[0],m=p[1];
  const first=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate();
- const wk=new Set(S.days.map(d=>d.date)),ak=new Set(absList().map(a=>a.date)),td=ymd(new Date());
+ const wk=new Set(S.days.map(d=>d.date)),ak=new Set(absList().map(a=>a.date)),pk=new Set(plans().map(p=>p.date)),td=ymd(new Date());
  let c='';
  for(let i=0;i<first;i++)c+='<span></span>';
  for(let i=1;i<=n;i++){
   const k=cm+'-'+pad(i),dw=(first+i-1)%7;
-  const cl=['cd',wk.has(k)?'w':ak.has(k)?'a':'',dw>4?'we':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
-  const lab=wd(k)+' '+dm(k)+(wk.has(k)?', gearbeitet':ak.has(k)?', Abwesenheit':'');
+  const cl=['cd',wk.has(k)?'w':ak.has(k)?'a':'',dw>4?'we':'',pk.has(k)?'p':'',k===td?'t':'',k===cd?'s':''].filter(Boolean).join(' ');
+  const lab=wd(k)+' '+dm(k)+(wk.has(k)?', gearbeitet':ak.has(k)?', Abwesenheit':'')+(pk.has(k)?', Termin geplant':'');
   c+=`<button class="${cl}" aria-label="${lab}" aria-pressed="${k===cd}" onclick="pickD('${k}')">${i}</button>`;
  }
  return `<h2>Kalender</h2><section class="card cal"><div class="ch"><button class="btn" aria-label="Vorheriger Monat" onclick="cmv(-1)">&lsaquo;</button><b>${MN[m-1]} ${y}</b><button class="btn" aria-label="Nächster Monat" onclick="cmv(1)">&rsaquo;</button></div>
  <div class="cg">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span class="wh">${x}</span>`).join('')}${c}</div>
- <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:var(--sig)"></i>Abwesenheit</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
+ <div class="lg"><span><i style="background:var(--ac)"></i>Gearbeitet</span><span><i style="background:var(--sig)"></i>Abwesenheit</span><span><i style="background:#F2B705;border-radius:50%"></i>Geplant</span><button class="btn" style="min-height:40px;margin-left:auto;padding:0 14px" onclick="calToday()">Heute</button></div>
  <p class="mut" style="margin:10px 0 0">Tippe auf ein Datum, um den Tag zu sehen.</p></section>`;
 }
 function backCal(){dv=null;render();const e=document.querySelector('.cal');if(e)e.scrollIntoView({block:'center'})}
@@ -314,7 +322,9 @@ function vDayPage(){
  const as=absList().filter(a=>a.date===k);
  let h=`<h1>${wd(k)} ${dm(k)}</h1><button class="btn wide" onclick="backCal()">Zurück zum Kalender</button>`;
  as.forEach(a=>{h+=`<section class="card"><p class="lbl">Abwesenheit</p><p style="margin:2px 0"><b>${AT[a.type]}</b></p></section>`});
- if(!ds.length&&!as.length)h+='<section class="card"><p class="mut" style="margin:0">Kein Eintrag an diesem Tag.</p></section>';
+ const pls=plans().filter(p=>p.date===k).sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+ if(!ds.length&&!as.length&&!pls.length)h+='<section class="card"><p class="mut" style="margin:0">Kein Eintrag an diesem Tag.</p></section>';
+ if(pls.length)h+='<h2>Geplant</h2>'+pls.map(planItem).join('');
  ds.forEach(d=>{
   d.visits.forEach(v=>{
    h+=`<section class="card"><p class="lbl">Kunde</p><p style="margin:2px 0 8px;font-size:1.25rem"><b>${esc(v.customer)}</b>${vsub(v)}</p>
@@ -332,6 +342,7 @@ function vDayPage(){
   <div class="kv"><span>Stunden</span><b>${d.end?fmtMin(Math.round(dh(d)*60)):'läuft'}</b></div>
   ${d.end?`<button class="btn wide" style="margin:12px 0 0" onclick="editDay('${d.id}')">Arbeitstag bearbeiten</button>`:''}</section>`;
  });
+ if(k>ymd(new Date()))return h+`<button class="btn pri wide" onclick="newPlan('${k}')">Kundentermin planen</button>`;
  return h+`<button class="btn wide" onclick="newDay('${k}')">Arbeitstag für diesen Tag nachtragen</button>`;
 }
 function visItem(d,v,back){return `<button class="item" onclick="editVisit('${d.id}','${v.id}'${back?',1':''})"><b>${esc(v.customer)}</b>${(v.obj||v.wo)?`<span>${esc([v.obj,v.wo].filter(Boolean).join(', '))}</span>`:''}<span>${v.from} bis ${v.to||'offen'}${v.to?', '+fmtMin(mins(v.from,v.to)):''}</span><span>${esc((v.works||[]).join(', '))}</span></button>`}
@@ -508,7 +519,7 @@ function delAbs(id){S.abs=(S.abs||[]).filter(x=>x.id!==id);save();render()}
 const vloc=v=>[v.customer,v.obj,v.wo].filter(Boolean).join(', ');
 const vsub=v=>{const t=[v.obj,v.wo].filter(Boolean).join(', ');return t?`<br><span class="mut">${esc(t)}</span>`:''};
 const objOf=(cn,on)=>{const c=S.ci&&S.ci[cn];return on&&c?(c.obj||[]).find(o=>o.n===on):null};
-function ciW(){S.ci=S.ci||{};const c=S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]});if(ko){const o=(c.obj||[]).find(x=>x.n===ko);if(o)return o}return c}
+function ciW(){S.ci=S.ci||{};const c=S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]});if(ko){const o=(c.obj||[]).find(x=>x.n===ko);if(o)return kw?woT(o,kw):o}return c}
 function setCi(k,v){ciW()[k]=v.trim();save();render()}
 function addTodo(){const v=$('#c-n').value.trim();if(!v)return;const c=ciW();c.todos=c.todos||[];c.todos.push({id:uid(),t:v,done:false});save();render()}
 function tgTodo(id){const t=(ciW().todos||[]).find(x=>x.id===id);if(t){t.done=!t.done;save();render()}}
@@ -529,21 +540,24 @@ function kdCard(a,part){
  return `<section class="card">${ko?'':`<label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>`}
  <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
  ${tel||ad?`<div class="row">${tel?`<a class="btn" href="tel:${tel}">Anrufen</a>`:''}${ad?`<a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">Route</a>`:''}</div>`:''}</section>
- <h2>Merkzettel</h2><section class="card">${(c.todos||[]).map(t=>`<div class="li"><input type="checkbox" style="width:26px;min-height:26px;margin:0" ${t.done?'checked':''} onchange="tgTodo('${t.id}')"><span${t.done?' style="text-decoration:line-through;color:var(--mut)"':''}>${esc(t.t)}</span><button class="btn bad" onclick="delTodo('${t.id}')">×</button></div>`).join('')}
- <div class="row" style="margin-top:8px"><input id="c-n" placeholder="Neuer Punkt" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addTodo()">Hinzufügen</button></div></section>`;
+ ${todoCard(c)}`;
 }
+function todoCard(c){return `<h2>Merkzettel</h2><section class="card">${(c.todos||[]).map(t=>`<div class="li"><input type="checkbox" style="width:26px;min-height:26px;margin:0" ${t.done?'checked':''} onchange="tgTodo('${t.id}')"><span${t.done?' style="text-decoration:line-through;color:var(--mut)"':''}>${esc(t.t)}</span><button class="btn bad" onclick="delTodo('${t.id}')">×</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="c-n" placeholder="Neuer Punkt" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addTodo()">Hinzufügen</button></div></section>`}
+const cx=()=>pl||ve;
+function woT(o,w){o.wt=o.wt||{};return o.wt[w]||(o.wt[w]={todos:[]})}
+function todosFor(n,obj,wo){const c=S.ci&&S.ci[n],o=objOf(n,obj);return [...(c?(c.todos||[]):[]),...(o?(o.todos||[]):[]),...(o&&wo&&o.wt&&o.wt[wo]?(o.wt[wo].todos||[]):[])]}
 function showTd(){
- const el=$('#td');if(!el)return;
- const n=($('#v-c').value||'').trim(),c=S.ci&&S.ci[n];
- const ob=objOf(n,ve&&ve.obj);const o=[...(c?(c.todos||[]):[]),...(ob?(ob.todos||[]):[])].filter(t=>!t.done);
- el.innerHTML=o.length?`<div class="card" style="border-left:6px solid var(--sig);padding:10px 14px"><p class="lbl" style="margin-bottom:4px">Offene Punkte</p>${o.map(t=>`<div class="li"><input type="checkbox" style="width:24px;min-height:24px;margin:0" onchange="tdDone('${t.id}')"><span>${esc(t.t)}</span></div>`).join('')}</div>`:'';
+ const el=$('#td'),x=cx();if(!el||!x)return;
+ const o=todosFor(cname(),x.obj,x.wo).filter(t=>!t.done),pn=!!pl;
+ el.innerHTML=o.length?`<div class="card" style="border-left:6px solid var(--sig);padding:10px 14px"><p class="lbl" style="margin-bottom:4px">${pn?'Im Merkzettel offen':'Offene Punkte'}</p>${o.map(t=>pn?`<div class="li"><span>• ${esc(t.t)}</span></div>`:`<div class="li"><input type="checkbox" style="width:24px;min-height:24px;margin:0" onchange="tdDone('${t.id}')"><span>${esc(t.t)}</span></div>`).join('')}</div>`:'';
 }
-function tdDone(id){const n=($('#v-c').value||'').trim();const c=S.ci&&S.ci[n];const ob=objOf(n,ve&&ve.obj);const t=[...(c?(c.todos||[]):[]),...(ob?(ob.todos||[]):[])].find(x=>x.id===id);if(t){t.done=true;save();showTd()}}
+function tdDone(id){const x=cx(),t=todosFor(cname(),x.obj,x.wo).find(y=>y.id===id);if(t){t.done=true;save();showTd()}}
 function custData(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{(m[v.customer]=m[v.customer]||[]).push({d,v})}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=[]});return m}
 const vmin=x=>x.v.to?mins(x.v.from,x.v.to):0;
 const kl1=n=>{const c=String(n||'').trim().charAt(0).normalize('NFD').charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#'};
-function openKd(n){kd=n;ko='';render();window.scrollTo(0,0)}
-function closeKd(){kd='';ko='';render();window.scrollTo(0,0)}
+function openKd(n){kd=n;ko='';kw='';render();window.scrollTo(0,0)}
+function closeKd(){kd='';ko='';kw='';render();window.scrollTo(0,0)}
 function kdFilter(v){
  v=v.trim().toLowerCase();
  document.querySelectorAll('#kdl .item').forEach(e=>{e.style.display=e.dataset.n.toLowerCase().includes(v)?'':'none'});
@@ -555,7 +569,7 @@ function vKd(){
  if(kd&&m[kd]){
   const a=m[kd].sort((x,y)=>(y.d.date+y.v.from).localeCompare(x.d.date+x.v.from));
   const ids=a.flatMap(x=>x.v.photos||[]);
-  if(ko&&objOf(kd,ko))return vObj(a);ko='';
+  if(ko&&objOf(kd,ko)){const oo=objOf(kd,ko);if(kw&&oo.wo.includes(kw))return vWo(a);kw='';return vObj(a)}ko='';kw='';
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
   ${kdCard(a,'t')}
@@ -574,18 +588,33 @@ function vKd(){
  return '<h1>Kunden</h1>'+(names.length?`<div class="sr"><input id="ks" type="search" placeholder="Kunde suchen …" oninput="kdFilter(this.value)"></div><div id="kdl">${g}</div><div class="idx">${letters.map(l=>have.has(l)?`<button class="il" onclick="kdJump('${l}')">${l}</button>`:`<span class="il">${l}</span>`).join('')}</div>`:'<section class="card"><p class="mut" style="margin:0">Hier erscheinen deine Kunden, sobald du den ersten Kundentermin gespeichert hast.</p></section>')+'<h2>Neuer Kunde</h2><section class="card" style="margin-right:24px"><div class="row"><input id="nk" placeholder="Name oder Ort" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newK()">Anlegen</button></div></section>';
 }
 function tItems(a){return a.map(x=>`<button class="item" onclick="editVisitK('${x.d.id}','${x.v.id}')"><b>${wd(x.d.date)} ${dm(x.d.date)}</b>${(x.v.obj||x.v.wo)&&!ko?`<span>${esc([x.v.obj,x.v.wo].filter(Boolean).join(', '))}</span>`:(ko&&x.v.wo?`<span>${esc(x.v.wo)}</span>`:'')}<span>${x.v.from} bis ${x.v.to||'offen'}${x.v.to?', '+fmtMin(vmin(x)):''}</span><span>${esc((x.v.works||[]).join(', '))}</span>${(x.v.photos||[]).length?`<span>${x.v.photos.length} Foto${x.v.photos.length>1?'s':''}</span>`:''}</button>`).join('')}
-function openOb(n){ko=n;render();window.scrollTo(0,0)}
-function closeOb(){ko='';render();window.scrollTo(0,0)}
+function openOb(n){ko=n;kw='';render();window.scrollTo(0,0)}
+function closeOb(){ko='';kw='';render();window.scrollTo(0,0)}
 function newOb(){const n=$('#no').value.trim();if(!n)return;const c=ciW();c.obj=c.obj||[];if(c.obj.some(o=>o.n.toLowerCase()===n.toLowerCase())){toast('Dieses Haus gibt es schon.');return}c.obj.push({n,tel:'',todos:[],wo:[]});ko=n;save();render();window.scrollTo(0,0)}
 function vObj(a){
  const o=objOf(kd,ko),b=a.filter(x=>x.v.obj===ko),used=w=>b.some(x=>x.v.wo===w);
  return `<button class="back" onclick="closeOb()">‹ ${esc(kd)}</button><h1>${esc(ko)}</h1>
  ${kdCard([],'t')}
- <h2>Wohnungen</h2><section class="card"><div class="chips">${o.wo.map((w,i)=>`<span class="chip">${esc(w)}${used(w)?'':` <b onclick="delWoK(${i})" style="margin-left:6px">×</b>`}</span>`).join('')||'<span class="mut">Noch keine Wohnung.</span>'}</div>
+ <h2>Wohnungen</h2><section class="card"><div class="chips">${o.wo.map((w,i)=>{const n=((o.wt&&o.wt[w]&&o.wt[w].todos)||[]).filter(t=>!t.done).length;return `<button type="button" class="chip" onclick="openWo(${i})">${esc(w)}${n?' · '+n+' offen':''}</button>`}).join('')||'<span class="mut">Noch keine Wohnung.</span>'}</div>
  <div class="row"><input id="o-nw" placeholder="Neue Wohnung, z. B. EG links" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="addWoK()">Hinzufügen</button></div></section>
  <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
  ${tItems(b)}
  <section class="card"><label>Name des Hauses<input id="o-r" value="${esc(ko)}"></label><button class="btn wide" style="margin:0" onclick="renameO()">Namen ändern</button>${b.length?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delO()">Haus löschen</button>'}</section>`;
+}
+function openWo(i){kw=objOf(kd,ko).wo[i];render();window.scrollTo(0,0)}
+function closeWo(){kw='';render();window.scrollTo(0,0)}
+function renameWo(){const nn=$('#w-r').value.trim(),o=objOf(kd,ko);if(!nn||nn===kw)return;if(o.wo.some(w=>w.toLowerCase()===nn.toLowerCase()&&w!==kw)){toast('Diese Wohnung gibt es schon.');return}
+ S.days.forEach(d=>d.visits.forEach(v=>{if(v.customer===kd&&v.obj===ko&&v.wo===kw)v.wo=nn}));plans().forEach(p=>{if(p.customer===kd&&p.obj===ko&&p.wo===kw)p.wo=nn});
+ o.wo=o.wo.map(w=>w===kw?nn:w);if(o.wt&&o.wt[kw]){o.wt[nn]=o.wt[kw];delete o.wt[kw]}kw=nn;save();render()}
+function delWo(){const o=objOf(kd,ko);o.wo=o.wo.filter(w=>w!==kw);if(o.wt)delete o.wt[kw];kw='';save();render();window.scrollTo(0,0)}
+function vWo(a){
+ const b=a.filter(x=>x.v.obj===ko&&x.v.wo===kw),pls=plans().filter(p=>p.customer===kd&&p.obj===ko&&p.wo===kw).sort((x,y)=>(x.date+(x.time||'')).localeCompare(y.date+(y.time||'')));
+ return `<button class="back" onclick="closeWo()">‹ ${esc(ko)}</button><h1>${esc(kw)}</h1><p class="mut" style="margin:-6px 0 12px">${esc(kd)}, ${esc(ko)}</p>
+ ${todoCard(ciW())}
+ ${pls.length?'<h2>Geplant</h2>'+pls.map(planItem).join(''):''}
+ <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
+ ${tItems(b)}
+ <section class="card"><label>Name der Wohnung<input id="w-r" value="${esc(kw)}"></label><button class="btn wide" style="margin:0" onclick="renameWo()">Namen ändern</button>${b.length||pls.length?'':'<button class="btn bad wide" style="margin:8px 0 0" onclick="delWo()">Wohnung löschen</button>'}</section>`;
 }
 function addWoK(){const v=$('#o-nw').value.trim();if(!v)return;const o=ciW();o.wo=o.wo||[];if(!o.wo.some(w=>w.toLowerCase()===v.toLowerCase()))o.wo.push(v);save();render()}
 function delWoK(i){ciW().wo.splice(i,1);save();render()}
@@ -593,23 +622,67 @@ function renameO(){const nn=$('#o-r').value.trim();if(!nn||nn===ko)return;const 
  S.days.forEach(d=>d.visits.forEach(v=>{if(v.customer===kd&&v.obj===ko)v.obj=nn}));ciW().n=nn;ko=nn;save();render()}
 function delO(){const c=S.ci[kd];c.obj=(c.obj||[]).filter(o=>o.n!==ko);ko='';save();render();window.scrollTo(0,0)}
 /* Haus und Wohnung im Kundentermin */
-const cname=()=>{const e=$('#v-c');return (e?e.value:ve.customer||'').trim()};
+const cname=()=>{const e=$('#v-c');return (e?e.value:cx().customer||'').trim()};
 function recentK(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{const k=d.date+(v.from||'');if(!m[v.customer]||m[v.customer]<k)m[v.customer]=k}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=''});return Object.keys(m).sort((a,b)=>m[b].localeCompare(m[a])||a.localeCompare(b,'de')).slice(0,6)}
 function kcHtml(){return recentK().map((n,i)=>`<button type="button" class="chip ${cname()===n?'on':''}" onclick="pickK(${i})">${esc(n)}</button>`).join('')}
 function pickK(i){const n=recentK()[i];$('#v-c').value=n;custChg()}
-function custChg(){const n=cname();if(n!==ve._cn){ve._cn=n;ve.obj='';ve.wo=''}showTd();const k=$('#kc');if(k)k.innerHTML=kcHtml();const b=$('#ob');if(b)b.innerHTML=obHtml()}
+function custChg(){const n=cname();if(n!==cx()._cn){cx()._cn=n;cx().obj='';cx().wo=''}showTd();const k=$('#kc');if(k)k.innerHTML=kcHtml();const b=$('#ob');if(b)b.innerHTML=obHtml()}
 function obHtml(){
- const n=cname();if(!n)return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,ve.obj);let h='';
- if(os.length)h+=`<p class="lbl">Haus</p><div class="chips">${os.map((x,i)=>`<button type="button" class="chip ${ve.obj===x.n?'on':''}" onclick="pickO(${i})">${esc(x.n)}</button>`).join('')}</div>`;
- if(o)h+=`<p class="lbl">Wohnung (kann leer bleiben)</p><div class="chips">${o.wo.map((w,i)=>`<button type="button" class="chip ${ve.wo===w?'on':''}" onclick="pickW(${i})">${esc(w)}</button>`).join('')}</div>
+ const n=cname();if(!n)return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,cx().obj);let h='';
+ if(os.length)h+=`<p class="lbl">Haus</p><div class="chips">${os.map((x,i)=>`<button type="button" class="chip ${cx().obj===x.n?'on':''}" onclick="pickO(${i})">${esc(x.n)}</button>`).join('')}</div>`;
+ if(o)h+=`<p class="lbl">Wohnung (kann leer bleiben)</p><div class="chips">${o.wo.map((w,i)=>`<button type="button" class="chip ${cx().wo===w?'on':''}" onclick="pickW(${i})">${esc(w)}</button>`).join('')}</div>
  <div class="row" style="margin-bottom:8px"><input id="v-nw" placeholder="Neue Wohnung, z. B. EG links" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addWo()">Hinzufügen</button></div>`;
  h+=`<details style="margin-bottom:10px"><summary class="mut">Neues Haus für diesen Kunden</summary><div class="row" style="margin-top:8px"><input id="v-no" placeholder="Straße und Nr." style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addOb()">Hinzufügen</button></div></details>`;
  return h;
 }
-function pickO(i){const o=S.ci[cname()].obj[i];ve.obj=ve.obj===o.n?'':o.n;ve.wo='';custChg()}
-function pickW(i){const w=objOf(cname(),ve.obj).wo[i];ve.wo=ve.wo===w?'':w;$('#ob').innerHTML=obHtml()}
-function addWo(){const v=$('#v-nw').value.trim();if(!v)return;const o=objOf(cname(),ve.obj);if(!o.wo.includes(v))o.wo.push(v);ve.wo=v;save();$('#ob').innerHTML=obHtml()}
-function addOb(){const v=$('#v-no').value.trim(),n=cname();if(!v||!n)return;S.ci=S.ci||{};const c=S.ci[n]||(S.ci[n]={addr:'',tel:'',todos:[]});c.obj=c.obj||[];const ex=c.obj.find(o=>o.n.toLowerCase()===v.toLowerCase());if(!ex)c.obj.push({n:v,tel:'',todos:[],wo:[]});ve.obj=ex?ex.n:v;ve.wo='';save();custChg()}
+function pickO(i){const o=S.ci[cname()].obj[i];cx().obj=cx().obj===o.n?'':o.n;cx().wo='';custChg()}
+function pickW(i){const w=objOf(cname(),cx().obj).wo[i];cx().wo=cx().wo===w?'':w;$('#ob').innerHTML=obHtml();showTd()}
+function addWo(){const v=$('#v-nw').value.trim();if(!v)return;const o=objOf(cname(),cx().obj);if(!o.wo.includes(v))o.wo.push(v);cx().wo=v;save();$('#ob').innerHTML=obHtml()}
+function addOb(){const v=$('#v-no').value.trim(),n=cname();if(!v||!n)return;S.ci=S.ci||{};const c=S.ci[n]||(S.ci[n]={addr:'',tel:'',todos:[]});c.obj=c.obj||[];const ex=c.obj.find(o=>o.n.toLowerCase()===v.toLowerCase());if(!ex)c.obj.push({n:v,tel:'',todos:[],wo:[]});cx().obj=ex?ex.n:v;cx().wo='';save();custChg()}
+/* Geplante Termine */
+const plans=()=>S.plan||(S.plan=[]);
+const planTxt=p=>[p.customer,p.obj,p.wo].filter(Boolean).join(', ');
+function planItem(p){const n=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done).length;return `<button class="item" onclick="editPlan('${p.id}')"><b>${p.time?p.time+' Uhr, ':''}${esc(planTxt(p))}</b>${p.note?`<span>${esc(p.note)}</span>`:''}${n?`<span style="color:var(--sig)">${n} offene${n>1?'':'r'} Punkt${n>1?'e':''} im Merkzettel</span>`:''}</button>`}
+function planCard(p,today){
+ const o=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done);
+ return `<section class="card" style="border-left:6px solid var(--sig)"><p class="lbl">${p.time?p.time+' Uhr':'Ohne Uhrzeit'}</p><p style="margin:2px 0 6px"><b>${esc(planTxt(p))}</b></p>${p.note?`<p style="margin:0 0 6px">${esc(p.note)}</p>`:''}${o.length?`<p class="lbl" style="margin:6px 0 2px">Im Merkzettel offen</p><ul class="pl">${o.map(t=>`<li>${esc(t.t)}</li>`).join('')}</ul>`:''}<div class="row" style="margin-top:8px">${today?`<button class="btn pri" onclick="startPlan('${p.id}')">Jetzt starten</button>`:''}<button class="btn" onclick="editPlan('${p.id}')">Ändern</button></div></section>`;
+}
+function newPlan(k){pl={id:null,date:k,time:'08:00',customer:'',obj:'',wo:'',note:'',_cn:''};render();window.scrollTo(0,0)}
+function editPlan(id){const p=plans().find(x=>x.id===id);if(!p)return;pl=Object.assign({},p,{_cn:p.customer});render();window.scrollTo(0,0)}
+function vPlan(){
+ return `<h1>${pl.id?'Termin ändern':'Kundentermin planen'}</h1><section class="card"><p class="lbl" style="font-size:1rem">${wd(pl.date)} ${dm(pl.date)}</p>
+ <label>Kunde<input id="v-c" list="kl" value="${esc(pl.customer)}" placeholder="Name oder Ort" oninput="custChg()"></label><div class="chips" id="kc">${kcHtml()}</div><div id="ob">${obHtml()}</div><div id="td"></div>
+ <label>Uhrzeit<input id="p-t" type="time" value="${esc(pl.time||'')}"></label>
+ <label>Notiz<textarea id="p-n" placeholder="z. B. Zähler tauschen">${esc(pl.note||'')}</textarea></label>
+ <button class="btn pri wide" onclick="savePlan()">Termin speichern</button>
+ ${pl.id?'<button class="btn wide" onclick="planIcs()">In Handy-Kalender übernehmen</button>':''}
+ <button class="btn wide" onclick="pl=null;render()">Abbrechen</button>
+ ${pl.id?'<button class="btn bad wide" onclick="delPlan(this)">Termin löschen</button>':''}</section>`;
+}
+function savePlan(){
+ const c=$('#v-c').value.trim();if(!c){$('#v-c').focus();return}
+ const ob=objOf(c,pl.obj),p={id:pl.id||uid(),date:pl.date,time:$('#p-t').value||'',customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(pl.wo)?pl.wo:'',note:$('#p-n').value.trim()};
+ S.ci=S.ci||{};if(!S.ci[c])S.ci[c]={addr:'',tel:'',todos:[]};
+ const a=plans(),i=a.findIndex(x=>x.id===p.id);if(i>=0)a[i]=p;else a.push(p);
+ save();pl=null;render();window.scrollTo(0,0);
+}
+function delPlan(b){if(!b.dataset.ask){b.dataset.ask='1';b.textContent='Wirklich löschen? Nochmal tippen';return}S.plan=plans().filter(x=>x.id!==pl.id);save();pl=null;render();window.scrollTo(0,0)}
+function startPlan(id){
+ const p=plans().find(x=>x.id===id);if(!p)return;const d=openDay();
+ if(!d){toast('Starte zuerst deinen Arbeitstag.');pulse('#app button.xl');return}
+ if(d.visits.some(v=>!v.to)){toast('Du bist schon bei einem Kunden. Beende zuerst den Kundentermin.');pulse('#app .run .btn.pri');return}
+ ve={id:null,dayId:d.id,customer:p.customer,obj:p.obj,wo:p.wo,planId:p.id,from:hm(new Date()),to:'',mats:[],note:p.note||'',works:[]};render();window.scrollTo(0,0);
+}
+function planIcs(){
+ const p=plans().find(x=>x.id===pl.id);if(!p)return;
+ const t=(p.time||'08:00').split(':'),h=Number(t[0]),e=pad(Math.min(h+1,23))+t[1],dd=p.date.replace(/-/g,''),esc2=x=>String(x).replace(/[\\;,]/g,'\\$&').replace(/\n/g,'\\n');
+ const open=todosFor(p.customer,p.obj,p.wo).filter(x=>!x.done).map(x=>x.t);
+ const desc=[p.note,open.length?'Merkzettel: '+open.join('; '):''].filter(Boolean).join('\n');
+ const n=new Date(),stamp=n.getUTCFullYear()+pad(n.getUTCMonth()+1)+pad(n.getUTCDate())+'T'+pad(n.getUTCHours())+pad(n.getUTCMinutes())+pad(n.getUTCSeconds())+'Z';
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ATWork//DE','BEGIN:VEVENT','UID:'+p.id+'@atwork','DTSTAMP:'+stamp,'DTSTART:'+dd+'T'+pad(h)+t[1]+'00','DTEND:'+dd+'T'+e+'00','SUMMARY:'+esc2(planTxt(p)),'DESCRIPTION:'+esc2(desc),'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Morgen: '+esc2(planTxt(p)),'END:VALARM','END:VEVENT','END:VCALENDAR'];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='ATWork-Termin.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);
+ toast('Datei geladen. Öffne sie, dann landet der Termin mit Erinnerung im Kalender.');
+}
 function editVisitK(did,vid){const v=S.days.find(x=>x.id===did).visits.find(x=>x.id===vid);ve=Object.assign({},v,{dayId:did,back:false,ret:'kunden',works:[...(v.works||[])],mats:(v.mats||[]).map(m=>({...m}))});de=null;T='heute';render()}
 function leaveVisit(){const b=ve.back,id=ve.dayId,rt=ve.ret;ve=null;if(rt)T=rt;if(b)de=Object.assign({},S.days.find(x=>x.id===id));render()}
 function saveVisit(){
@@ -618,6 +691,7 @@ function saveVisit(){
  const ob=objOf(c,ve.obj),v={id:ve.id||uid(),photos:ve.photos||[],customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(ve.wo)?ve.wo:'',from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
  const i=d.visits.findIndex(x=>x.id===v.id);if(i>=0){(d.visits[i].photos||[]).filter(p=>!v.photos.includes(p)).forEach(pDel);d.visits[i]=v}else d.visits.push(v);
  v.mats.forEach(m=>{if(!S.mats.includes(m.n))S.mats.push(m.n)});
+ if(ve.planId)S.plan=plans().filter(x=>x.id!==ve.planId);
  save();leaveVisit();
 }
 function delVisit(){const d=S.days.find(x=>x.id===ve.dayId);const o=d.visits.find(x=>x.id===ve.id);new Set([...((o&&o.photos)||[]),...ve.photos]).forEach(pDel);d.visits=d.visits.filter(x=>x.id!==ve.id);save();leaveVisit()}
@@ -784,6 +858,7 @@ function render(){
  const nt=SUB.includes(T)?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
  if(ve){loadPh('ph',ve.photos,true);showTd()}
+ if(pl&&!ve)showTd();
  if(T==='heute'&&!ve&&!de&&!ab&&dv)S.days.filter(d=>d.date===dv).forEach(d=>d.visits.forEach(v=>{if((v.photos||[]).length)loadPh('cp-'+v.id,v.photos,false)}));
  if(T==='kunden'&&kd){const ids=(custData()[kd]||[]).flatMap(x=>x.v.photos||[]);if(ids.length)loadPh('kph',ids,false)}
  paintDot();tick();
