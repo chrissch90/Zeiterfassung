@@ -1,7 +1,8 @@
 {
- "version": "1.12.1",
- "datum": "2026-12-18",
+ "version": "1.13.0",
+ "datum": "2026-12-19",
  "aenderungen": [
-  "In der Liste der Abwesenheiten hat jeder Eintrag einen farbigen Strich: Urlaub grün, Krank orange, Abbau gelb, Feiertag rot."
+  "Neue Seite Neuigkeiten. Nach einem Update kommt sie einmal von selbst. Später findest du sie unter Mehr.",
+  "Neue Seite Konto und Cloud unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht und sendet nichts."
  ]
 }

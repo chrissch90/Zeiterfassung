@@ -12,6 +12,7 @@ Eine Datei-App ohne Build-Schritt. Veröffentlicht über GitHub Pages aus dem Br
 1. `APP_VERSION` in `index.html` erhöhen.
 2. `version.json`: `version`, `datum` und `aenderungen` (kurze Sätze auf Deutsch, für den Nutzer) anpassen. Die Version muss zu `APP_VERSION` passen.
 3. `CACHE` in `sw.js` hochzählen, wenn sich Dateien der App ändern.
+4. `NEWS` (und bei Bedarf `SOON`) in `index.html` ergänzen: kurze Sätze für das Fenster „Neuigkeiten“. Es liegt offline in der App und kommt nach einem Update einmal.
 Danach nach `main` pushen. GitHub braucht 1 bis 2 Minuten, die Prüfung sieht die neue Version bis zu 10 Minuten später.
 
 ## Regeln

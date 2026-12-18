@@ -40,6 +40,9 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .ab-urlaub{border-left:5px solid #3ecf8e}.ab-urlaub b{color:#3ecf8e}.ab-krank{border-left:5px solid #ff9a3d}.ab-krank b{color:#ff9a3d}.ab-abbau{border-left:5px solid #F2B705}.ab-feiertag{border-left:5px solid #ff5c5c}
 .dayl{color:var(--mut);font-size:.85rem;margin:12px 0 0}.pc{border-left:5px solid var(--sig);padding:12px}.pc .l{display:flex;align-items:center;gap:8px}.pc .x{flex:1;min-width:0}.pc .x div{color:var(--mut);font-size:.9rem}.pc .badge{display:inline-block;margin-top:8px;font-size:.85rem;color:var(--sig);background:#2a2410;border:0;border-radius:10px;padding:5px 10px;min-height:0;width:auto;cursor:pointer}
 .kh+select{margin-bottom:10px}.kh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}.kl{font-size:.9rem;color:var(--mut)}.isw{display:flex;align-items:center;gap:8px;background:none;border:0;box-shadow:none;color:var(--mut);padding:4px 0;min-height:0;width:auto;font-size:.9rem;cursor:pointer}.isw b{font-weight:500}.isw.sn b{color:var(--ac)}.isw i{display:block;width:46px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:.2s}.isw i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#e8f1fb;transition:.2s}.isw.sn i{background:#1f6fd1}.isw.sn i::after{left:23px}
+.nlogo{display:block;width:200px;max-width:72%;height:auto;margin:6px auto 0}.nhd{text-align:center;margin:0 0 6px;padding-top:34px}.nhd h1{display:block;margin:6px 0 2px;font-size:1.6rem}.nhd h1::before{display:none}.nhd p{margin:0;color:#9fc4ee}
+.ver{border:1px solid var(--line);border-left:5px solid var(--ac);background:linear-gradient(#142234,#0c1623);border-radius:14px;padding:10px 14px;margin:8px 0}.ver b{color:var(--ac)}.ver.y{border-left-color:var(--sig)}.ver.y b{color:var(--sig)}.ver ul{margin:6px 0 0;padding-left:20px}.ver li{margin:4px 0}
+.pw{position:relative}.pw input{padding-right:54px}.eye{position:absolute;right:2px;top:2px;width:46px;height:46px;min-height:0;padding:0;border:0;background:none;box-shadow:none;color:var(--mut);display:grid;place-items:center;cursor:pointer}.eye.on{color:var(--ac)}.eye svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.hint{font-size:.85rem;margin:-4px 0 8px;min-height:1.2em}
 .ibs{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}.ibs .ib{flex:0 0 46px}.btn svg.pi{width:20px;height:20px;fill:none;stroke:var(--ac);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}.btn.ico{display:flex;align-items:center;justify-content:center;gap:7px}
 .msh{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55)}
 .msb{position:absolute;left:50%;transform:translateX(-50%);width:100%;max-width:560px;bottom:0;max-height:84%;overflow-y:auto;background:#0d1827;border-top:1px solid #2b5079;border-radius:22px 22px 0 0;padding:8px 14px calc(24px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.6)}
@@ -281,7 +284,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.12.1';
+const APP_VERSION='1.13.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -302,7 +305,7 @@ const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
-function go(t){T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
+function go(t){if(nuFirst||t==='neu')newsMark();nuFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
  if(t==='upd'){const v=lsg('atwork-newver');if(v&&vgt(v,APP_VERSION)){lss('atwork-seenver',v);paintDot();chkUpd()}}}
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
@@ -977,6 +980,7 @@ function matMaster(){
  <section class="card">${S.mats.map((t,i)=>`<div class="li" style="flex-wrap:wrap"><span style="flex:1 1 100%">${esc(t)}</span><select style="flex:1;margin:0" onchange="setMatG(${i},this.value)"><option value="">Automatisch: ${matGrp(t)}</option>${MG.map(g=>`<option ${((S.matg||{})[t]===g)?'selected':''}>${g}</option>`).join('')}</select><button class="ib del" aria-label="Löschen" onclick="delM(${i})">${ICON_BIN}</button></div>`).join('')||'<p class="mut">Noch kein Material gespeichert.</p>'}</section>`;
 }
 const ICON_PHONE='<svg class="pi" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>',ICON_PIN='<svg class="pi" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>',ICON_DOC='<svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg>';
+const ICON_EYE='<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',ICON_EYEO='<svg viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.4 6.4A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 4.2-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
 const ICON_CAL='<svg class="pi" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>',ICON_ABS='<svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',ICON_PLAY='<svg viewBox="0 0 24 24"><path d="M7 4l12 8-12 8z"/></svg>';
 const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
 let crE=-1,crD=-1;
@@ -990,13 +994,60 @@ const NI={
  sich:'<path d="M12 3v12M7 10l5 5 5-5M5 20h14"/>',
  opt:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
  upd:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.2-2.2A5 5 0 0 0 7 12M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.2 2.2A5 5 0 0 0 17 12"/>',
+ konto:'<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
+ neu:'<path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.4 5.6L12 15l-5 3.2 1.4-5.6L4 8.8l5.8-.5z"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud','Anmelden, bald',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
+}
+
+/* Neuigkeiten und Konto */
+const NEWS=[
+ {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.']},
+ {v:'1.12',t:['Heute-Seite aufgeräumt: kleine Uhr, Nachtragen und Abwesenheit neben „Arbeitstag starten“','Kalender: Urlaub grün, Krank orange. Erst ein Hinweis, dann der Tag','In der Liste der Abwesenheiten gibt es einen Farbstrich']},
+ {v:'1.11',t:['Schalter „Industrie“: ohne Haus und Wohnung']},
+ {v:'1.10',t:['Adresse in Google Maps suchen und in ATWork teilen','Löschen, Bearbeiten und Zettel als kleines Bild','Route und Anrufen mit Bild']}
+];
+const SOON=['Übersicht mit Stunden und Überstunden','Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
+let nuFirst=false;
+const newsMark=()=>lss('atwork-newsseen',APP_VERSION);
+function newsStart(){if(!S.rate){newsMark();return}if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true}}
+const verBox=(e,cl)=>`<div class="ver ${cl||''}"><b>${e.v?'Version '+e.v:'Bald'}</b><ul>${e.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+function vNeu(){
+ const sv=lsg('atwork-newsseen');
+ if(nuFirst){let nw=sv?NEWS.filter(e=>vgt(e.v+'.0',sv)):[NEWS[0]];if(!nw.length)nw=[NEWS[0]];
+  const ol=NEWS.filter(e=>!nw.includes(e)).slice(0,2);
+  return `<div class="nhd"><img class="nlogo" src="logo-start.png" alt="ATWork"><h1>Neu in ATWork</h1><p>Du hast jetzt Version ${APP_VERSION}</p></div>
+  <h2>Das ist neu</h2>${nw.map(e=>verBox(e)).join('')}<h2>Was noch kam</h2>${ol.map(e=>verBox(e)).join('')}${verBox({t:SOON},'y')}
+  <button class="btn pri xl wide" style="margin-top:14px" onclick="go('heute')">Verstanden</button><p class="mut" style="text-align:center">Das siehst du nur einmal nach einem Update. Später findest du es unter „Mehr“.</p>`}
+ return `<h1>Neuigkeiten</h1><p class="mut" style="margin-top:0">Du hast Version ${APP_VERSION}.</p>${NEWS.map(e=>verBox(e)).join('')}${verBox({t:SOON},'y')}`;
+}
+let kt='in';
+const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const pwF=(id,lab,ph)=>`<label>${lab}<div class="pw"><input id="${id}" type="password" autocomplete="off" placeholder="${ph||''}" oninput="ktChk()"><button type="button" class="eye" aria-label="Passwort anzeigen" onclick="pwEye(this)">${ICON_EYE}</button></div></label>`;
+function pwEye(b){const i=b.parentNode.querySelector('input'),sh=i.type==='password';i.type=sh?'text':'password';b.innerHTML=sh?ICON_EYEO:ICON_EYE;b.classList.toggle('on',sh);b.setAttribute('aria-label',sh?'Passwort verbergen':'Passwort anzeigen')}
+function ktTab(k){kt=k;render()}
+function ktChk(){
+ const e=$('#kt-m'),a=$('#kt-p1'),b=$('#kt-p2'),h=$('#kt-mh'),m=$('#kt-ph'),bt=$('#kt-go');if(!bt)return;
+ const ev=e?e.value.trim():'';let ok=true;
+ if(h){h.textContent=ev&&!okMail(ev)?'Das sieht noch nicht wie eine E-Mail-Adresse aus.':'';h.style.color='#ff8d84'}
+ if(e)ok=ok&&okMail(ev);
+ if(kt==='neu'){const pm=b.value&&a.value===b.value;m.textContent=b.value?(pm?'✓ Die Passwörter stimmen überein.':'Die Passwörter stimmen nicht überein.'):'';m.style.color=pm?'#3ecf8e':'#ff8d84';ok=ok&&a.value.length>=8&&pm}
+ else if(kt==='in')ok=ok&&a.value.length>0;
+ bt.style.opacity=ok?1:.45;bt.dataset.ok=ok?1:''}
+function ktGo(){const b=$('#kt-go');if(!b||!b.dataset.ok){toast('Bitte fülle alle Felder richtig aus.');return}toast('Das Anmelden ist noch nicht freigeschaltet. Es wurde nichts gesendet oder gespeichert.')}
+function vKonto(){
+ const tab=`<div class="seg"><button class="${kt==='in'?'on':''}" onclick="ktTab('in')">Anmelden</button><button class="${kt==='neu'?'on':''}" onclick="ktTab('neu')">Konto anlegen</button></div>`;
+ const mail=`<label>E-Mail<input id="kt-m" type="email" inputmode="email" autocomplete="off" placeholder="name@beispiel.de" oninput="ktChk()"></label><p class="hint" id="kt-mh"></p>`;
+ let b;
+ if(kt==='pw')b=`<h2>Passwort vergessen</h2><section class="card">${mail}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Link schicken</button><button class="btn wide" style="margin:8px 0 0" onclick="ktTab('in')">Zurück zum Anmelden</button></section>`;
+ else if(kt==='neu')b=`${tab}<section class="card">${mail}${pwF('kt-p1','Passwort (mindestens 8 Zeichen)')}${pwF('kt-p2','Passwort wiederholen')}<p class="hint" id="kt-ph"></p><button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Konto anlegen</button></section>`;
+ else b=`${tab}<section class="card">${mail}${pwF('kt-p1','Passwort')}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Anmelden</button><p style="text-align:center;margin:12px 0 0"><a href="#" style="color:var(--ac)" onclick="ktTab('pw');return false">Passwort vergessen?</a></p></section>`;
+ return `<h1>Konto und Cloud</h1><p class="note">Diese Seite ist noch ohne Funktion. Sie zeigt nur, wie das Anmelden später aussieht. Es wird nichts gesendet oder gespeichert.</p>${b}<p class="mut">ATWork funktioniert auch ohne Konto, ganz ohne Internet. Das Konto ist später nur für die Sicherung online gedacht.</p>`;
 }
 
 /* Von Google Maps teilen */
@@ -1212,10 +1263,10 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
- $('#app').innerHTML=(SUB.includes(T)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
- const nt=SUB.includes(T)?'mehr':T;
+ const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto}[T];
+ $('#app').innerHTML=(SUB.includes(T)&&!(T==='neu'&&nuFirst)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
+ const nt=(T==='neu'&&nuFirst)?'heute':SUB.includes(T)?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
  if(ve){loadPh('ph',ve.photos,true);showTd()}
  if(pl&&!ve)showTd();
@@ -1237,7 +1288,7 @@ function tick(){
  if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
 }
 setInterval(tick,1000);
-load();readShare();render();try{navigator.storage.persist()}catch(e){}
+load();readShare();newsStart();render();try{navigator.storage.persist()}catch(e){}
 checkNew();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
