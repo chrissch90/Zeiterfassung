@@ -188,7 +188,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.3.0';
+const APP_VERSION='1.3.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -238,7 +238,7 @@ function vHeute(){
   if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b></p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="btn" onclick="editVisit('${d.id}','${ov.id}')">Bearbeiten</button></div></section>`;
   else h+=`<button class="btn pri xl wide" onclick="startVisit()">Beim Kunden</button>`;
   if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
-  h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`;
+  h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`+discardHtml(d);
  }
  h+='<button class="btn wide" style="margin-top:8px" onclick="newDay()">Arbeitstag nachtragen</button><button class="btn wide" onclick="ab=true;render()">Abwesenheit eintragen</button>';
  h+=calHtml();
@@ -297,6 +297,14 @@ function visItem(d,v,back){return `<button class="item" onclick="editVisit('${d.
 function setup(){const r=pn($('#i-r').value);if(!r)return;S.rate=r;S.name=$('#i-n').value.trim();save();render()}
 function startDay(){const t=$('#s-t').value||hm(new Date());S.days.push({id:uid(),date:ymd(new Date()),start:t,end:'',pause:S.pause,rate:S.rate,visits:[]});save();render()}
 function newDay(dt){de={id:uid(),isNew:true,date:dt||ymd(new Date()),start:'06:30',end:'16:00',pause:S.pause,rate:S.rate,visits:[]};render()}
+let dq=false,dqNext=false;
+function discardAsk(){dqNext=true;render()}
+function discardHtml(d){
+ const n=(d.visits||[]).length;
+ if(!dq)return `<button class="btn bad wide" style="margin-top:8px" onclick="discardAsk()">Arbeitstag verwerfen</button>`;
+ return `<section class="card" style="border-color:#5a2b2b;margin-top:8px"><p style="margin:0 0 6px"><b>Diesen Arbeitstag wirklich löschen?</b></p><p class="mut" style="margin:0 0 10px">Begonnen um ${d.start} Uhr${n?'. '+n+' Kundentermin'+(n>1?'e werden':' wird')+' mit gelöscht':''}. Das geht nicht rückgängig.</p><div class="row"><button class="btn bad" onclick="discardDay()">Ja, löschen</button><button class="btn" onclick="render()">Nein</button></div></section>`;
+}
+function discardDay(){const d=openDay();if(d){d.visits.forEach(v=>(v.photos||[]).forEach(pDel));S.days=S.days.filter(x=>x.id!==d.id)}save();de=null;dq=false;render()}
 function closeDay(){const d=openDay();de=Object.assign({},d,{end:hm(new Date()),closing:true});render()}
 function editDay(id){de=Object.assign({},S.days.find(x=>x.id===id));render()}
 
@@ -309,6 +317,7 @@ function vDay(){
  <div class="row"><label>Pause (Minuten)<input id="d-p" inputmode="numeric" value="${de.pause}"></label><label>Stundenlohn (€)<input id="d-r" inputmode="decimal" value="${String(de.rate).replace('.',',')}"></label></div>
  <div class="row"><button class="btn pri" onclick="saveDay()">Speichern</button><button class="btn" onclick="de=null;render()">Abbrechen</button></div>
  ${ex&&!de.closing?'<button class="btn bad wide" style="margin-top:8px" onclick="delDay()">Tag löschen</button>':''}</section>
+ ${de.closing&&openDay()?discardHtml(openDay()):''}
  ${ex&&!de.closing?'<h2>Kundentermine</h2>'+de.visits.map(v=>visItem(de,v,1)).join('')+'<button class="btn wide" onclick="addVisitToDay()">Kundentermin hinzufügen</button>':''}`;
 }
 function readDay(){
@@ -664,6 +673,7 @@ function vUeberOld(){
  ${Object.keys(ms).sort().reverse().map(k=>`<details class="card"><summary><b>${k.split('-').reverse().join('/')}</b>, ${sg(sum(ms[k]))}</summary>${ms[k].map(d=>`<div class="li"><span>${wd(d.date)} ${dm(d.date).slice(0,6)}, ${nf.format(dh(d))} h</span><b>${sg(dh(d)-soll)}</b></div>`).join('')}</details>`).join('')}`;
 }
 function render(){
+ dq=dqNext;dqNext=false;
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
