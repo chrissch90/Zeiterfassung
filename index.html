@@ -188,7 +188,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.3.1';
+const APP_VERSION='1.3.2';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -238,7 +238,7 @@ function vHeute(){
   if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b></p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="btn" onclick="editVisit('${d.id}','${ov.id}')">Bearbeiten</button></div></section>`;
   else h+=`<button class="btn pri xl wide" onclick="startVisit()">Beim Kunden</button>`;
   if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
-  h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`+discardHtml(d);
+  h+=`<button class="btn wide" style="margin-top:8px" onclick="closeDay()">Arbeitstag beenden</button>`;
  }
  h+='<button class="btn wide" style="margin-top:8px" onclick="newDay()">Arbeitstag nachtragen</button><button class="btn wide" onclick="ab=true;render()">Abwesenheit eintragen</button>';
  h+=calHtml();
