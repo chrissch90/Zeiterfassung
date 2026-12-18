@@ -1,8 +1,11 @@
 {
- "version": "1.8.1",
+ "version": "1.9.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Hausseite: Jede Wohnung hat jetzt einen eigenen Knopf \"Zettel\". Ein Tipp und der Zettel öffnet sich direkt.",
-  "Tippst du auf den Namen der Wohnung, kommst du wie vorher auf die Wohnungsseite."
+  "Neu: Seite \"Benutzer\" in Mehr. Dort stehen Name, Firma, Bundesland, Stundenlohn, Arbeitszeit und Mitarbeiter.",
+  "Arbeitszeit pro Wochentag mit Start, Ende und Pause. Mo bis Do kann anders sein als Freitag, Sa und So kannst du auf frei stellen.",
+  "Die Überstunden rechnen mit dem Soll des jeweiligen Wochentags.",
+  "Feiertage deines Bundeslandes werden automatisch erkannt. Das Soll ist dann 0.",
+  "Neu: Monatszettel als PDF im Reiter Stundenzettel, wie dein Papier-Vordruck. Wochenenden sind durchgestrichen."
  ]
 }

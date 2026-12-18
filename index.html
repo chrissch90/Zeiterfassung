@@ -54,6 +54,24 @@ select{appearance:none;-webkit-appearance:none;background-image:url("data:image/
 .mi .bd{margin-left:auto;background:#1f6fd1;color:#fff;border-radius:12px;padding:2px 9px;font-size:.85rem}
 .edit{background:var(--bg);border:1px solid #2f6aa8;border-radius:12px;padding:10px;margin:6px 0 10px}
 .wr{flex:1;min-height:48px;padding:6px 0;text-align:left;font:inherit;color:var(--ink);background:none;border:0;cursor:pointer}.wr b,.wr span{display:block}
+.sw{flex:0 0 58px;height:34px;border-radius:17px;border:1px solid #2b5079;background:#0c1623;position:relative;padding:0;cursor:pointer}
+.sw i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#93A1B0;transition:.2s}
+.sw.on{background:#1f6fd1;border-color:#6bbcff}.sw.on i{left:27px;background:#fff}
+.wr2{border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px;background:#0c1623}
+.dchips{display:flex;gap:6px;margin-bottom:10px}
+.dc{flex:1;min-width:0;padding:0;min-height:46px;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.dc.on{background:#1f6fd1;border-color:#6bbcff;color:#fff;box-shadow:0 0 10px rgba(60,160,255,.45)}
+.fb{width:100%;min-height:46px;margin-bottom:10px;font:inherit;font-weight:700;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.fb.on{background:#16324f;border-color:#6bbcff;color:#cfe6ff}
+.trow{display:flex;gap:8px}.trow label{flex:1;min-width:0}.trow input{margin:0;padding:0 4px;font-size:.95rem}
+.trow.dis{opacity:.4}
+.res{margin:8px 0 0;color:var(--mut)}.res b{color:var(--ink)}
+.zmt{table-layout:fixed}.ztp .zmt td{height:6.5mm;font-size:9.5pt;padding:0 1mm}
+.ztp .zmt .zmh td{height:11mm;font-size:8pt;line-height:1.1;border-top:2px solid #000;border-bottom:2px solid #000}
+.ztp .zmt td:first-child,.ztp .zmt td.zb{text-align:left}.ztp .zmt td.zb{font-size:8.5pt;white-space:nowrap;overflow:hidden}
+.ztp .zmt td.zk{font-weight:700;font-size:11pt}
+.ztp .zwe td:not(:first-child){background:linear-gradient(transparent 46%,#1d2f9a 46%,#1d2f9a 54%,transparent 54%) #fff}
+.ztp .zmt .zmf td{font-weight:700;background:#f3f3f3;height:8mm}
 .rol{display:inline-block;font-size:.78rem;color:#cfe6ff;background:#10243a;border:1px solid #2b5079;border-radius:10px;padding:0 8px;margin-top:2px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 .row>*{flex:1}
@@ -251,7 +269,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.8.1';
+const APP_VERSION='1.9.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -323,7 +341,7 @@ function vHeute(){
   `;
  }else{
   const ov=d.visits.find(v=>!v.to);
-  h+=`<section class="card run" style="text-align:center"><p class="lbl">Arbeitstag seit ${d.start} Uhr</p>${clockSvg()}<p class="big" id="el">–</p><p class="mut" style="margin:0 0 4px">von ${nf.format(Number(S.soll)||8.75)} h Arbeitstag</p><p class="mut" style="margin:0">Beim Kunden heute: <b id="ek">–</b></p></section>`;
+  h+=`<section class="card run" style="text-align:center"><p class="lbl">Arbeitstag seit ${d.start} Uhr</p>${clockSvg()}<p class="big" id="el">–</p><p class="mut" style="margin:0 0 4px">von ${nf.format(sollFor(d.date)||Number(S.soll)||8.75)} h Arbeitstag</p><p class="mut" style="margin:0">Beim Kunden heute: <b id="ek">–</b></p></section>`;
   if(ov)h+=`<section class="card run"><p class="lbl">Beim Kunden seit ${ov.from} Uhr</p><p><b>${esc(ov.customer)}</b>${vsub(ov)}</p><p class="big" id="ev">–</p><div class="row"><button class="btn pri" onclick="endVisit()">Kundentermin beenden</button><button class="btn" onclick="editVisit('${d.id}','${ov.id}')">Bearbeiten</button></div></section>`;
   else h+=`<button class="btn pri xl wide" onclick="startVisit()">Beim Kunden</button>`;
   if(d.visits.length)h+='<h2>Heute</h2>'+d.visits.filter(v=>v.to).map(v=>visItem(d,v)).join('');
@@ -390,8 +408,8 @@ function vDayPage(){
 }
 function visItem(d,v,back){return `<button class="item" onclick="editVisit('${d.id}','${v.id}'${back?',1':''})"><b>${esc(v.customer)}</b>${(v.obj||v.wo)?`<span>${esc([v.obj,v.wo].filter(Boolean).join(', '))}</span>`:''}<span>${v.from} bis ${v.to||'offen'}${v.to?', '+fmtMin(mins(v.from,v.to)):''}</span><span>${esc((v.works||[]).join(', '))}</span></button>`}
 function setup(){const r=pn($('#i-r').value);if(!r)return;S.rate=r;S.name=$('#i-n').value.trim();save();render()}
-function startDay(){const t=$('#s-t').value||hm(new Date());S.days.push({id:uid(),date:ymd(new Date()),start:t,end:'',pause:S.pause,rate:S.rate,visits:[]});save();render()}
-function newDay(dt){de={id:uid(),isNew:true,date:dt||ymd(new Date()),start:'06:30',end:'16:00',pause:S.pause,rate:S.rate,visits:[]};render()}
+function startDay(){const t=$('#s-t').value||hm(new Date());S.days.push({id:uid(),date:ymd(new Date()),start:t,end:'',pause:pauseFor(ymd(new Date())),rate:S.rate,visits:[]});save();render()}
+function newDay(dt){dt=dt||ymd(new Date());const r=wzRowFor(dt),w=r&&!r.free;de={id:uid(),isNew:true,date:dt,start:w?r.st:'06:30',end:w?r.en:'16:00',pause:pauseFor(dt),rate:S.rate,visits:[]};render()}
 let dq=false,dqNext=false;
 function discardAsk(){dqNext=true;render()}
 function discardHtml(d){
@@ -723,9 +741,10 @@ const crew=()=>S.crew||(S.crew=[]);
 const meName=()=>{const p=String(S.name||'').trim().split(/\s+/);return p[p.length-1]||'Ich'};
 const vh=(v,k)=>{if(!v.to)return 0;if(k==='#me')return mins(v.from,v.to)/60;if(!(v.crew||[]).includes(k))return 0;const o=(v.cx||{})[k]||{};return mins(o.from||v.from,o.to||v.to)/60};
 const fh=x=>x?String(+x.toFixed(2)).replace('.',','):'';
-function vMit(){
+function vMit(){return `<h1>Mitarbeiter</h1>`+crewBlock()}
+function crewBlock(){
  const u=new Set(S.days.flatMap(d=>d.visits.flatMap(v=>v.crew||[])));
- return `<h1>Mitarbeiter</h1><section class="card"><p class="mut" style="margin-top:0">Diese Namen stehen auf dem Stundenzettel der Wohnung. Sie bleiben nur auf deinem Handy.</p>
+ return `<section class="card"><p class="mut" style="margin-top:0">Diese Namen stehen auf dem Stundenzettel der Wohnung. Sie bleiben nur auf deinem Handy.</p>
  <div class="li"><span><b>${esc(meName())}</b> (du)<br><span class="mut">Monteur</span></span></div>
  ${crew().map((c,i)=>{
  if(crE===i)return `<div class="edit"><label>Name<input id="ce-n" value="${esc(c.n)}"></label><label>Rolle<select id="ce-r"><option value="M" ${c.r!=='A'?'selected':''}>Monteur</option><option value="A" ${c.r==='A'?'selected':''}>Azubi</option></select></label><div class="row"><button class="btn pri" onclick="saveCrew(${i})">Speichern</button><button class="btn" onclick="crE=-1;render()">Abbrechen</button></div></div>`;
@@ -916,6 +935,7 @@ function matMaster(){
 const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
 let crE=-1,crD=-1;
 const NI={
+ ben:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
  arb:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>',
  mit:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/>',
  mat:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5L12 12l8-4.5M12 12v9"/>',
@@ -928,11 +948,102 @@ const NI={
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['mit','Mitarbeiter','für den Zettel',"go('mit')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['opt','Optionen','Lohn, Pause, Name',"go('einst')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
 
+/* Arbeitszeit, Feiertage, Monatszettel */
+const WZD=['Mo','Di','Mi','Do','Fr','Sa','So'];
+const LAENDER=[['BW','Baden-Württemberg'],['BY','Bayern'],['BE','Berlin'],['BB','Brandenburg'],['HB','Bremen'],['HH','Hamburg'],['HE','Hessen'],['MV','Mecklenburg-Vorpommern'],['NI','Niedersachsen'],['NW','Nordrhein-Westfalen'],['RP','Rheinland-Pfalz'],['SL','Saarland'],['SN','Sachsen'],['ST','Sachsen-Anhalt'],['SH','Schleswig-Holstein'],['TH','Thüringen']];
+function wzR(){
+ if(!Array.isArray(S.wz)||!S.wz.length){const so=Number(S.soll)||8.75,pa=Number(S.pause)||0,m=7*60+Math.round(so*60+pa),e=pad(Math.floor(m/60)%24)+':'+pad(m%60);
+  S.wz=[{S:['Mo','Di','Mi','Do','Fr'],st:'07:00',en:e,pa},{S:['Sa','So'],free:true,st:'07:00',en:e,pa}]}
+ return S.wz}
+function wzNorm(){const R=wzR();let A=WZD.slice(),k=0;
+ for(;;){if(k>=R.length)R.push({S:A.slice(),st:R[0].st,en:R[0].en,pa:R[0].pa});
+  const r=R[k];let S2=(r.S||[]).filter(d=>A.includes(d));
+  if(!S2.length){if(k>0){R.splice(k,1);continue}S2=A.slice()}
+  r.S=S2;r.A=A;const rest=A.filter(d=>!S2.includes(d));
+  if(!rest.length){R.length=k+1;break}
+  const later=new Set(R.slice(k+1).flatMap(x=>x.S||[])),nd=rest.filter(d=>!later.has(d));
+  if(nd.length)R.splice(k+1,0,{S:nd,st:r.st,en:r.en,pa:r.pa});
+  A=rest;k++}}
+const wzFr=r=>r.S.every(d=>d==='Sa'||d==='So');
+function wzTg(k,d){const r=wzR()[k];if(r.S.includes(d)){if(r.S.length>1)r.S=r.S.filter(x=>x!==d)}else r.S.push(d);r.S.sort((a,b)=>WZD.indexOf(a)-WZD.indexOf(b));wzNorm();save();render()}
+function wzRes(r){return r.free?'Frei, keine Arbeitszeit':'= <b>'+hz(sollOf(r))+' Std.</b> pro Tag'+(r.S.length>1?', '+r.S.length+' Tage':'')}
+function wzSum(){return hz(wzR().reduce((a,r)=>a+sollOf(r)*r.S.length,0))+' Std.'}
+function wzSet(k,f,v){wzR()[k][f]=v;save();const e=$('#wz-r'+k);if(e)e.innerHTML=wzRes(wzR()[k]);const t=$('#wz-sum');if(t)t.textContent=wzSum()}
+function wzFree(k){const r=wzR()[k];r.free=!r.free;save();render()}
+const wdName=dt=>WZD[(new Date(dt+'T12:00:00').getDay()+6)%7];
+function wzRowFor(dt){const n=wdName(dt);return wzR().find(r=>r.S.includes(n))}
+function sollOf(r){return !r||r.free?0:Math.max(0,(mins(r.st,r.en)-(Number(r.pa)||0))/60)}
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)}
+const HC={};
+function holidays(y,land){const key=y+land;if(HC[key])return HC[key];const o={},add=(dt,n)=>{o[ymd(dt)]=n},
+ off=n=>{const e=easter(y);e.setDate(e.getDate()+n);return e},fx=(m,d)=>new Date(y,m-1,d,12),is=l=>l.split(' ').includes(land);
+ add(fx(1,1),'Neujahr');add(off(-2),'Karfreitag');add(off(1),'Ostermontag');add(fx(5,1),'Tag der Arbeit');add(off(39),'Christi Himmelfahrt');add(off(50),'Pfingstmontag');add(fx(10,3),'Tag der Deutschen Einheit');add(fx(12,25),'1. Weihnachtstag');add(fx(12,26),'2. Weihnachtstag');
+ if(is('BW BY ST'))add(fx(1,6),'Heilige Drei Könige');
+ if(is('BE MV'))add(fx(3,8),'Frauentag');
+ if(is('BW BY HE NW RP SL'))add(off(60),'Fronleichnam');
+ if(is('SL'))add(fx(8,15),'Mariä Himmelfahrt');
+ if(is('TH'))add(fx(9,20),'Weltkindertag');
+ if(is('BB MV SN ST TH HB HH NI SH'))add(fx(10,31),'Reformationstag');
+ if(is('BW BY NW RP SL'))add(fx(11,1),'Allerheiligen');
+ if(is('SN')){const t=new Date(y,10,22,12);while(t.getDay()!==3)t.setDate(t.getDate()-1);add(t,'Buß- und Bettag')}
+ return HC[key]=o}
+function holName(dt){return S.land&&S.hol!==false?(holidays(+dt.slice(0,4),S.land)[dt]||''):''}
+function sollFor(dt){return holName(dt)?0:sollOf(wzRowFor(dt))}
+function pauseFor(dt){const r=wzRowFor(dt);return r&&!r.free?(Number(r.pa)||0):(Number(S.pause)||0)}
+const hz=x=>String(Math.round(x*100)/100).replace('.',',');
+const MON=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+function bsLabel(v){const o=v.obj&&objOf(v.customer,v.obj);return o&&o.kz?o.kz:[v.customer,v.obj].filter(Boolean).join(' ')}
+function mzData(m){
+ const [Y,M]=m.split('-').map(Number),dim=new Date(Y,M,0).getDate(),ab=absList(),rows=[];let sa=0,su=0,sb=0;
+ for(let d=1;d<=dim;d++){const dt=m+'-'+pad(d),ds=S.days.filter(x=>x.date===dt&&x.end).sort((a,b)=>a.start.localeCompare(b.start)),r=wzRowFor(dt),free=!r||r.free,hn=holName(dt),so=sollFor(dt),a=ab.find(x=>x.date===dt);
+  const o={d,line:false,st:'',en:'',pa:'',az:0,uk:'',ue:0,abb:0,bs:''};
+  if(ds.length){const ist=ds.reduce((t,x)=>t+dh(x),0),pa=ds.reduce((t,x)=>t+(Number(x.pause)||0),0);
+   o.st=ds[0].start;o.en=ds[ds.length-1].end;o.pa=pa?hz(pa/60):'';o.az=so;
+   const diff=ist-so;if(diff>0)o.ue=Math.floor(diff*4+1e-9)/4;else if(diff<0)o.abb=Math.ceil(diff*4-1e-9)/4;
+   o.bs=[...new Set(ds.flatMap(x=>x.visits.map(bsLabel)).filter(Boolean))].join(' / ')}
+  else if(a){if(a.type==='abbau'){o.az=so;o.abb=-so;o.bs='Überstundenabbau'}else o.uk={urlaub:'U',krank:'K',feiertag:'F'}[a.type]}
+  else if(hn&&!free){o.uk='F';o.bs=hn}
+  else if(free)o.line=true;
+  sa+=o.az;su+=o.ue;sb+=o.abb;rows.push(o)}
+ return {rows,sa,su,sb,Y,M}}
+function mzHtml(m){
+ const z=mzData(m),c=x=>x?hz(x):'';
+ const th=['Tag','Arbeits-<br>beginn','Arbeits-<br>ende','Pause','Arbeits-<br>zeit','Urlaub<br>Krank<br>Feiertag','Über-<br>std.','Abbum-<br>meln','Baustellen'];
+ return `<div class="ztw"><div class="ztp"><div style="font-size:11pt;margin:0 0 2mm 1mm">${esc(S.firma||'')}</div>
+ <div class="zth" style="margin:0 0 2mm 1mm"><span>Stundennachweis Mitarbeiter: <b>${esc(meName())}</b></span><span>Monat: <b>${MON[z.M-1]} ’${String(z.Y).slice(2)}</b></span></div>
+ <div class="zth" style="justify-content:flex-end;margin:0 0 3mm"><span>Ü: <b>${hz(z.su+z.sb)||'0'} h</b></span></div>
+ <table class="zmt"><colgroup><col style="width:8mm"><col style="width:17mm"><col style="width:17mm"><col style="width:14mm"><col style="width:16mm"><col style="width:17mm"><col style="width:14mm"><col style="width:16mm"><col></colgroup>
+ <tr class="zmh">${th.map(x=>`<td>${x}</td>`).join('')}</tr>
+ ${z.rows.map(o=>`<tr class="${o.line?'zwe':''}"><td>${o.d}</td><td>${o.st}</td><td>${o.en}</td><td>${o.pa}</td><td>${c(o.az)}</td><td class="zk">${o.uk}</td><td>${c(o.ue)}</td><td>${c(o.abb)}</td><td class="zb">${esc(o.bs)}</td></tr>`).join('')}
+ <tr class="zmf"><td colspan="4" style="text-align:left">Gesamtstunden:</td><td>${c(z.sa)}</td><td></td><td>${c(z.su)}</td><td>${c(z.sb)}</td><td></td></tr></table></div></div>`}
+function mzOpen(){const sc=(Math.min(window.innerWidth,560)-20)/794;
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+mzHtml(zm).replace('class="ztw"',`class="ztw" style="zoom:${sc}"`);
+ $('#zpv').style.display='block';$('#zpv').scrollTop=0}
+/* Benutzer */
+function vBen(){
+ wzNorm();const R=wzR(),sum=R.reduce((a,r)=>a+sollOf(r)*r.S.length,0);
+ return `<h1>Benutzer</h1><h2 style="margin-top:0">Über dich</h2><section class="card">
+ <label>Name auf dem Stundenzettel<input value="${esc(S.name)}" oninput="S.name=this.value;save()"></label>
+ <label>Firma (steht oben auf dem Monatszettel)<input value="${esc(S.firma||'')}" placeholder="z. B. Mustermann GmbH" oninput="S.firma=this.value;save()"></label>
+ <label>Bundesland (für die Feiertage)<select onchange="S.land=this.value;save();render()"><option value="">Nicht gewählt</option>${LAENDER.map(l=>`<option value="${l[0]}" ${S.land===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label>
+ <div class="li" style="border:0;padding-top:0"><span><b>Feiertage automatisch eintragen</b><br><span class="mut">${S.land?(S.hol!==false?'Sie stehen im Monatszettel mit F. Das Soll ist an Feiertagen 0.':'Aus.'):'Wähle zuerst ein Bundesland.'}</span></span><button type="button" class="sw ${S.hol!==false&&S.land?'on':''}" aria-label="Feiertage automatisch" onclick="S.hol=S.hol===false;save();render()"><i></i></button></div></section>
+ <h2>Lohn</h2><section class="card"><label>Stundenlohn (€)<input inputmode="decimal" value="${String(S.rate).replace('.',',')}" onchange="S.rate=pn(this.value);save()"></label>
+ <p class="mut" style="margin:0">Ein geänderter Stundenlohn gilt nur für neue Arbeitstage. Alte Tage behalten ihren Lohn.</p></section>
+ <h2>Arbeitszeit pro Woche</h2><section class="card"><p class="mut" style="margin-top:0">Tippe die Tage an, für die die Zeit gilt. Für die übrigen Tage erscheint eine neue Zeile. Die Arbeitszeit auf dem Zettel ist Ende minus Start minus Pause.</p>
+ ${R.map((r,k)=>{const fr=wzFr(r);if(!fr)r.free=false;
+  return `<div class="wr2"><div class="dchips">${r.A.map(d=>`<button type="button" class="dc ${r.S.includes(d)?'on':''}" onclick="wzTg(${k},'${d}')">${d}</button>`).join('')}</div>
+  ${fr?`<button type="button" class="fb ${r.free?'on':''}" onclick="wzFree(${k})">${r.free?'✓ ':''}Frei</button>`:''}
+  <div class="trow ${r.free?'dis':''}"><label>Start<input type="time" value="${r.st}" ${r.free?'disabled':''} onchange="wzSet(${k},'st',this.value||'07:00')"></label><label>Ende<input type="time" value="${r.en}" ${r.free?'disabled':''} onchange="wzSet(${k},'en',this.value||'16:00')"></label><label>Pause (Min.)<input inputmode="numeric" value="${r.pa}" ${r.free?'disabled':''} onchange="wzSet(${k},'pa',pn(this.value))"></label></div>
+  <p class="res" id="wz-r${k}">${wzRes(r)}</p></div>`}).join('')}
+ <div class="li" style="border:0;padding-bottom:0"><span><b>Pro Woche</b></span><b style="font-size:1.2rem" id="wz-sum">${wzSum()}</b></div>
+ <label style="margin-top:10px">Überstunden-Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save()"></label></section>
+ <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}`;
+}
 /* Stundenzettel */
 function zDays(){return S.days.filter(d=>d.date.startsWith(zm)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}
 function zTot(ds){return ds.reduce((o,d)=>({h:o.h+dh(d),m:o.m+dh(d)*d.rate}),{h:0,m:0})}
@@ -951,7 +1062,7 @@ function zText(){
 }
 function vZettel(){
  const ds=zDays(),t=zTot(ds);
- return `<h1>Stundenzettel</h1><section class="card noprint"><label>Monat<input type="month" value="${zm}" onchange="zm=this.value||zm;render()"></label></section>
+ return `<h1>Stundenzettel</h1><section class="card noprint"><label>Monat<input type="month" value="${zm}" onchange="zm=this.value||zm;render()"></label><button class="btn pri wide" style="margin:0" onclick="mzOpen()">Monatszettel als PDF ansehen</button></section>
  <section class="card"><h2 style="margin-top:0">Stundenzettel ${zm.split('-').reverse().join('/')}${S.name?', '+esc(S.name):''}</h2>
  ${ds.map(d=>`<div class="day"><div class="dh"><b>${wd(d.date)} ${dm(d.date)}</b><span>${nf.format(dh(d))} h, ${eur(dh(d)*d.rate)}</span></div>
  <div class="mut">${d.start} bis ${d.end||'offen'}${d.pause?', Pause '+d.pause+' min':''}</div>
@@ -991,17 +1102,14 @@ function vMat(){
 }
 async function cpM(){try{await navigator.clipboard.writeText(matText(mk))}catch(e){$('#dt').open=true;$('#tx').select()}}
 function vUeber(){
- const soll=Number(S.soll)||0;
- const items=S.days.filter(d=>d.end).map(d=>({date:d.date,t:nf.format(dh(d))+' h',diff:dh(d)-soll}));
- absList().forEach(a=>items.push({date:a.date,t:AT[a.type],diff:a.type==='abbau'?-soll:0}));
+ const items=S.days.filter(d=>d.end).map(d=>({date:d.date,t:nf.format(dh(d))+' h',diff:dh(d)-sollFor(d.date)}));
+ absList().forEach(a=>items.push({date:a.date,t:AT[a.type],diff:a.type==='abbau'?-sollFor(a.date):0}));
  items.sort((a,b)=>b.date.localeCompare(a.date));
  const sg=h=>(h<-0.0083?'−':h>0.0083?'+':'')+fmtMin(Math.round(Math.abs(h)*60));
  const tot=items.reduce((s,i)=>s+i.diff,0)+(Number(S.saldo0)||0);
  const ms={};items.forEach(i=>{const k=i.date.slice(0,7);(ms[k]=ms[k]||[]).push(i)});
  return `<h1>Überstunden</h1><section class="card ${tot<0?'':'run'}"><p class="lbl">Aktueller Stand</p><p class="big"${tot<0?' style="color:var(--bad)"':''}>${sg(tot)}</p><p class="mut">${tot>0?'+':''}${nf.format(tot)} h${tot<0?', Minusstunden':''}</p></section>
- <section class="card"><label>Soll pro Arbeitstag (Stunden)<input inputmode="decimal" value="${String(soll).replace('.',',')}" onchange="S.soll=pn(this.value);save();render()"></label>
- <label>Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save();render()"></label>
- <p class="mut" style="margin:0">Gezählt werden beendete Arbeitstage nach Abzug der Pause und Überstundenabbau. Urlaub, Krank und Feiertag ändern den Stand nicht. Tage ohne Eintrag zählen nicht als Minus.</p></section>
+ <section class="card"><p class="mut" style="margin:0 0 10px">Das Soll pro Wochentag und den Stand vor der App stellst du bei <b>Benutzer</b> ein. Gezählt werden beendete Arbeitstage nach Abzug der Pause und Überstundenabbau. Urlaub, Krank und Feiertag ändern den Stand nicht. Tage ohne Eintrag zählen nicht als Minus.</p></p><button class="btn wide" style="margin:10px 0 0" onclick="go('ben')">Zu Benutzer</button></section>
  ${Object.keys(ms).sort().reverse().map(k=>`<details class="card"><summary><b>${k.split('-').reverse().join('/')}</b>, ${sg(ms[k].reduce((s,i)=>s+i.diff,0))}</summary>${ms[k].map(i=>`<div class="li"><span>${wd(i.date)} ${dm(i.date).slice(0,6)}, ${i.t}</span><b>${i.diff?sg(i.diff):'±0'}</b></div>`).join('')}</details>`).join('')}`;
 }
 function vUeberOld(){
@@ -1022,8 +1130,8 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
+ const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd}[T];
  $('#app').innerHTML=(SUB.includes(T)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
  const nt=SUB.includes(T)?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
@@ -1041,7 +1149,7 @@ function tick(){
  const ch=$('#ck-h');if(ch){const n=new Date(),sc=n.getSeconds(),mi=n.getMinutes()+sc/60,hr=(n.getHours()%12)+mi/60;
   const nw=$('#nw');if(nw)nw.textContent=p2(n.getHours())+':'+p2(n.getMinutes())+':'+p2(sc);
   ch.setAttribute('transform','rotate('+hr*30+' 100 100)');$('#ck-m').setAttribute('transform','rotate('+mi*6+' 100 100)');$('#ck-s').setAttribute('transform','rotate('+sc*6+' 100 100)');
-  const fr=d?Math.min(1,es/((Number(S.soll)||8.75)*3600)):0;$('#ck-r').setAttribute('stroke-dashoffset',(584.3*(1-fr)).toFixed(1))}
+  const fr=d?Math.min(1,es/((sollFor(d.date)||Number(S.soll)||8.75)*3600)):0;$('#ck-r').setAttribute('stroke-dashoffset',(584.3*(1-fr)).toFixed(1))}
  if(!d)return;
  const ov=d.visits.find(v=>!v.to),b=$('#ev');
  if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
