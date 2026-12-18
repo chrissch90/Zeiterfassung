@@ -1,7 +1,11 @@
 {
- "version": "1.4.1",
+ "version": "1.5.0",
  "datum": "2026-12-18",
  "aenderungen": [
-  "Die Uhr ist jetzt auch zu sehen, wenn noch kein Arbeitstag läuft."
+  "Kunden können jetzt Häuser (Objekte) haben, z. B. AWG mit Händelweg 4.",
+  "Pro Haus gibt es Wohnungen, Telefon, Merkzettel und Termine.",
+  "Beim Kunden wählst du Kunde, Haus und Wohnung. Die Wohnung kann leer bleiben.",
+  "Im Stundenzettel steht z. B. \"AWG, Händelweg 4, EG links\".",
+  "Zuletzt besuchte Kunden stehen als Knöpfe beim Kundentermin."
  ]
 }
