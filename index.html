@@ -269,7 +269,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.9.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1051,24 +1051,24 @@ function zText(){
  const ds=zDays(),t=zTot(ds);
  let s='Stundenzettel '+zm.split('-').reverse().join('/')+(S.name?'\n'+S.name:'')+'\n';
  ds.forEach(d=>{
-  s+='\n'+wd(d.date)+' '+dm(d.date)+', '+d.start+' bis '+(d.end||'offen')+(d.pause?', Pause '+d.pause+' min':'')+', '+nf.format(dh(d))+' h, '+eur(dh(d)*d.rate)+'\n';
+  s+='\n'+wd(d.date)+' '+dm(d.date)+', '+d.start+' bis '+(d.end||'offen')+(d.pause?', Pause '+d.pause+' min':'')+', '+nf.format(dh(d))+' h\n';
   d.visits.forEach(v=>{s+='  '+vloc(v)+' ('+v.from+' bis '+(v.to||'offen')+')\n';
    if((v.works||[]).length)s+='    Arbeiten: '+v.works.join(', ')+'\n';
    if((v.mats||[]).length)s+='    Material: '+matStr(v)+'\n';
    if(v.note)s+='    Bemerkung: '+v.note+'\n'});
  });
  const za=zAbs().map(x=>AT[x.type]+': '+dm(x.from).slice(0,6)+(x.n>1?' bis '+dm(x.to).slice(0,6):'')+' ('+x.n+' Tag'+(x.n>1?'e':'')+')');
- return s+(za.length?'\n'+za.join('\n')+'\n':'')+'\nGesamt: '+nf.format(t.h)+' h, '+eur(t.m);
+ return s+(za.length?'\n'+za.join('\n')+'\n':'')+'\nGesamt: '+nf.format(t.h)+' h';
 }
 function vZettel(){
  const ds=zDays(),t=zTot(ds);
  return `<h1>Stundenzettel</h1><section class="card noprint"><label>Monat<input type="month" value="${zm}" onchange="zm=this.value||zm;render()"></label><button class="btn pri wide" style="margin:0" onclick="mzOpen()">Monatszettel als PDF ansehen</button></section>
  <section class="card"><h2 style="margin-top:0">Stundenzettel ${zm.split('-').reverse().join('/')}${S.name?', '+esc(S.name):''}</h2>
- ${ds.map(d=>`<div class="day"><div class="dh"><b>${wd(d.date)} ${dm(d.date)}</b><span>${nf.format(dh(d))} h, ${eur(dh(d)*d.rate)}</span></div>
+ ${ds.map(d=>`<div class="day"><div class="dh"><b>${wd(d.date)} ${dm(d.date)}</b><span>${nf.format(dh(d))} h</span></div>
  <div class="mut">${d.start} bis ${d.end||'offen'}${d.pause?', Pause '+d.pause+' min':''}</div>
  ${d.visits.map(v=>`<div class="vis"><b>${esc(vloc(v))}</b>, ${v.from} bis ${v.to||'offen'}${(v.works||[]).length?'<br>Arbeiten: '+esc(v.works.join(', ')):''}${(v.mats||[]).length?'<br>Material: '+esc(matStr(v)):''}${v.note?'<br>Bemerkung: '+esc(v.note):''}</div>`).join('')}</div>`).join('')||'<p class="mut">Für diesen Monat gibt es keine Arbeitstage.</p>'}
  ${zAbs().map(x=>`<div class="mut" style="padding-top:8px">${AT[x.type]}: ${dm(x.from).slice(0,6)}${x.n>1?' bis '+dm(x.to).slice(0,6):''} (${x.n} Tag${x.n>1?'e':''})</div>`).join('')}
- ${ds.length?`<div class="tot"><span>Gesamt</span><span>${nf.format(t.h)} h, ${eur(t.m)}</span></div>`:''}</section>
+ ${ds.length?`<div class="tot"><span>Gesamt</span><span>${nf.format(t.h)} h</span></div>`:''}</section>
  <div class="row noprint"><button class="btn pri" onclick="cp()">Text kopieren</button></div>
  <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(zText())}</textarea></details>`;
 }
