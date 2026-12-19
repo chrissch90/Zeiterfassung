@@ -1,9 +1,9 @@
 {
- "version": "1.13.3",
+ "version": "1.14.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Kalender: Beim Antippen eines Tages siehst du die Kunden.",
-  "Updates: Nach dem Prüfen steht nur noch Kein Update oder die neue Version.",
-  "Mitarbeiter: Das Schildchen in Terminen ist weg."
+  "Mehr: Die Kacheln sind kleiner, drei in einer Reihe.",
+  "Mitarbeiter: Neuer Knopf Rolle hinzufügen. Dort legst du eigene Rollen an.",
+  "Monatszettel: Die Zeilen sind höher, wie auf deinem Papier."
  ]
 }
