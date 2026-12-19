@@ -1,7 +1,7 @@
 {
- "version": "1.16.1",
+ "version": "1.16.2",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Nach dem Laden eines Updates kommen die Neuigkeiten erst beim nächsten Öffnen der App."
+  "Updates: Es steht dabei, ob es ein Generalupdate, ein Funktionsupdate oder Bugfixes sind."
  ]
 }
