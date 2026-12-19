@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.18.4';
+const APP_VERSION='1.19.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -356,7 +356,7 @@ const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
-function go(t){if(nuFirst||t==='neu')newsMark();nuFirst=false;ubFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
+function go(t){apE=null;if(nuFirst||t==='neu')newsMark();nuFirst=false;ubFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
  if(t==='upd'){const v=lsg('atwork-newver');if(v&&vgt(v,APP_VERSION)){lss('atwork-seenver',v);paintDot();chkUpd()}}}
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
@@ -704,7 +704,7 @@ function renameK(){
  const nn=$('#c-r').value.trim();if(!nn||nn===kd)return;
  S.days.forEach(d=>d.visits.forEach(v=>{if(v.customer===kd)v.customer=nn}));
  S.ci=S.ci||{};const o=S.ci[kd];
- if(o){const t=S.ci[nn];if(t){t.addr=t.addr||o.addr;t.tel=t.tel||o.tel;t.todos=[...(t.todos||[]),...(o.todos||[])];t.obj=[...(t.obj||[]),...(o.obj||[])]}else S.ci[nn]=o;delete S.ci[kd]}
+ if(o){const t=S.ci[nn];if(t){t.addr=t.addr||o.addr;t.tel=t.tel||o.tel;t.todos=[...(t.todos||[]),...(o.todos||[])];t.obj=[...(t.obj||[]),...(o.obj||[])];t.ap=[...(t.ap||[]),...(o.ap||[])];t.ap_on=t.ap_on||o.ap_on}else S.ci[nn]=o;delete S.ci[kd]}
  plans().forEach(p=>{if(p.customer===kd)p.customer=nn});
  kd='';kdE=false;ked=false;save();render();window.scrollTo(0,0);
 }
@@ -717,10 +717,23 @@ function kdCard(a,part){
  return `<section class="card">${ko?'':`<div class="kh" style="margin-bottom:10px"><span class="kl">Ohne Häuser und Wohnungen</span>${swHtml(indOf(kd))}</div><label>Adresse<input value="${esc(c.addr)}" onchange="setCi('addr',this.value)"></label>
  ${c.addr?'':`<button type="button" class="btn wide" style="margin:0 0 8px" onclick="mapsPanel()">Adresse in Google Maps suchen</button>
  <div id="mp" hidden class="note"><label>Wonach soll ich suchen?<input id="mp-q" placeholder="z. B. Düngemittelwerk Coswig" onkeydown="if(event.key==='Enter')mapsGo()"></label><button type="button" class="btn pri wide" style="margin:0 0 8px" onclick="mapsGo()">In Maps öffnen</button><p class="mut" style="margin:0">Tippe in Maps auf den richtigen Eintrag, dann auf <b>Teilen</b> und wähle <b>ATWork</b>. Die Adresse kommt dann hierher.</p></div>`}`}
- <label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>
+ ${ko?`<label>Telefon<input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>`:`<div class="kh"><span class="kl">Telefon</span><button type="button" class="isw${c.ap_on?' sn':''}" role="switch" aria-checked="${c.ap_on?'true':'false'}" onclick="apTog()"><b>Ansprechpartner</b><i></i></button></div><label style="margin-top:0"><input inputmode="tel" value="${esc(c.tel)}" onchange="setCi('tel',this.value)"></label>`}
  ${tel||ad?`<div class="row">${tel?`<a class="btn ico" href="tel:${tel}">${ICON_PHONE}Anrufen</a>`:''}${ad?`<a class="btn ico" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ad)}" target="_blank" rel="noopener">${ICON_PIN}Route</a>`:''}</div>`:''}</section>
+ ${ko?'':apCard(c)}
  ${todoCard(c)}`;
 }
+let apE=null;
+function apCard(c){
+ const L=c.ap||[];
+ const row=p=>{const t=String(p.tel||'').replace(/[^\d+]/g,'');return `<div class="li"><span><b>${esc(p.n)}</b>${p.fn?`<br><span class="mut">${esc(p.fn)}</span>`:''}${p.tel?`<br><span class="mut">${esc(p.tel)}</span>`:''}</span>${t?`<a class="ib" aria-label="${esc(p.n)} anrufen" href="tel:${t}">${ICON_PHONE}</a>`:''}<button class="ib" aria-label="Bearbeiten" onclick="apEdit('${p.id}')">${ICON_PEN}</button></div>`};
+ const f=apE?`<div class="edit"><label>Name<input id="ap-n" value="${esc(apE.n)}" placeholder="z. B. Herr Lehmann"></label><label>Funktion (kann leer bleiben)<input id="ap-f" value="${esc(apE.fn)}" placeholder="z. B. Bauleiter"></label><label>Telefon<input id="ap-t" inputmode="tel" value="${esc(apE.tel)}"></label><div class="row"><button class="btn pri" onclick="apSave()">Speichern</button><button class="btn" onclick="apE=null;render()">Abbrechen</button>${apE.id?`<button class="ib del" aria-label="Löschen" onclick="apDel()">${ICON_BIN}</button>`:''}</div></div>`:`<button type="button" class="btn wide" style="margin:${L.length?'8px':'0'} 0 0" onclick="apNew()">Ansprechpartner hinzufügen</button>`;
+ return c.ap_on?`<h2>Ansprechpartner</h2><section class="card">${L.map(row).join('')}${f}</section>`:'';
+}
+function apTog(){const c=S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]});c.ap_on=!c.ap_on;apE=null;save();render()}
+function apNew(){apE={id:'',n:'',fn:'',tel:''};render();const e=$('#ap-n');if(e)e.focus()}
+function apEdit(id){const p=((S.ci[kd]||{}).ap||[]).find(x=>x.id===id);if(p){apE=Object.assign({},p);render()}}
+function apSave(){const n=$('#ap-n').value.trim();if(!n){toast('Bitte einen Namen eintragen.');return}const c=S.ci[kd]||(S.ci[kd]={addr:'',tel:'',todos:[]});c.ap=c.ap||[];const o={id:apE.id||uid(),n,fn:$('#ap-f').value.trim(),tel:$('#ap-t').value.trim()};const i=c.ap.findIndex(x=>x.id===o.id);if(i>=0)c.ap[i]=o;else c.ap.push(o);apE=null;save();render()}
+function apDel(){const c=S.ci[kd];c.ap=(c.ap||[]).filter(x=>x.id!==apE.id);apE=null;save();render()}
 function todoCard(c){return `<h2>Merkzettel</h2><section class="card">${(c.todos||[]).map(t=>`<div class="li"><input type="checkbox" style="width:26px;min-height:26px;margin:0" ${t.done?'checked':''} onchange="tgTodo('${t.id}')"><span${t.done?' style="text-decoration:line-through;color:var(--mut)"':''}>${esc(t.t)}</span><button class="btn bad" onclick="delTodo('${t.id}')">×</button></div>`).join('')}
  <div class="row" style="margin-top:8px"><input id="c-n" placeholder="Neuer Punkt" style="margin:0"><button class="btn" style="flex:0 0 auto" onclick="addTodo()">Hinzufügen</button></div></section>`}
 const cx=()=>pl||ve;
@@ -735,8 +748,8 @@ function tdDone(id){const x=cx(),t=todosFor(cname(),x.obj,x.wo).find(y=>y.id===i
 function custData(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{(m[v.customer]=m[v.customer]||[]).push({d,v})}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=[]});return m}
 const vmin=x=>x.v.to?mins(x.v.from,x.v.to):0;
 const kl1=n=>{const c=String(n||'').trim().charAt(0).normalize('NFD').charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#'};
-function openKd(n){kd=n;ko='';kw='';kdE=false;render();window.scrollTo(0,0)}
-function closeKd(){kd='';ko='';kw='';kdE=false;render();window.scrollTo(0,0)}
+function openKd(n){apE=null;kd=n;ko='';kw='';kdE=false;render();window.scrollTo(0,0)}
+function closeKd(){apE=null;kd='';ko='';kw='';kdE=false;render();window.scrollTo(0,0)}
 function kdFilter(v){
  v=v.trim().toLowerCase();
  document.querySelectorAll('#kdl .item').forEach(e=>{e.style.display=e.dataset.n.toLowerCase().includes(v)?'':'none'});
@@ -1190,9 +1203,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an']},
  {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App','Zettel: Die Spalten sind gleich breit und es stehen nur die Leute drauf, die gearbeitet haben. Auf der Materialseite steht nur das Material, das verbaut wurde. Ohne Material gibt es keine Materialseite']},
  {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
- {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Einstellungen, Zahnrad oben) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest','Updates: Es steht dabei, ob es ein Generalupdate, Funktionsupdate oder Bugfixes sind']},
 ];
 const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;

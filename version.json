@@ -1,8 +1,8 @@
 {
- "version": "1.18.4",
+ "version": "1.19.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Zettel: Die Materialseite zeigt nur noch das verbaute Material.",
-  "Ohne Material gibt es keine Materialseite."
+  "Beim Kunden gibt es jetzt Ansprechpartner (Schieber neben Telefon).",
+  "Name, Funktion und Telefon, mit Anrufen-Knopf."
  ]
 }
