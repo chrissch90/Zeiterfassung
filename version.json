@@ -1,7 +1,8 @@
 {
- "version": "1.18.2",
+ "version": "1.18.3",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Die Zurück-Taste geht jetzt bei jedem Druck eine Seite zurück, nicht nur beim ersten."
+  "Zettel: Spalten gleich breit, nur Leute die gearbeitet haben, Summe wird nicht mehr abgeschnitten.",
+  "Materialseiten nur noch, wenn Material eingetragen ist."
  ]
 }

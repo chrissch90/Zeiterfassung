@@ -230,7 +230,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .zth{display:flex;justify-content:space-between;font-size:11pt;margin:0 0 6mm 4mm}
 .ztf{border:2px solid #000}.zph{height:14mm;border-bottom:2px solid #000}
 .ztp table{border-collapse:collapse;width:100%}.ztp td{border:1px solid #333;height:5.2mm;line-height:1;padding:0 2mm;font-size:10pt;text-align:center;color:#000;background:#fff}
-.ztb{border-bottom:2px solid #000}.zhd td{border-bottom:2px solid #000;border-top:2px solid #000}.znm{text-align:left!important;width:26%}.zsm{border-left:2px solid #000!important;width:15%;font-weight:600}
+.ztb{border-bottom:2px solid #000;table-layout:fixed}.zhd td{border-bottom:2px solid #000;border-top:2px solid #000}.znm{text-align:left!important;width:26%}.zsm{border-left:2px solid #000!important;width:15%;font-weight:600}
 .zfo{position:relative;height:21mm;border-top:2px solid #000}.zfs,.zfr{position:absolute;right:20mm;font-size:11pt}.zfs{top:2mm}.zf1{top:9mm}.zf2{top:15mm}
 .ztm td{height:4.95mm!important;text-align:left!important}.ztm td.zq{width:22%;text-align:center!important;font-weight:600}.ztm .zex td{color:#0a3d91}
 .zsn{position:absolute;bottom:6mm;right:14mm;font-size:12pt}
@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.18.2';
+const APP_VERSION='1.18.3';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -938,21 +938,21 @@ function zWeeks(ds){const W={};ds.forEach(d=>{const t=new Date(d+'T12:00:00'),w=
 function zettelHtml(b,projekt,adresse){
  const P=[{n:meName(),k:'#me',r:'M'},...crewAll().map(c=>({n:c.n,k:c.n,r:c.r}))];
  const hr=(p,d)=>b.filter(x=>x.d.date===d).reduce((s,x)=>s+vh(x.v,p.k),0);
- const ds=[...new Set(b.map(x=>x.d.date))].sort(),B=zWeeks(ds),rows=Math.max(7,P.length+2);
+ const ds=[...new Set(b.map(x=>x.d.date))].sort(),B=zWeeks(ds),A=P.filter((p,i)=>i===0||ds.some(d=>hr(p,d)>0)),rows=Math.max(7,A.length+2),BP=Math.max(1,Math.min(5,Math.floor(228/((rows+1)*5.4))));
  const hd=`<div class="zth"><span>Projekt&nbsp;&nbsp;<b>${esc(projekt)}</b></span><span>Adresse&nbsp;&nbsp;<b>${esc(adresse)}</b></span></div>`;
- const blk=dt=>{let r=`<table class="ztb"><tr class="zhd"><td class="znm"><b>Name Datum</b></td>`+[0,1,2,3,4].map(i=>`<td>${dt&&dt[i]?dm(dt[i]).slice(0,6):''}</td>`).join('')+`<td class="zsm"><b>Summe</b></td></tr>`;
-  for(let i=0;i<rows;i++){const p=P[i];let sm=0;r+=`<tr><td class="znm">${p?esc(p.n):''}</td>`+[0,1,2,3,4].map(c=>{const x=p&&dt&&dt[c]?hr(p,dt[c]):0;sm+=x;return `<td>${fh(x)}</td>`}).join('')+`<td class="zsm">${fh(sm)}</td></tr>`}return r+'</table>'};
+ const blk=dt=>{let r=`<table class="ztb"><colgroup><col style="width:26%"><col><col><col><col><col><col style="width:15%"></colgroup><tr class="zhd"><td class="znm"><b>Name Datum</b></td>`+[0,1,2,3,4].map(i=>`<td>${dt&&dt[i]?dm(dt[i]).slice(0,6):''}</td>`).join('')+`<td class="zsm"><b>Summe</b></td></tr>`;
+  for(let i=0;i<rows;i++){const p=A[i];let sm=0;r+=`<tr><td class="znm">${p?esc(p.n):''}</td>`+[0,1,2,3,4].map(c=>{const x=p&&dt&&dt[c]?hr(p,dt[c]):0;sm+=x;return `<td>${fh(x)}</td>`}).join('')+`<td class="zsm">${fh(sm)}</td></tr>`}return r+'</table>'};
  let tM=0,tA=0;P.forEach(p=>ds.forEach(d=>{const x=hr(p,d);if(p.r==='A')tA+=x;else tM+=x}));
- const np=Math.max(1,Math.ceil(B.length/5)),ms=matSumB(b),ex=Object.keys(ms.ex);
+ const np=Math.max(1,Math.ceil(B.length/BP)),ms=matSumB(b),ex=Object.keys(ms.ex),u2=ZG2.flat().some(n=>ms.cat[n]),u3=ZG3.flat().some(n=>ms.cat[n])||ex.length>0;
  const mrow=(q,n,c)=>`<tr${c?` class="${c}"`:''}><td class="zq">${esc(q)}</td><td>${esc(n)}</td></tr>`;
  const grp=(G,exs,blank)=>{let r=mrow('','');G.forEach(g=>{g.forEach(n=>r+=mrow(qtxt(ms.cat[n]),n));r+=mrow('','')});exs.forEach(k=>r+=mrow(qtxt(ms.ex[k]),k,'zex'));for(let i=0;i<blank;i++)r+=mrow('','');return r};
  const first=ex.slice(0,22),rest=ex.slice(22),more=[];for(let i=0;i<rest.length;i+=44)more.push(rest.slice(i,i+44));
- const tot=np+2+more.length,pg=[];let n=0;
+ const tot=np+(u2?1:0)+(u3?1:0)+more.length,pg=[];let n=0;
  const sn=()=>`<div class="zsn">Seite ${++n} von ${tot}</div>`;
- for(let p=0;p<np;p++){let bl='';for(let i=0;i<5;i++)bl+=blk(B[p*5+i]);const last=p===np-1;
+ for(let p=0;p<np;p++){let bl='';for(let i=0;i<BP;i++)bl+=blk(B[p*BP+i]);const last=p===np-1;
   pg.push(`<div class="ztw"><div class="ztp">${hd}<div class="ztf"><div class="zph"></div>${bl}<div class="zfo">${last?`<div class="zfs">Summe&nbsp;&nbsp;<b>${fh(tM+tA)} h</b></div><div class="zfr zf1">Monteur&nbsp;&nbsp;<b>${fh(tM)} h</b></div><div class="zfr zf2">Azubi&nbsp;&nbsp;<b>${fh(tA)} h</b></div>`:''}</div></div>${sn()}</div></div>`)}
- pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${grp(ZG2,[],2)}</table>${sn()}</div></div>`);
- pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${grp(ZG3,first,Math.max(2,24-first.length))}</table>${sn()}</div></div>`);
+ if(u2)pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${grp(ZG2,[],2)}</table>${sn()}</div></div>`);
+ if(u3)pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${grp(ZG3,first,Math.max(2,24-first.length))}</table>${sn()}</div></div>`);
  more.forEach(m=>pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm">${m.map(k=>mrow(qtxt(ms.ex[k]),k,'zex')).join('')+mrow('','').repeat(Math.max(2,44-m.length))}</table>${sn()}</div></div>`));
  return pg.join('');
 }
@@ -1193,7 +1193,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App']},
+ {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App','Zettel: Die Spalten sind gleich breit und es stehen nur die Leute drauf, die gearbeitet haben. Die Materialseiten kommen nur, wenn Material eingetragen ist']},
  {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
  {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Einstellungen, Zahnrad oben) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest','Updates: Es steht dabei, ob es ein Generalupdate, Funktionsupdate oder Bugfixes sind']},
 ];
