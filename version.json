@@ -1,7 +1,9 @@
 {
- "version": "1.15.2",
+ "version": "1.16.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung, vorher nach 7."
+  "Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile, Tipp darauf zeigt die Einzelheiten.",
+  "Der Monat hat Pfeile und oben steht die Summe.",
+  "Neuer Schalter Stundenzettel mit Wochen unter Mehr, Benutzer."
  ]
 }

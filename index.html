@@ -248,6 +248,14 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .ub-t3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.ub-t3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:.85rem;color:var(--mut)}.ub-t3 b{display:block;font-size:1.6rem;color:#fff}
 .ub-t3 .w{background:#1f6fd1;border-color:#6bbcff;color:#dbeaff}.ub-t3 .u{background:#1f8a5c;border-color:#3ecf8e;color:#d9ffe9}.ub-t3 .k b{color:#ff9a3d}
 .ub-pos{color:#3ecf8e}.ub-eye{display:flex;align-items:center;gap:8px;margin-top:10px}.ub-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zmo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}.zmo .btn{width:52px;padding:0;font-size:1.3rem}.zmo b{font-size:1.1rem}
+.zsum{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;margin:0 0 10px}.zsum .g{font-size:1.7rem;font-weight:800}.zsum span{color:var(--mut)}
+.zch{display:inline-block;border-radius:10px;padding:2px 9px;font-size:.8rem;border:1px solid var(--line)}.zch.u{background:#1f8a5c;border-color:#3ecf8e;color:#fff}.zch.k{color:#ff9a3d;border-color:#ff9a3d}.zch.f{color:#ff6b61;border-color:#ff6b61}.zch.a{color:#F2B705;border-color:#F2B705}
+.zbt{display:flex;gap:8px;margin:0 0 14px}.zbt .btn{flex:1;margin:0;display:flex;gap:8px;align-items:center;justify-content:center}.zbt svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.zkw{display:flex;justify-content:space-between;color:var(--mut);font-size:.85rem;letter-spacing:.04em;margin:16px 4px 6px}.zkw b{color:#cfe6ff}
+.zd{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:linear-gradient(135deg,#142234,#0c1623);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px;border-left:5px solid transparent}
+.zd .a{display:flex;justify-content:space-between;gap:8px;font-weight:700}.zd .b{color:var(--mut);font-size:.9rem;margin-top:2px}.zd .c{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.9rem}.zd .c .vis{margin:6px 0 0}.zd .c .go{display:block;color:#6bbcff;margin-top:8px;font-weight:700}
+.zd.u{border-left-color:#3ecf8e}.zd.k{border-left-color:#ff9a3d}.zd.k .a span:last-child{color:#ff9a3d}.zd.f{border-left-color:#ff6b61}.zd.f .a span:last-child{color:#ff6b61}.zd.a2{border-left-color:#F2B705}
 .tile{position:relative}
 .grid.g3{grid-template-columns:repeat(3,1fr);gap:8px}.grid.g3 .tile{min-height:88px;align-items:center;text-align:center;gap:6px;padding:10px 4px}.grid.g3 .tile small{display:none}.grid.g3 .tile b{font-size:.82rem}.grid.g3 .tile svg{width:30px;height:30px}
 .tile .dot{top:8px;left:auto;right:8px;border-color:#142234}
@@ -292,7 +300,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.15.2';
+const APP_VERSION='1.16.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1070,9 +1078,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Mehr, Benutzer) gliederst du die Liste nach Wochen']},
  {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein','Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung (vorher 7)']},
  {v:'1.14',t:['Mehr: Die Kacheln sind kleiner, drei in einer Reihe','Rollen: Bei „Neuer Mitarbeiter“ gibt es den Knopf „Rolle hinzufügen“. Dort legst du eigene Rollen an','Monatszettel: Die Zeilen sind höher, wie auf deinem Papier']},
- {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel','Kalender: Tippst du einen Tag an, siehst du die Kunden dieses Tages','Updates: Nach dem Prüfen steht nur „Kein Update“ oder die neue Versionsnummer']},
 ];
 const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;
@@ -1234,6 +1242,7 @@ function vBen(){
  <div class="li" style="border:0;padding-bottom:0"><span><b>Pro Woche</b></span><b style="font-size:1.2rem" id="wz-sum">${wzSum()}</b></div>
  <label style="margin-top:10px">Überstunden-Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save()"></label></section>
  <h2>Urlaub</h2><section class="card"><label>Urlaubstage pro Jahr<input inputmode="numeric" value="${S.urlaub||''}" placeholder="z. B. 30" onchange="S.urlaub=Math.max(0,Math.round(pn(this.value)))||0;save();render()"></label><p class="mut" style="margin:0">Damit rechnet die Übersicht den Resturlaub. Gezählt wird pro Kalenderjahr. Wochenenden zählen nicht.</p></section>
+ <h2>Anzeige</h2><section class="card"><div class="li" style="border:0;padding:0"><span><b>Stundenzettel mit Wochen</b><br><span class="mut">${S.zwoche?'Die Liste ist nach Kalenderwochen mit Wochensumme gegliedert.':'Aus. Die Liste läuft ohne Wochen durch.'}</span></span><button type="button" class="sw ${S.zwoche?'on':''}" aria-label="Stundenzettel mit Wochen" onclick="S.zwoche=!S.zwoche;save();render()"><i></i></button></div></section>
  <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}${ueOk()?`<h2>Start</h2><section class="card"><div class="li" style="border:0;padding:0"><span><b>Übersicht beim Start zeigen</b><br><span class="mut">${S.ueStart!==false?'Nach dem Start kommt erst die Übersicht, dann die Heute-Seite.':'Aus. Die App startet gleich mit der Heute-Seite.'}</span></span><button type="button" class="sw ${S.ueStart!==false?'on':''}" aria-label="Übersicht beim Start zeigen" onclick="S.ueStart=S.ueStart===false;save();render()"><i></i></button></div></section>`:''}`;
 }
 /* Stundenzettel */
@@ -1252,17 +1261,28 @@ function zText(){
  const za=zAbs().map(x=>AT[x.type]+': '+dm(x.from).slice(0,6)+(x.n>1?' bis '+dm(x.to).slice(0,6):'')+' ('+x.n+' Tag'+(x.n>1?'e':'')+')');
  return s+(za.length?'\n'+za.join('\n')+'\n':'')+'\nGesamt: '+nf.format(t.h)+' h';
 }
+let zOp=new Set();
+function kwOf(s){const d=new Date(s+'T12:00:00'),t=new Date(d);t.setDate(d.getDate()+3-(d.getDay()+6)%7);const j=new Date(t.getFullYear(),0,4);return 1+Math.round(((t-j)/864e5-3+(j.getDay()+6)%7)/7)}
+function zMv(k){const p=zm.split('-').map(Number),d=new Date(p[0],p[1]-1+k,1);zm=d.getFullYear()+'-'+pad(d.getMonth()+1);zOp=new Set();render()}
+function zTog(k){zOp.has(k)?zOp.delete(k):zOp.add(k);render()}
 function vZettel(){
- const ds=zDays(),t=zTot(ds);
- return `<h1>Stundenzettel</h1><section class="card noprint"><label>Monat<input type="month" value="${zm}" onchange="zm=this.value||zm;render()"></label><button class="btn pri wide" style="margin:0" onclick="mzOpen()">Monatszettel als PDF ansehen</button></section>
- <section class="card"><h2 style="margin-top:0">Stundenzettel ${zm.split('-').reverse().join('/')}${S.name?', '+esc(S.name):''}</h2>
- ${ds.map(d=>`<div class="day"><div class="dh"><b>${wd(d.date)} ${dm(d.date)}</b><span>${nf.format(dh(d))} h</span></div>
- <div class="mut">${d.start} bis ${d.end||'offen'}${d.pause?', Pause '+d.pause+' min':''}</div>
- ${d.visits.map(v=>`<div class="vis"><b>${esc(vloc(v))}</b>, ${v.from} bis ${v.to||'offen'}${(v.works||[]).length?'<br>Arbeiten: '+esc(v.works.join(', ')):''}${(v.mats||[]).length?'<br>Material: '+esc(matStr(v)):''}${v.note?'<br>Bemerkung: '+esc(v.note):''}</div>`).join('')}</div>`).join('')||'<p class="mut">Für diesen Monat gibt es keine Arbeitstage.</p>'}
- ${zAbs().map(x=>`<div class="mut" style="padding-top:8px">${AT[x.type]}: ${dm(x.from).slice(0,6)}${x.n>1?' bis '+dm(x.to).slice(0,6):''} (${x.n} Tag${x.n>1?'e':''})</div>`).join('')}
- ${ds.length?`<div class="tot"><span>Gesamt</span><span>${nf.format(t.h)} h</span></div>`:''}</section>
- <div class="row noprint"><button class="btn pri" onclick="cp()">Text kopieren</button></div>
- <details class="noprint" id="dt" style="margin-top:10px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(zText())}</textarea></details>`;
+ const ds=zDays(),t=zTot(ds),MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],[Y,M]=zm.split('-').map(Number);
+ const ab=absList().filter(a=>a.date.startsWith(zm)),cn=x=>ab.filter(a=>a.type===x).length;
+ const all=[...ds.map(d=>({date:d.date,d})),...ab.map(a=>({date:a.date,a}))].sort((x,y)=>x.date.localeCompare(y.date));
+ const chip=(c,x,n)=>n?` <span class="zch ${c}">${n} ${x}</span>`:'';
+ const wsum=w=>all.filter(x=>x.d&&kwOf(x.date)===w).reduce((s,x)=>s+dh(x.d),0);
+ let out='',last=-1;
+ all.forEach(x=>{const lab=wd(x.date)+' '+dm(x.date).slice(0,6),w=kwOf(x.date);
+  if(S.zwoche&&w!==last){out+=`<div class="zkw"><b>KW ${w}</b><span>${nf.format(wsum(w))} h</span></div>`;last=w}
+  if(x.a){const c={urlaub:'u',krank:'k',feiertag:'f',abbau:'a2'}[x.a.type];out+=`<div class="zd ${c}"><div class="a"><span>${lab}</span><span>${AT[x.a.type]}</span></div></div>`;return}
+  const d=x.d,ks=[...new Set(d.visits.map(v=>vloc(v).split(',')[0]))],o=zOp.has(d.date);
+  out+=`<button class="zd" onclick="zTog('${d.date}')"><div class="a"><span>${lab}</span><span>${nf.format(dh(d))} h</span></div><div class="b">${d.start}–${d.end||'offen'}${ks.length?' · '+ks.map(esc).join(' · '):''}</div>
+  ${o?`<div class="c"><div class="mut">${d.pause?'Pause '+d.pause+' min':'Keine Pause'}</div>${d.visits.map(v=>`<div class="vis"><b>${esc(vloc(v))}</b>, ${v.from} bis ${v.to||'offen'}${(v.works||[]).length?'<br>Arbeiten: '+esc(v.works.join(', ')):''}${(v.mats||[]).length?'<br>Material: '+esc(matStr(v)):''}${v.note?'<br>Bemerkung: '+esc(v.note):''}</div>`).join('')}<span class="go" onclick="event.stopPropagation();go('heute');pickD('${d.date}')">Tag öffnen ›</span></div>`:''}</button>`});
+ return `<h1>Stundenzettel</h1><div class="zmo noprint"><button class="btn" aria-label="Voriger Monat" onclick="zMv(-1)">‹</button><b>${MN[M-1]} ${Y}</b><button class="btn" aria-label="Nächster Monat" onclick="zMv(1)">›</button></div>
+ <div class="zsum"><span class="g">${nf.format(t.h)} h</span><span>${ds.length} ${ds.length===1?'Tag':'Tage'}</span>${chip('u','Urlaub',cn('urlaub'))}${chip('k','Krank',cn('krank'))}${chip('f','Feiertag',cn('feiertag'))}${chip('a','Abbau',cn('abbau'))}</div>
+ <div class="zbt noprint"><button class="btn pri" onclick="mzOpen()">${ICON_DOC}<span>PDF ansehen</span></button><button class="btn" onclick="cp()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Text kopieren</span></button></div>
+ ${out||'<p class="mut">Für diesen Monat gibt es keine Arbeitstage.</p>'}
+ <details class="noprint" id="dt" style="margin-top:14px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(zText())}</textarea></details>`;
 }
 async function cp(){try{await navigator.clipboard.writeText(zText())}catch(e){$('#dt').open=true;$('#tx').select()}}
 
