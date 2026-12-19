@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.17.0';
+const APP_VERSION='1.18.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -749,11 +749,11 @@ function vKd(){
   const a=m[kd].sort((x,y)=>(y.d.date+y.v.from).localeCompare(x.d.date+x.v.from));
   const ids=a.flatMap(x=>x.v.photos||[]);
   if(kdE)return `<button class="back" onclick="kdE=false;kd='';render()">‹ Zurück</button><h1>Kunde ändern</h1><p class="mut">Wenn du den Namen eines anderen Kunden eingibst, werden beide zusammengelegt.</p>${kdCard(a,'b')}`;
-  if(ko&&objOf(kd,ko)){const oo=objOf(kd,ko);if(kw&&oo.wo.includes(kw))return vWo(a);kw='';return vObj(a)}ko='';kw='';
+  if(ko&&objOf(kd,ko)){const oo=objOf(kd,ko);if(indOf(kd))return vAuf(a);if(kw&&oo.wo.includes(kw))return vWo(a);kw='';return vObj(a)}ko='';kw='';
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
   ${kdCard(a,'t')}
-  ${indOf(kd)?'':`  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
+  ${indOf(kd)?aufBlock(os,a):`  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
   <section class="card"><div class="row"><input id="no" placeholder="Neues Haus: Straße und Nr." style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>`}
   <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
   ${tItems(a)}
@@ -770,7 +770,29 @@ function vKd(){
 function tItems(a){return a.map(x=>`<button class="item" onclick="editVisitK('${x.d.id}','${x.v.id}')"><b>${wd(x.d.date)} ${dm(x.d.date)}</b>${(x.v.obj||x.v.wo)&&!ko?`<span>${esc([x.v.obj,x.v.wo].filter(Boolean).join(', '))}</span>`:(ko&&x.v.wo?`<span>${esc(x.v.wo)}</span>`:'')}<span>${x.v.from} bis ${x.v.to||'offen'}${x.v.to?', '+fmtMin(vmin(x)):''}</span><span>${esc((x.v.works||[]).join(', '))}</span>${(x.v.photos||[]).length?`<span>${x.v.photos.length} Foto${x.v.photos.length>1?'s':''}</span>`:''}</button>`).join('')}
 function openOb(n){ko=n;kw='';render();window.scrollTo(0,0)}
 function closeOb(){ko='';kw='';render();window.scrollTo(0,0)}
-function newOb(){const n=$('#no').value.trim();if(!n)return;const c=ciW();c.obj=c.obj||[];if(c.obj.some(o=>o.n.toLowerCase()===n.toLowerCase())){toast('Dieses Haus gibt es schon.');return}c.obj.push({n,tel:'',todos:[],wo:[]});ko=n;save();render();window.scrollTo(0,0)}
+function newOb(){const n=$('#no').value.trim();if(!n)return;const c=ciW();c.obj=c.obj||[];if(c.obj.some(o=>o.n.toLowerCase()===n.toLowerCase())){toast(indOf(kd)?'Diesen Auftrag gibt es schon.':'Dieses Haus gibt es schon.');return}c.obj.push({n,tel:'',todos:[],wo:[]});ko=n;save();render();window.scrollTo(0,0)}
+
+function aufBlock(os,a){
+ const so=x=>x.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${a.filter(x=>x.v.obj===o.n).length} Termine, ${fmtMin(a.filter(x=>x.v.obj===o.n).reduce((s,x)=>s+vmin(x),0))}</span></button>`).join('');
+ const op=os.filter(o=>!o.done),dn=os.filter(o=>o.done),lo=a.filter(x=>!x.v.obj).length;
+ return `<h2>Aufträge</h2>${so(op)||'<p class="mut">Noch kein Auftrag. Lege einen an, dann bekommt jeder Termin mit diesem Auftrag denselben Zettel.</p>'}
+ <section class="card"><div class="row"><input id="no" placeholder="Neuer Auftrag, z. B. Halle 3 Umbau" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>
+ ${dn.length?`<details class="card"><summary class="mut">Beendete Aufträge (${dn.length})</summary><div style="margin-top:8px">${so(dn)}</div></details>`:''}
+ ${lo?`<p class="mut">${lo} ${lo===1?'Termin ist':'Termine sind'} ohne Auftrag. ${lo===1?'Er steht':'Sie stehen'} auf keinem Zettel. Tippe beim Termin auf „Auftrag“, um ${lo===1?'ihn':'sie'} zuzuordnen.</p>`:''}`;
+}
+function togDone(){const o=objOf(kd,ko);o.done=!o.done;save();render()}
+function vAuf(a){
+ const o=objOf(kd,ko),b=a.filter(x=>x.v.obj===ko);
+ return `<button class="back" onclick="closeOb()">‹ ${esc(kd)}</button><h1>${esc(ko)}</h1>
+ <button class="btn pri wide" onclick="zOpen()">Zettel als PDF ansehen</button>
+ ${woStat(b).replace(/der Wohnung/g,'des Auftrags')}
+ ${todoCard(o)}
+ <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${b.length} Termine, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
+ ${tItems(b)}
+ <h2>Für den Zettel</h2><section class="card"><label>Kürzel bei „Projekt“<input value="${esc(o.kz||kd+' '+ko)}" onchange="setKz(this.value)"></label></section>
+ <section class="card"><div class="li" style="border:0;padding:0"><span><b>Auftrag beendet</b><br><span class="mut">${o.done?'Er erscheint nicht mehr bei der Terminwahl.':'Aus. Er steht bei der Terminwahl.'}</span></span><button type="button" class="sw ${o.done?'on':''}" aria-label="Auftrag beendet" onclick="togDone()"><i></i></button></div></section>
+ <section class="card"><label>Name des Auftrags<input id="o-r" value="${esc(ko)}"></label><div class="ibs"><button class="ib" aria-label="Namen ändern" onclick="renameO()">${ICON_PEN}</button>${b.length?'':`<button class="ib del" aria-label="Löschen" onclick="delO()">${ICON_BIN}</button>`}</div></section>`;
+}
 function vObj(a){
  const o=objOf(kd,ko),b=a.filter(x=>x.v.obj===ko),used=w=>b.some(x=>x.v.wo===w);
  return `<button class="back" onclick="closeOb()">‹ ${esc(kd)}</button><h1>${esc(ko)}</h1>
@@ -818,7 +840,9 @@ function kPick(v){const h=$('#v-c');if(v==='+'){h.value='';$('#kn').hidden=false
 function kNew(){$('#v-c').value=$('#v-cn').value;custChg()}
 function custChg(){const n=cname();if(n!==cx()._cn){cx()._cn=n;cx().obj='';cx().wo=''}showTd();const b=$('#ob');if(b)b.innerHTML=obHtml();const w=$('#ksw');if(w){const on=indOf(n);w.classList.toggle('sn',on);w.setAttribute('aria-checked',on)}}
 function obHtml(){
- const n=cname();if(!n||indOf(n))return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,cx().obj);let h='';
+ const n=cname();if(!n)return '';const c=S.ci&&S.ci[n],os=(c&&c.obj)||[],o=objOf(n,cx().obj);let h='';
+ if(indOf(n)){const av=os.filter(x=>!x.done||x.n===cx().obj);
+  return `<label>Auftrag<select onchange="pickOs(this.value)"><option value="">Kein Auftrag</option>${av.map(x=>`<option value="${esc(x.n)}" ${cx().obj===x.n?'selected':''}>${esc(x.n)}${x.done?' (beendet)':''}</option>`).join('')}</select></label><details style="margin-bottom:10px"><summary class="mut">Neuer Auftrag</summary><div class="row" style="margin-top:8px"><input id="v-no" placeholder="z. B. Halle 3 Umbau" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addOb()">Hinzufügen</button></div></details>`}
  if(os.length)h+=`<label>Haus<select onchange="pickOs(this.value)"><option value="">Kein Haus</option>${os.map(x=>`<option value="${esc(x.n)}" ${cx().obj===x.n?'selected':''}>${esc(x.n)}</option>`).join('')}</select></label>`;
  if(o&&o.wo.length)h+=`<label>Wohnung (kann leer bleiben)<select onchange="pickWs(this.value)"><option value="">Keine Wohnung</option>${o.wo.map(w=>`<option value="${esc(w)}" ${cx().wo===w?'selected':''}>${esc(w)}</option>`).join('')}</select></label>`;
  if(o)h+=`<details style="margin-bottom:10px"><summary class="mut">Neue Wohnung</summary><div class="row" style="margin-top:8px"><input id="v-nw" placeholder="z. B. EG links" style="margin:0"><button type="button" class="btn" style="flex:0 0 auto" onclick="addWo()">Hinzufügen</button></div></details>`;
@@ -933,9 +957,9 @@ function zettelHtml(b,projekt,adresse){
  return pg.join('');
 }
 function zOpen(){
- const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&x.v.wo===kw);
+ const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&(x.v.wo||'')===kw);
  const z=Math.min(window.innerWidth,560)-20,sc=z/794;
- $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,o.kz||(kd+' '+ko),ko+', '+kw).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,o.kz||(kd+' '+ko),[ko,kw].filter(Boolean).join(', ')).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
  $('#zpv').style.display='block';$('#zpv').scrollTop=0;
 }
 function zFor(i){kw=objOf(kd,ko).wo[i];zOpen();kw=''}
@@ -1058,6 +1082,7 @@ const ICON_CAL='<svg class="pi" viewBox="0 0 24 24"><rect x="4" y="5" width="16"
 const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
 let crE=-1,crD=-1;
 const NI={
+ set:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
  ueb:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
  ben:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
  arb:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>',
@@ -1074,7 +1099,7 @@ const NI={
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud','Anmelden, bald',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['set','Einstellungen','Design, Anzeige',"go('set')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud','Anmelden, bald',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid g3">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
@@ -1143,9 +1168,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr']},
  {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
  {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Einstellungen, Zahnrad oben) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest','Updates: Es steht dabei, ob es ein Generalupdate, Funktionsupdate oder Bugfixes sind']},
- {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Einstellungen (Zahnrad oben)','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein','Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung (vorher 7)']},
 ];
 const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;

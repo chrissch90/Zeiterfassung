@@ -1,9 +1,8 @@
 {
- "version": "1.17.0",
+ "version": "1.18.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Neue Seite Einstellungen (Zahnrad oben rechts).",
-  "Helles Design, auch passend zum Handy.",
-  "Sicherungs-Warnung und Startseite einstellbar."
+  "Industrie-Kunden haben jetzt Aufträge, jeder mit eigenem Zettel.",
+  "Neue Kachel Einstellungen unter Mehr."
  ]
 }
