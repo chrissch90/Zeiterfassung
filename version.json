@@ -1,7 +1,9 @@
 {
- "version": "2.0.1",
+ "version": "2.1.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Konto und Cloud ist jetzt mit dem Server verbunden. Du kannst ein Konto anlegen und online sichern."
+  "Neue Einrichtung beim ersten Start in drei kurzen Schritten.",
+  "Beim Start kannst du dich mit deinem Konto anmelden oder eine Sicherung einlesen.",
+  "Der Stundenlohn darf leer bleiben. Dann zeigt die Übersicht keinen Verdienst."
  ]
 }

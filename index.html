@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.0.1';
+const APP_VERSION='2.1.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -354,7 +354,7 @@ const mins=(a,b)=>{const x=a.split(':').map(Number),y=b.split(':').map(Number);l
 const dh=d=>d.end?Math.max(mins(d.start,d.end)-(Number(d.pause)||0),0)/60:0;
 const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
+function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}einFix()}
 const openDay=()=>S.days.find(d=>!d.end);
 function go(t){apE=null;if(nuFirst||t==='neu')newsMark();nuFirst=false;ubFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
  if(t==='upd'){const v=lsg('atwork-newver');if(v&&vgt(v,APP_VERSION)){lss('atwork-seenver',v);paintDot();chkUpd()}}}
@@ -396,10 +396,7 @@ function vHeute(){
  if(de)return vDay();
  if(ab)return vAbs();
  if(dv)return vDayPage();
- if(!S.rate)return `<h1>Einrichten</h1><section class="card"><p class="mut" style="margin-top:0">Das gibst du nur einmal ein. Später änderst du es unter Einstellungen.</p>
- <label>Stundenlohn (€)<input id="i-r" inputmode="decimal" placeholder="0,00"></label>
- <label>Dein Name für den Stundenzettel<input id="i-n"></label>
- <button class="btn pri wide" onclick="setup()">Speichern</button></section>`;
+ if(!S.ein)return vSetup();
  const d=openDay();let h='<h1>ATWork</h1>';
  if(ueOk()&&lsg('atwork-ueseen')!=='1')h+=`<section class="card" style="border-color:#2b5079"><p style="margin:0 0 4px"><b>Neu: Die Übersicht ist jetzt da</b></p><p class="mut" style="margin:0 0 10px">Stunden, Überstunden und Kunden im Monat. Du siehst sie nach dem Start. Ausschalten geht unter Einstellungen (Zahnrad oben).</p><div class="row"><button class="btn pri" onclick="ueSeen();go('uebs')">Ansehen</button><button class="btn" onclick="ueSeen();render()">Schließen</button></div></section>`;
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
@@ -481,7 +478,30 @@ function vDayPage(){
  return h+`<button class="btn wide" onclick="newDay('${k}')">Arbeitstag für diesen Tag nachtragen</button>`;
 }
 function visItem(d,v,back){return `<button class="item" onclick="editVisit('${d.id}','${v.id}'${back?',1':''})"><b>${esc(v.customer)}</b>${(v.obj||v.wo)?`<span>${esc([v.obj,v.wo].filter(Boolean).join(', '))}</span>`:''}<span>${v.from} bis ${v.to||'offen'}${v.to?', '+fmtMin(mins(v.from,v.to)):''}</span><span>${esc((v.works||[]).join(', '))}</span></button>`}
-function setup(){const r=pn($('#i-r').value);if(!r)return;S.rate=r;S.name=$('#i-n').value.trim();save();render()}
+let stp=1;
+function stpGo(n){stp=n;if(n>1&&!S.ein){S.ein=false;save()}render();window.scrollTo(0,0)}
+function stpBar(n){return `<p class="lbl" style="margin:0 0 6px">Schritt ${n} von 3</p><div class="ub-bar" style="margin:0 0 12px"><i style="width:${Math.round(n/3*100)}%"></i></div>`}
+function stpOk(){S.ein=true;save();stp=1;toast('Fertig. Viel Erfolg mit ATWork!');go('heute')}
+function vSetup(){
+ if(stp===1)return `<h1>Willkommen bei ATWork</h1><section class="card"><p style="margin-top:0">Deine Arbeitszeit, deine Kunden und dein Stundenzettel an einem Ort. Wie möchtest du starten?</p>
+ <button class="btn pri wide xl" style="margin:0 0 8px" onclick="stpGo(2)">Neu anfangen</button>
+ <button class="btn wide" style="margin:0 0 8px" onclick="go('konto')">Mit Konto anmelden</button>
+ <button class="btn wide" style="margin:0" onclick="go('sich')">Sicherung einlesen</button></section>
+ <p class="mut">ATWork funktioniert auch ohne Konto und ohne Internet. Ein Konto kannst du später unter Mehr anlegen.</p>`;
+ if(stp===2)return `<h1>Über dich</h1>${stpBar(2)}<section class="card"><p class="mut" style="margin:0 0 10px">Das gibst du nur einmal ein. Du änderst es später unter Mehr → Benutzer.</p>
+ <label>Name auf dem Stundenzettel<input value="${esc(S.name)}" autocomplete="off" oninput="S.name=this.value;save()"></label>
+ <label>Firma (steht oben auf dem Monatszettel)<input value="${esc(S.firma||'')}" placeholder="z. B. Mustermann GmbH" oninput="S.firma=this.value;save()"></label>
+ <label>Bundesland (für die Feiertage)<select onchange="S.land=this.value;save()"><option value="">Nicht gewählt</option>${LAENDER.map(l=>`<option value="${l[0]}" ${S.land===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label>
+ <label>Stundenlohn (€), kannst du leer lassen<input inputmode="decimal" placeholder="0,00" value="${S.rate?String(S.rate).replace('.',','):''}" onchange="S.rate=pn(this.value)||0;save();render()"></label>
+ <p class="mut" style="margin:0">${S.rate>0?'Mit Lohn zeigt die Übersicht später auch deinen Verdienst.':'Ohne Lohn zeigt die Übersicht später keinen Verdienst. Du kannst ihn jederzeit unter Benutzer nachtragen.'}</p></section>
+ <div class="row" style="margin-top:12px"><button class="btn" onclick="stpGo(1)">Zurück</button><button class="btn pri" onclick="stpGo(3)">Weiter</button></div>`;
+ const b=vBen(),a=b.indexOf('<h2>Arbeitszeit pro Woche</h2>'),z=b.indexOf('<h2>Mitarbeiter im Betrieb</h2>');
+ const mid=b.slice(a,z).replace(/<label style="margin-top:10px">Überstunden-Stand[\s\S]*?<\/label>/,'');
+ return `<h1>Arbeitszeit</h1>${stpBar(3)}${mid}<p class="mut">Den Überstunden-Stand und deine Mitarbeiter trägst du später unter Mehr → Benutzer ein.</p>
+ <div class="row" style="margin-top:12px"><button class="btn" onclick="stpGo(2)">Zurück</button><button class="btn pri" onclick="stpOk()">Fertig</button></div>`;
+}
+/* Wer schon Daten hat, gilt als eingerichtet (Geräte vor 2.1.0, Sicherungen, Import) */
+function einFix(f){if(S.ein===undefined||f){if(S.rate>0||(S.days&&S.days.length))S.ein=true}}
 function startDay(){const t=$('#s-t').value||hm(new Date());S.days.push({id:uid(),date:ymd(new Date()),start:t,end:'',pause:pauseFor(ymd(new Date())),rate:S.rate,visits:[]});save();render()}
 function newDay(dt){dt=dt||ymd(new Date());const r=wzRowFor(dt),w=r&&!r.free;de={id:uid(),isNew:true,date:dt,start:w?r.st:'06:30',end:w?r.en:'16:00',pause:pauseFor(dt),rate:S.rate,visits:[]};render()}
 let dq=false,dqNext=false;
@@ -668,7 +688,7 @@ function doImport(){
  $('#bk-m').textContent=nd+' Arbeitstage hinzugefügt'+(sk?', '+sk+' übersprungen (gab es schon)':'')+(nk?', '+nk+' neue Kunden':'')+(nh?', '+nh+' neue Häuser':'')+'.';
 }
 async function doRestore(){
- try{for(const id in BK.photos)await pPut(id,BK.photos[id]);S=Object.assign({},S,BK.S);save();BK=null;render()}
+ try{for(const id in BK.photos)await pPut(id,BK.photos[id]);S=Object.assign({},S,BK.S);einFix(true);save();BK=null;render()}
  catch(e){$('#bk-m').textContent='Wiederherstellen ist fehlgeschlagen.'}
 }
 const AT={urlaub:'Urlaub',krank:'Krank',feiertag:'Feiertag',abbau:'Überstundenabbau'};
@@ -1091,7 +1111,7 @@ window.addEventListener('popstate',()=>{
 /* Einstellungen */
 function vEinst(){
  return `<h1>Optionen</h1><section class="card">
- <label>Stundenlohn (€)<input inputmode="decimal" value="${String(S.rate).replace('.',',')}" onchange="S.rate=pn(this.value);save()"></label>
+ <label>Stundenlohn (€)<input inputmode="decimal" value="${S.rate?String(S.rate).replace('.',','):''}" placeholder="0,00" onchange="S.rate=pn(this.value);save()"></label>
  <label>Standard-Pause (Minuten)<input inputmode="numeric" value="${S.pause}" onchange="S.pause=pn(this.value);save()"></label>
  <label>Name auf dem Stundenzettel<input value="${esc(S.name)}" oninput="S.name=this.value;save()"></label>
  <p class="mut">Ein geänderter Stundenlohn gilt nur für neue Arbeitstage. Alte Tage behalten ihren Lohn.</p></section>`;
@@ -1198,20 +1218,20 @@ function vUebs(){
  <h2>Überstunden-Stand</h2><section class="card"><p class="big" style="${z.ue<-0.0008?'color:var(--bad)':'color:#3ecf8e'}">${sg(z.ue)}</p><p class="mut">Stand am Monatsende. Nur für dich.</p></section>
  <h2>Tage</h2><section class="card"><div class="ub-t3"><div class="w"><b>${z.ta}</b>gearbeitet</div><div class="u"><b>${z.tu}</b>Urlaub</div><div class="k"><b>${z.tk}</b>krank</div></div></section>
  <h2>Kunden mit den meisten Stunden</h2><section class="card">${z.ku.length?z.ku.map(k=>`<div class="ub-kr"><div class="r"><span>${esc(k[0])}</span><b>${fx(k[1])} h</b></div><div class="ub-bar"><i style="width:${k[1]/mx*100}%"></i></div></div>`).join(''):'<p class="mut" style="margin:0">Keine Besuche in diesem Monat.</p>'}</section>
- <h2>Verdienst</h2><section class="card"><p class="big">${ubShow?eur(z.eur):'•••• €'}</p><p class="mut">Stunden mal Stundenlohn. Nur für dich.</p><button class="btn ub-eye" onclick="ubShow=!ubShow;render()">${ubShow?ICON_EYEO:ICON_EYE}<span>${ubShow?'Verbergen':'Anzeigen'}</span></button></section>
+ ${S.rate>0?`<h2>Verdienst</h2><section class="card"><p class="big">${ubShow?eur(z.eur):'•••• €'}</p><p class="mut">Stunden mal Stundenlohn. Nur für dich.</p><button class="btn ub-eye" onclick="ubShow=!ubShow;render()">${ubShow?ICON_EYEO:ICON_EYE}<span>${ubShow?'Verbergen':'Anzeigen'}</span></button></section>`:''}
  ${urlC}
  <h2>Offen</h2><section class="card"><p style="margin:0"><b>${o.n}</b> ${o.n===1?'Punkt':'Punkte'} im Merkzettel offen</p><p class="lbl" style="margin-top:8px">Nächste Termine</p>${o.pl.length?'<ul class="pl">'+o.pl.map(x=>`<li>${x[0]}${x[1].time?' '+x[1].time:''} · ${esc(planTxt(x[1]))}</li>`).join('')+'</ul>':'<p class="mut" style="margin:2px 0 0">Heute und morgen ist nichts geplant.</p>'}</section>
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.1',t:['Neue Einrichtung beim ersten Start: In drei kurzen Schritten gibst du Name, Firma, Bundesland, Arbeitszeit und Urlaub ein','Wer schon eine Sicherung hat, meldet sich gleich beim Start an oder liest die Sicherung ein','Den Stundenlohn kannst du leer lassen. Dann zeigt die Übersicht keinen Verdienst. Du kannst ihn jederzeit unter Benutzer nachtragen']},
  {v:'2.0',t:['Neu: Konto und Cloud. Mit E-Mail, Passwort und dem Firmen-Code legst du ein Konto an','Sicherung online: Deine Daten werden auf dem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kannst sie lesen. Fotos sichert die App auf Wunsch mit','Automatisch sichern: einmal am Tag beim Öffnen der App, wenn Internet da ist. Beides stellst du mit Schiebern ein','Auf einem neuen Handy oder Tablet meldest du dich an und lädst eine Sicherung','Schreibe den Wiederherstellungsschlüssel auf. Damit kommst du an deine Daten, wenn du das Sicherungs-Passwort vergisst','Konto und Cloud ist jetzt mit dem Server verbunden']},
  {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an','Zettel eines Auftrags: Bei „Adresse“ steht die Adresse des Kunden, nicht mehr der Name des Auftrags']},
- {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App','Zettel: Die Spalten sind gleich breit und es stehen nur die Leute drauf, die gearbeitet haben. Auf der Materialseite steht nur das Material, das verbaut wurde. Ohne Material gibt es keine Materialseite']},
 ];
 const SOON=[];
 let nuFirst=false;
 const newsMark=()=>lss('atwork-newsseen',APP_VERSION);
-function newsStart(){if(!S.rate){newsMark();return}let sk=false;try{sk=sessionStorage.getItem('atwork-nonews')==='1';sessionStorage.removeItem('atwork-nonews')}catch(e){}if(sk)return;if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
+function newsStart(){if(!S.ein){newsMark();return}let sk=false;try{sk=sessionStorage.getItem('atwork-nonews')==='1';sessionStorage.removeItem('atwork-nonews')}catch(e){}if(sk)return;if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
 const verBox=(e,cl)=>`<div class="ver ${cl||''}"><b>${e.v?'Version '+e.v:'Bald'}</b><ul>${e.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
 function vNeu(){
  const sv=lsg('atwork-newsseen');
@@ -1448,7 +1468,7 @@ async function clLoad(){
    if(await pGet(id))continue;
    try{const rr=await clApi(base+'fotos/'+id+'.bin',{auth:t});if(!rr.ok)throw 0;await pPut(id,'data:image/jpeg;base64,'+clB64(await clDec(key,await rr.arrayBuffer())))}catch(e){miss++}
   }
-  S=Object.assign({},S,d.S);save();load();
+  S=Object.assign({},S,d.S);einFix(true);save();load();
   clRest='';kt='on';render();
   toast(miss?'Geladen. '+miss+' Fotos fehlten in der Sicherung.':'Sicherung geladen.');
  }catch(e){fail(e&&e.message==='login'?'Bitte melde dich neu an.':'Das Laden hat nicht geklappt. Prüfe dein Netz.')}
@@ -1456,7 +1476,7 @@ async function clLoad(){
 const clVor=()=>{try{return JSON.parse(localStorage.getItem(CLVOR))}catch(e){return null}};
 function clVorBack(){
  const v=clVor();if(!v||!v.S)return;
- S=Object.assign({},S,v.S);save();load();
+ S=Object.assign({},S,v.S);einFix(true);save();load();
  try{localStorage.removeItem(CLVOR)}catch(e){}
  clVorAsk=false;render();toast('Der alte Stand ist zurück.');
 }
@@ -1630,7 +1650,7 @@ function vBen(){
  <label>Firma (steht oben auf dem Monatszettel)<input value="${esc(S.firma||'')}" placeholder="z. B. Mustermann GmbH" oninput="S.firma=this.value;save()"></label>
  <label>Bundesland (für die Feiertage)<select onchange="S.land=this.value;save();render()"><option value="">Nicht gewählt</option>${LAENDER.map(l=>`<option value="${l[0]}" ${S.land===l[0]?'selected':''}>${l[1]}</option>`).join('')}</select></label>
  <div class="li" style="border:0;padding-top:0"><span><b>Feiertage automatisch eintragen</b><br><span class="mut">${S.land?(S.hol!==false?'Sie stehen im Monatszettel mit F. Das Soll ist an Feiertagen 0.':'Aus.'):'Wähle zuerst ein Bundesland.'}</span></span><button type="button" class="sw ${S.hol!==false&&S.land?'on':''}" aria-label="Feiertage automatisch" onclick="S.hol=S.hol===false;save();render()"><i></i></button></div></section>
- <h2>Lohn</h2><section class="card"><label>Stundenlohn (€)<input inputmode="decimal" value="${String(S.rate).replace('.',',')}" onchange="S.rate=pn(this.value);save()"></label>
+ <h2>Lohn</h2><section class="card"><label>Stundenlohn (€)<input inputmode="decimal" value="${S.rate?String(S.rate).replace('.',','):''}" placeholder="0,00" onchange="S.rate=pn(this.value);save()"></label>
  <p class="mut" style="margin:0">Ein geänderter Stundenlohn gilt nur für neue Arbeitstage. Alte Tage behalten ihren Lohn.</p></section>
  <h2>Arbeitszeit pro Woche</h2><section class="card"><p class="mut" style="margin-top:0">Tippe die Tage an, für die die Zeit gilt. Für die übrigen Tage erscheint eine neue Zeile. Die Arbeitszeit auf dem Zettel ist Ende minus Start minus Pause.</p>
  ${R.map((r,k)=>{const fr=wzFr(r);if(!fr)r.free=false;
