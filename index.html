@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.18.1';
+const APP_VERSION='1.18.2';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1054,7 +1054,7 @@ function closeAb(){if(history.state&&history.state.ab){history.back()}else hideA
 /* Zurück-Taste des Handys */
 let gOn=false;
 function gArm(){if(gOn)return;try{history.pushState({g:1},'');gOn=true}catch(e){}}
-['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,gArm,{passive:true}));
+['pointerup','touchend','click','keydown'].forEach(e=>addEventListener(e,gArm,{passive:true}));
 const SUBP=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set'];
 function backStep(){
  const z=$('#zpv');if(z&&z.style.display==='block'){zClose();return true}
@@ -1076,7 +1076,7 @@ window.addEventListener('popstate',()=>{
  if($('#ab').style.display==='block'){hideAb();return}
  if(history.state&&history.state.g)return;
  gOn=false;
- if(backStep())gArm();else history.back()});
+ if(backStep()){gOn=true;history.forward();setTimeout(()=>{if(!(history.state&&history.state.g)){gOn=false;gArm()}},400)}else history.back()});
 /* Einstellungen */
 function vEinst(){
  return `<h1>Optionen</h1><section class="card">

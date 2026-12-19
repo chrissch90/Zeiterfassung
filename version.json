@@ -1,8 +1,7 @@
 {
- "version": "1.18.1",
+ "version": "1.18.2",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück.",
-  "Nur auf der Heute-Seite schließt sie die App."
+  "Die Zurück-Taste geht jetzt bei jedem Druck eine Seite zurück, nicht nur beim ersten."
  ]
 }
