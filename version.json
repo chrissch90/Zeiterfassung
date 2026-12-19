@@ -1,8 +1,8 @@
 {
- "version": "1.18.3",
+ "version": "1.18.4",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Zettel: Spalten gleich breit, nur Leute die gearbeitet haben, Summe wird nicht mehr abgeschnitten.",
-  "Materialseiten nur noch, wenn Material eingetragen ist."
+  "Zettel: Die Materialseite zeigt nur noch das verbaute Material.",
+  "Ohne Material gibt es keine Materialseite."
  ]
 }
