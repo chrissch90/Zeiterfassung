@@ -227,7 +227,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 #zpv .zbar .btn{margin:0;flex:1}
 .ztw{margin:0 auto 10px;width:210mm}
 .ztp{width:210mm;height:297mm;background:#fff;color:#000;font-family:Calibri,Carlito,Arial,sans-serif;padding:10mm 14mm;position:relative;overflow:hidden}
-.zth{display:flex;justify-content:space-between;font-size:11pt;margin:0 0 6mm 4mm}
+.zth{display:flex;justify-content:space-between;gap:6mm;font-size:11pt;margin:0 0 6mm 4mm}
 .ztf{border:2px solid #000}.zph{height:14mm;border-bottom:2px solid #000}
 .ztp table{border-collapse:collapse;width:100%}.ztp td{border:1px solid #333;height:5.2mm;line-height:1;padding:0 2mm;font-size:10pt;text-align:center;color:#000;background:#fff}
 .ztb{border-bottom:2px solid #000;table-layout:fixed}.zhd td{border-bottom:2px solid #000;border-top:2px solid #000}.znm{text-align:left!important;width:26%}.zsm{border-left:2px solid #000!important;width:15%;font-weight:600}
@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.19.0';
+const APP_VERSION='1.19.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -969,7 +969,7 @@ function zettelHtml(b,projekt,adresse){
 function zOpen(){
  const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&(x.v.wo||'')===kw);
  const z=Math.min(window.innerWidth,560)-20,sc=z/794;
- $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,o.kz||(kd+' '+ko),[ko,kw].filter(Boolean).join(', ')).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,o.kz||(kd+' '+ko),indOf(kd)?((S.ci[kd]||{}).addr||''):[ko,kw].filter(Boolean).join(', ')).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
  $('#zpv').style.display='block';$('#zpv').scrollTop=0;
 }
 function zFor(i){kw=objOf(kd,ko).wo[i];zOpen();kw=''}
@@ -1203,7 +1203,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an']},
+ {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an','Zettel eines Auftrags: Bei „Adresse“ steht die Adresse des Kunden, nicht mehr der Name des Auftrags']},
  {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App','Zettel: Die Spalten sind gleich breit und es stehen nur die Leute drauf, die gearbeitet haben. Auf der Materialseite steht nur das Material, das verbaut wurde. Ohne Material gibt es keine Materialseite']},
  {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
 ];

@@ -1,8 +1,7 @@
 {
- "version": "1.19.0",
+ "version": "1.19.1",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Beim Kunden gibt es jetzt Ansprechpartner (Schieber neben Telefon).",
-  "Name, Funktion und Telefon, mit Anrufen-Knopf."
+  "Zettel eines Auftrags: Bei Adresse steht die Adresse des Kunden."
  ]
 }
