@@ -1,7 +1,9 @@
 {
- "version": "1.19.1",
+ "version": "2.0.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Zettel eines Auftrags: Bei Adresse steht die Adresse des Kunden."
+  "Neu: Konto und Cloud. Du legst ein Konto an und sicherst deine Daten verschlüsselt online.",
+  "Fotos werden auf Wunsch mitgesichert. Auf einem neuen Gerät lädst du die Sicherung wieder.",
+  "Automatisch sichern: einmal am Tag, wenn Internet da ist."
  ]
 }

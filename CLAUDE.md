@@ -20,3 +20,9 @@ Danach nach `main` pushen. GitHub braucht 1 bis 2 Minuten, die Prüfung sieht di
 - Bestehende Daten dürfen durch Updates nie verloren gehen. Ändert sich das Datenformat, beim Laden migrieren.
 - Alles auf Deutsch, bedienbar mit einer Hand auf dem Handy, Texte in einfacher Sprache.
 - Vor dem Veröffentlichen testen: Syntax prüfen, im Browser durchspielen, auch offline.
+
+## Konto und Cloud (ab 2.0.0)
+- In `index.html` steht `SB` (`url`, `key`): nur die öffentliche Projekt-Adresse und der Publishable/anon-Schlüssel von Supabase. **Nie** den secret/service_role-Schlüssel ins Repository. Der Firmen-Code liegt nur auf dem Server (Tabelle `config`), nie in der App.
+- Ist `SB` leer, zeigt die Seite „Konto und Cloud“ nur einen Hinweis. Die App läuft dann wie vorher.
+- Daten werden auf dem Gerät mit AES-GCM verschlüsselt (Sicherungs-Passwort + Wiederherstellungsschlüssel). Der Server sieht nur verschlüsselte Dateien.
+- `sw.js` lässt Anfragen an fremde Adressen (Supabase) direkt durch. Das nicht ändern, sonst gehen die Kopfzeilen mit dem Anmelde-Schlüssel verloren.

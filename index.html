@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.19.1';
+const APP_VERSION='2.0.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1077,6 +1077,7 @@ function backStep(){
  if(ab){abBack();return true}
  if(T==='heute'&&dv){backCal();return true}
  if(T==='kunden'){if(kw){closeWo();return true}if(ko){closeOb();return true}if(kdE){kdE=false;kd='';render();return true}if(kd){closeKd();return true}go('heute');return true}
+ if(T==='konto'){if(kt==='rest'){kt='on';clRest='';render();return true}if(kt==='pw'){kt='in';render();return true}if(kt==='unlockR'){kt='unlock';render();return true}if(kt==='keyshow'){kt='key';render();return true}}
  if(T==='teilen'){shNo();return true}
  if(T==='rollen'){go(rlBack);return true}
  if(SUBP.includes(T)){go('mehr');return true}
@@ -1134,7 +1135,7 @@ const NI={
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['set','Einstellungen','Design, Anzeige',"go('set')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud','Anmelden, bald',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['set','Einstellungen','Design, Anzeige',"go('set')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud',CL.at?'angemeldet':'Anmelden, Sicherung online',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid g3">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
@@ -1203,11 +1204,11 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.0',t:['Neu: Konto und Cloud. Mit E-Mail, Passwort und dem Firmen-Code legst du ein Konto an','Sicherung online: Deine Daten werden auf dem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kannst sie lesen. Fotos sichert die App auf Wunsch mit','Automatisch sichern: einmal am Tag beim Öffnen der App, wenn Internet da ist. Beides stellst du mit Schiebern ein','Auf einem neuen Handy oder Tablet meldest du dich an und lädst eine Sicherung','Schreibe den Wiederherstellungsschlüssel auf. Damit kommst du an deine Daten, wenn du das Sicherungs-Passwort vergisst']},
  {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an','Zettel eines Auftrags: Bei „Adresse“ steht die Adresse des Kunden, nicht mehr der Name des Auftrags']},
  {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App','Zettel: Die Spalten sind gleich breit und es stehen nur die Leute drauf, die gearbeitet haben. Auf der Materialseite steht nur das Material, das verbaut wurde. Ohne Material gibt es keine Materialseite']},
- {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
 ];
-const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
+const SOON=[];
 let nuFirst=false;
 const newsMark=()=>lss('atwork-newsseen',APP_VERSION);
 function newsStart(){if(!S.rate){newsMark();return}let sk=false;try{sk=sessionStorage.getItem('atwork-nonews')==='1';sessionStorage.removeItem('atwork-nonews')}catch(e){}if(sk)return;if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
@@ -1217,34 +1218,307 @@ function vNeu(){
  if(nuFirst){let nw=sv?NEWS.filter(e=>vgt(e.v+'.0',sv)):[NEWS[0]];if(!nw.length)nw=[NEWS[0]];
   const ol=NEWS.filter(e=>!nw.includes(e)).slice(0,2);
   return `<div class="nhd"><img class="nlogo" src="logo-start.png" alt="ATWork"><h1>Neu in ATWork</h1><p>Du hast jetzt Version ${APP_VERSION}</p></div>
-  <h2>Das ist neu</h2>${nw.map(e=>verBox(e)).join('')}<h2>Was noch kam</h2>${ol.map(e=>verBox(e)).join('')}${verBox({t:SOON},'y')}
+  <h2>Das ist neu</h2>${nw.map(e=>verBox(e)).join('')}<h2>Was noch kam</h2>${ol.map(e=>verBox(e)).join('')}${SOON.length?verBox({t:SOON},'y'):''}
   <button class="btn pri xl wide" style="margin-top:14px" onclick="go('heute')">Verstanden</button><p class="mut" style="text-align:center">Das siehst du nur einmal nach einem Update. Später findest du es unter „Mehr“.</p>`}
- return `<h1>Neuigkeiten</h1><p class="mut" style="margin-top:0">Du hast Version ${APP_VERSION}.</p>${NEWS.map(e=>verBox(e)).join('')}${verBox({t:SOON},'y')}`;
+ return `<h1>Neuigkeiten</h1><p class="mut" style="margin-top:0">Du hast Version ${APP_VERSION}.</p>${NEWS.map(e=>verBox(e)).join('')}${SOON.length?verBox({t:SOON},'y'):''}`;
 }
-let kt='in';
+/* Konto und Cloud: Anmelden, Verschlüsselung, Sicherung online */
+const SB={url:'',key:''};
+const CLK='atwork-konto',CLVOR='atwork-vor-laden',MAXMB=200,KEEP=7;
+let CL=(()=>{try{return JSON.parse(localStorage.getItem(CLK))||{}}catch(e){return {}}})();
+const clSave=()=>{try{localStorage.setItem(CLK,JSON.stringify(CL))}catch(e){}};
+let kt=CL.at?(CL.dek?'on':'ent'):'in';
+let clM=null,clNeu=null,clSrv=null,clRec='',clProg=-1,clRun=false,clBk=null,clBkL=false,clUsed=null,clRest='',clEntRun=false,clVorAsk=false,clTry=0;
 const okMail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const pwF=(id,lab,ph)=>`<label>${lab}<div class="pw"><input id="${id}" type="password" autocomplete="off" placeholder="${ph||''}" oninput="ktChk()"><button type="button" class="eye" aria-label="Passwort anzeigen" onclick="pwEye(this)">${ICON_EYE}</button></div></label>`;
 function pwEye(b){const i=b.parentNode.querySelector('input'),sh=i.type==='password';i.type=sh?'text':'password';b.innerHTML=sh?ICON_EYEO:ICON_EYE;b.classList.toggle('on',sh);b.setAttribute('aria-label',sh?'Passwort verbergen':'Passwort anzeigen')}
 function ktTab(k){kt=k;render()}
+const clOk=()=>!!(SB.url&&SB.key);
+const TE=new TextEncoder(),TD=new TextDecoder();
+const clB64=u=>{const a=new Uint8Array(u);let s='';for(let i=0;i<a.length;i+=0x8000)s+=String.fromCharCode.apply(null,a.subarray(i,i+0x8000));return btoa(s)};
+const clUn=s=>{const r=atob(s),a=new Uint8Array(r.length);for(let i=0;i<r.length;i++)a[i]=r.charCodeAt(i);return a};
+const clInfo=(t,ok)=>{const e=$('#kt-msg');if(e){e.textContent=t||'';e.style.color=ok?'#3ecf8e':'#ff8d84'}};
+const clMsgP=()=>{const m=clM;clM=null;return `<p class="hint" id="kt-msg" style="color:${m&&m.ok?'#3ecf8e':'#ff8d84'}">${m?esc(m.t):''}</p>`};
+async function clApi(path,o){
+ o=o||{};const h={apikey:SB.key};
+ if(o.auth)h.Authorization='Bearer '+o.auth;
+ if(o.json!==undefined)h['Content-Type']='application/json';
+ if(o.h)Object.assign(h,o.h);
+ return fetch(SB.url+path,{method:o.m||'GET',headers:h,body:o.json!==undefined?JSON.stringify(o.json):o.body,cache:'no-store'});
+}
+function clSess(d){CL.at=d.access_token;CL.rt=d.refresh_token;CL.exp=d.expires_at||Math.floor(Date.now()/1000)+(d.expires_in||3600);if(d.user){CL.uid=d.user.id;CL.mail=d.user.email||CL.mail}clSave()}
+async function clTok(){
+ if(!CL.at)throw new Error('login');
+ if(CL.exp-60>Date.now()/1000)return CL.at;
+ const r=await clApi('/auth/v1/token?grant_type=refresh_token',{m:'POST',json:{refresh_token:CL.rt}});
+ if(r.status===400||r.status===401||r.status===403){clOut(true);throw new Error('login')}
+ if(!r.ok)throw new Error('net');
+ clSess(await r.json());return CL.at;
+}
+function clOut(forced){
+ const t=CL.at;
+ CL={auto:CL.auto,fotos:CL.fotos};clSave();
+ clSrv=null;clNeu=null;clBk=null;clUsed=null;clRest='';clProg=-1;clEntRun=false;kt='in';
+ if(t&&SB.url){try{clApi('/auth/v1/logout',{m:'POST',auth:t}).catch(()=>{})}catch(e){}}
+ clM=forced?{t:'Bitte melde dich neu an.'}:null;
+ if(T==='konto')render();
+}
+/* Verschlüsselung: Ein zufälliger Daten-Schlüssel verschlüsselt alles. Er wird einmal mit dem Sicherungs-Passwort
+   und einmal mit dem Wiederherstellungsschlüssel verpackt. Nur die verpackten Schlüssel liegen auf dem Server. */
+async function clDerive(pw,salt,iter){const base=await crypto.subtle.importKey('raw',TE.encode(pw),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function clWrap(raw,pw,iter){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await clDerive(pw,salt,iter),w=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,raw);return{s:clB64(salt),i:iter,n:clB64(iv),w:clB64(w)}}
+async function clUnwrap(o,pw){const k=await clDerive(pw,clUn(o.s),o.i);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:clUn(o.n)},k,clUn(o.w)))}
+const clKey=()=>crypto.subtle.importKey('raw',clUn(CL.dek),'AES-GCM',false,['encrypt','decrypt']);
+async function clEnc(key,bytes){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,bytes)),o=new Uint8Array(12+c.length);o.set(iv);o.set(c,12);return o}
+async function clDec(key,buf){const b=new Uint8Array(buf);return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},key,b.slice(12)))}
+const RKA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const clRkNew=()=>{let s='';crypto.getRandomValues(new Uint8Array(24)).forEach(x=>s+=RKA[x&31]);return s.match(/.{4}/g).join('-')};
+const clRkNorm=s=>String(s).toUpperCase().replace(/[^A-Z0-9]/g,'');
+/* Prüfung der Eingaben */
 function ktChk(){
- const e=$('#kt-m'),a=$('#kt-p1'),b=$('#kt-p2'),h=$('#kt-mh'),m=$('#kt-ph'),bt=$('#kt-go');if(!bt)return;
- const ev=e?e.value.trim():'';let ok=true;
+ const bt=$('#kt-go');if(!bt)return;
+ const g=id=>{const e=$('#'+id);return e?e.value:''};
+ const ev=g('kt-m').trim(),a=g('kt-p1'),b=g('kt-p2'),h=$('#kt-mh'),m=$('#kt-ph');let ok=true;
  if(h){h.textContent=ev&&!okMail(ev)?'Das sieht noch nicht wie eine E-Mail-Adresse aus.':'';h.style.color='#ff8d84'}
- if(e)ok=ok&&okMail(ev);
- if(kt==='neu'){const pm=b.value&&a.value===b.value;m.textContent=b.value?(pm?'✓ Die Passwörter stimmen überein.':'Die Passwörter stimmen nicht überein.'):'';m.style.color=pm?'#3ecf8e':'#ff8d84';ok=ok&&a.value.length>=8&&pm}
- else if(kt==='in')ok=ok&&a.value.length>0;
- bt.style.opacity=ok?1:.45;bt.dataset.ok=ok?1:''}
-function ktGo(){const b=$('#kt-go');if(!b||!b.dataset.ok){toast('Bitte fülle alle Felder richtig aus.');return}toast('Das Anmelden ist noch nicht freigeschaltet. Es wurde nichts gesendet oder gespeichert.')}
+ if($('#kt-m'))ok=ok&&okMail(ev);
+ if($('#kt-p2')){const pm=b&&a===b;if(m){m.textContent=b?(pm?'✓ Die Passwörter stimmen überein.':'Die Passwörter stimmen nicht überein.'):'';m.style.color=pm?'#3ecf8e':'#ff8d84'}ok=ok&&a.length>=8&&pm}
+ else if($('#kt-p1'))ok=ok&&a.length>0;
+ if($('#kt-c'))ok=ok&&g('kt-c').trim().length>=4;
+ if($('#kt-rk'))ok=ok&&clRkNorm(g('kt-rk')).length===24;
+ bt.style.opacity=ok?1:.45;bt.dataset.ok=ok?1:'';
+}
+function clBusy(on,txt){const b=$('#kt-go');if(!b)return;b.disabled=on;if(on){b.dataset.t=b.textContent;b.textContent=txt||'Bitte warten …'}else if(b.dataset.t)b.textContent=b.dataset.t}
+function clErr(r,j,art){
+ const t=((j&&(j.msg||j.message||j.error_description||j.error))||'')+' '+((j&&j.error_code)||'');
+ if(r&&r.status===429||/rate.?limit|too many/i.test(t))return 'Zu viele Versuche. Warte kurz und probiere es noch einmal.';
+ if(art==='neu'){
+  if(/already|exists|registered/i.test(t))return 'Zu dieser E-Mail gibt es schon ein Konto. Melde dich an.';
+  if(/weak|pwned|password/i.test(t))return 'Das Passwort ist zu einfach. Nimm ein längeres.';
+  if(/invalid.*email|email.*invalid/i.test(t))return 'Diese E-Mail-Adresse wird nicht angenommen.';
+  if(/database|saving new user|unexpected/i.test(t)||(r&&r.status>=500))return 'Der Firmen-Code stimmt nicht.';
+ }
+ if(art==='in'){
+  if(/not.?confirmed/i.test(t))return 'Bitte bestätige erst deine E-Mail.';
+  if(/invalid|credentials/i.test(t))return 'E-Mail oder Passwort stimmt nicht.';
+ }
+ if(art==='neupw'&&/same|weak|password/i.test(t))return 'Das Passwort geht nicht. Nimm ein anderes, längeres.';
+ return 'Das hat nicht geklappt. Versuche es noch einmal.';
+}
+async function ktGo(){
+ const b=$('#kt-go');if(!b||b.disabled)return;
+ if(!b.dataset.ok){toast('Bitte fülle alle Felder richtig aus.');return}
+ const v=id=>{const e=$('#'+id);return e?e.value:''};
+ const mail=v('kt-m').trim(),pw=v('kt-p1');
+ clInfo('');clBusy(true);
+ try{
+  if(kt==='pw'){
+   const r=await clApi('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{m:'POST',json:{email:mail}});
+   clBusy(false);
+   if(r.ok)clInfo('Wenn es ein Konto gibt, ist der Link unterwegs. Schau auch in den Spam-Ordner.',true);
+   else clInfo(clErr(r,await r.json().catch(()=>null),'pw'));
+   return}
+  if(kt==='neu'){
+   const r=await clApi('/auth/v1/signup',{m:'POST',json:{email:mail,password:pw,data:{code:v('kt-c').trim()}}}),j=await r.json().catch(()=>null);
+   if(!r.ok){clBusy(false);clInfo(clErr(r,j,'neu'));return}
+   if(!j||!j.access_token){clM={t:'Bitte bestätige zuerst deine E-Mail. Danach kannst du dich anmelden.',ok:true};kt='in';render();return}
+   clSess(j);kt='ent';render();return}
+  if(kt==='in'){
+   const r=await clApi('/auth/v1/token?grant_type=password',{m:'POST',json:{email:mail,password:pw}}),j=await r.json().catch(()=>null);
+   if(!r.ok){clBusy(false);clInfo(clErr(r,j,'in'));return}
+   clSess(j);kt='ent';render();return}
+  if(kt==='neupw'){
+   const r=await clApi('/auth/v1/user',{m:'PUT',auth:clRec,json:{password:pw}}),j=await r.json().catch(()=>null);
+   if(!r.ok){clBusy(false);clInfo(clErr(r,j,'neupw'));return}
+   clRec='';kt=CL.at?(CL.dek?'on':'ent'):'in';clM={t:'Dein neues Passwort ist gespeichert.'+(CL.at?'':' Melde dich jetzt an.'),ok:true};render();return}
+  if(kt==='key'){await clSet(pw);return}
+  if(kt==='unlock'){
+   try{const raw=await clUnwrap(clSrv.p,pw);CL.dek=clB64(raw);clSave();kt='on';render();toast('Entsperrt.')}
+   catch(e){clBusy(false);clInfo('Das Sicherungs-Passwort stimmt nicht.')}
+   return}
+  if(kt==='unlockR'){
+   let raw;
+   try{raw=await clUnwrap(clSrv.r,clRkNorm(v('kt-rk')))}catch(e){clBusy(false);clInfo('Der Wiederherstellungsschlüssel stimmt nicht.');return}
+   const wp=await clWrap(raw,pw,600000),t=await clTok();
+   const r=await clApi('/rest/v1/schluessel?user_id=eq.'+encodeURIComponent(CL.uid),{m:'PATCH',auth:t,h:{Prefer:'return=minimal'},json:{daten:{v:1,p:wp,r:clSrv.r},geaendert:new Date().toISOString()}});
+   if(!r.ok)throw new Error('net');
+   CL.dek=clB64(raw);clSave();clSrv=null;kt='on';render();toast('Neues Sicherungs-Passwort gilt.');return}
+ }catch(e){clBusy(false);if(!clM)clInfo('Das hat nicht geklappt. Prüfe dein Netz und versuche es noch einmal.')}
+}
+async function clSet(pw){
+ const raw=crypto.getRandomValues(new Uint8Array(32)),rk=clRkNew();
+ clNeu={raw:clB64(raw),rk,wp:await clWrap(raw,pw,600000),wr:await clWrap(raw,clRkNorm(rk),200000),ok:false};
+ kt='keyshow';render();
+}
+async function clFin(){
+ if(!clNeu||!clNeu.ok){toast('Bitte schreibe den Schlüssel erst auf.');return}
+ try{
+  const t=await clTok();
+  const r=await clApi('/rest/v1/schluessel',{m:'POST',auth:t,h:{Prefer:'resolution=merge-duplicates,return=minimal'},json:{user_id:CL.uid,daten:{v:1,p:clNeu.wp,r:clNeu.wr}}});
+  if(!r.ok)throw new Error('save');
+  CL.dek=clNeu.raw;clSave();clNeu=null;clSrv=null;kt='on';render();toast('Fertig. Du kannst jetzt sichern.');
+ }catch(e){toast('Das Speichern hat nicht geklappt. Prüfe dein Netz.')}
+}
+async function clEnt(){
+ if(clEntRun)return;clEntRun=true;
+ try{
+  const t=await clTok(),r=await clApi('/rest/v1/schluessel?select=daten',{auth:t});
+  if(!r.ok)throw new Error('net');
+  const a=await r.json();clSrv=a.length?a[0].daten:null;kt=clSrv?'unlock':'key';
+ }catch(e){if(CL.at)kt='entx'}
+ clEntRun=false;if(T==='konto')render();
+}
+/* Sichern */
+const clStamp=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getUTCFullYear()+p(d.getUTCMonth()+1)+p(d.getUTCDate())+'T'+p(d.getUTCHours())+p(d.getUTCMinutes())+p(d.getUTCSeconds())+'Z'};
+const clStampD=s=>{const m=/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/.exec(s);return m?new Date(Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6])):null};
+const clWhen=d=>d?dm(ymd(d)).replace(/\.\d{4}$/,'.')+' '+hm(d):'';
+async function clUp(t,path,bytes,dupOk){
+ const r=await clApi('/storage/v1/object/sicherungen/'+path,{m:'POST',auth:t,body:bytes,h:{'Content-Type':'application/octet-stream'}});
+ if(r.ok)return;
+ const j=await r.json().catch(()=>({})),txt=JSON.stringify(j);
+ if(dupOk&&(r.status===409||/duplicate|already exists/i.test(txt)))return;
+ const e=new Error('up');e.full=r.status===403||/row-level|policy|quota|exceed/i.test(txt);throw e;
+}
+async function clList(t,prefix){
+ const out=[];
+ for(let off=0;;off+=1000){
+  const r=await clApi('/storage/v1/object/list/sicherungen',{m:'POST',auth:t,json:{prefix,limit:1000,offset:off,sortBy:{column:'name',order:'desc'}}});
+  if(!r.ok)throw new Error('list');
+  const a=await r.json();out.push(...a.filter(x=>x.id!=null&&x.name));
+  if(a.length<1000)break;
+ }
+ return out;
+}
+const clSz=x=>Number((x.metadata&&x.metadata.size)||0);
+async function clBkLoad(){
+ if(clBkL)return;clBkL=true;
+ try{
+  const t=await clTok(),d=(await clList(t,CL.uid+'/')).filter(x=>/^daten-.*\.bin$/.test(x.name)),f=await clList(t,CL.uid+'/fotos');
+  clUsed=d.concat(f).reduce((s,x)=>s+clSz(x),0);
+  clBk=d.map(x=>{const m=/^daten-(.+)-([fo])\.bin$/.exec(x.name);return m?{name:x.name,d:clStampD(m[1]),f:m[2]==='f'}:null}).filter(x=>x&&x.d).sort((a,b)=>b.d-a.d);
+ }catch(e){clBk=false}
+ clBkL=false;if(T==='konto'&&(kt==='on'||kt==='rest'))render();
+}
+function clPaint(){const b=$('#kb-bar'),t=$('#kb-t');if(b)b.style.width=Math.min(100,clProg)+'%';if(t)t.textContent='Sichere … '+Math.min(100,clProg)+' %'}
+const clDataBytes=u=>clUn(u.slice(u.indexOf(',')+1));
+async function clSichern(auto){
+ if(clRun)return;clRun=true;clProg=0;clTry=Date.now();
+ if(T==='konto'&&kt==='on')render();
+ try{
+  const t=await clTok(),key=await clKey(),fo=CL.fotos!==false;
+  const ids=[...new Set(S.days.flatMap(d=>d.visits.flatMap(v=>v.photos||[])))];
+  let todo=[];
+  if(fo&&ids.length){const have=new Set((await clList(t,CL.uid+'/fotos')).map(x=>x.name.replace(/\.bin$/,'')));todo=ids.filter(id=>!have.has(id))}
+  const total=todo.length+1;let done=0;const step=()=>{done++;clProg=Math.round(done/total*100);clPaint()};
+  for(const id of todo){const u=await pGet(id);if(u)await clUp(t,CL.uid+'/fotos/'+id+'.bin',await clEnc(key,clDataBytes(u)),true);step()}
+  const snap={app:'zeiterfassung-cloud',v:1,saved:new Date().toISOString(),S,photos:fo?ids:[]};
+  await clUp(t,CL.uid+'/daten-'+clStamp()+'-'+(fo?'f':'o')+'.bin',await clEnc(key,TE.encode(JSON.stringify(snap))));step();
+  CL.last={iso:new Date().toISOString(),f:fo};clSave();
+  S.lastBackup=new Date().toISOString();save();
+  try{const d=(await clList(t,CL.uid+'/')).filter(x=>/^daten-.*\.bin$/.test(x.name)).sort((a,b)=>b.name<a.name?-1:1);
+   if(d.length>KEEP)await clApi('/storage/v1/object/sicherungen',{m:'DELETE',auth:t,json:{prefixes:d.slice(KEEP).map(x=>CL.uid+'/'+x.name)}})}catch(e){}
+  clRun=false;clProg=-1;clBk=null;clBkL=false;
+  if(T==='konto'&&(kt==='on'))render();
+  toast(auto?'Online gesichert.':'Gesichert.');
+ }catch(e){
+  clRun=false;clProg=-1;
+  if(T==='konto'&&kt==='on')render();
+  if(!auto||(e&&e.full))toast(e&&e.full?'Das Hochladen geht nicht. Vielleicht ist dein Speicher voll ('+MAXMB+' MB).':e&&e.message==='login'?'Bitte melde dich neu an.':'Das Sichern hat nicht geklappt. Prüfe dein Netz.');
+ }
+}
+function clAuto(){
+ if(!clOk()||!CL.at||!CL.dek||CL.auto===false||clRun||!navigator.onLine)return;
+ const l=CL.last&&CL.last.iso;if(l&&ymd(new Date(l))===ymd(new Date()))return;
+ if(Date.now()-clTry<18e5)return;
+ clSichern(true);
+}
+/* Laden */
+async function clLoad(){
+ const name=clRest;if(!name)return;
+ const b=$('#cl-go');if(b){b.disabled=true;b.textContent='Lade …'}
+ const fail=m=>{if(b){b.disabled=false;b.textContent='Ja, ersetzen'}toast(m)};
+ try{
+  const t=await clTok(),key=await clKey(),base='/storage/v1/object/authenticated/sicherungen/'+CL.uid+'/';
+  const r=await clApi(base+name,{auth:t});if(!r.ok)throw new Error('net');
+  let d;try{d=JSON.parse(TD.decode(await clDec(key,await r.arrayBuffer())))}catch(e){return fail('Die Sicherung konnte nicht gelesen werden.')}
+  if(!d||d.app!=='zeiterfassung-cloud'||!d.S||!Array.isArray(d.S.days))return fail('Das ist keine gültige Sicherung.');
+  try{localStorage.setItem(CLVOR,JSON.stringify({t:new Date().toISOString(),S}))}catch(e){return fail('Auf dem Gerät ist zu wenig Platz für die Sicherheitskopie. Es wurde nichts geändert.')}
+  let miss=0;const ids=d.photos||[];let n=0;
+  for(const id of ids){
+   n++;if(b)b.textContent='Lade Fotos '+n+' von '+ids.length+' …';
+   if(await pGet(id))continue;
+   try{const rr=await clApi(base+'fotos/'+id+'.bin',{auth:t});if(!rr.ok)throw 0;await pPut(id,'data:image/jpeg;base64,'+clB64(await clDec(key,await rr.arrayBuffer())))}catch(e){miss++}
+  }
+  S=Object.assign({},S,d.S);save();load();
+  clRest='';kt='on';render();
+  toast(miss?'Geladen. '+miss+' Fotos fehlten in der Sicherung.':'Sicherung geladen.');
+ }catch(e){fail(e&&e.message==='login'?'Bitte melde dich neu an.':'Das Laden hat nicht geklappt. Prüfe dein Netz.')}
+}
+const clVor=()=>{try{return JSON.parse(localStorage.getItem(CLVOR))}catch(e){return null}};
+function clVorBack(){
+ const v=clVor();if(!v||!v.S)return;
+ S=Object.assign({},S,v.S);save();load();
+ try{localStorage.removeItem(CLVOR)}catch(e){}
+ clVorAsk=false;render();toast('Der alte Stand ist zurück.');
+}
+function clTog(k){CL[k]=CL[k]===false;clSave();render();if(k==='auto')clAuto()}
+const clSw=(on,k,l)=>`<button type="button" class="sw ${on?'on':''}" aria-label="${l}" onclick="clTog('${k}')"><i></i></button>`;
+/* Ansichten */
 function vKonto(){
+ const h1='<h1>Konto und Cloud</h1>',foot='<p class="mut">ATWork funktioniert auch ohne Konto und ohne Internet. Das Konto ist nur für die Sicherung online.</p>';
+ if(!clOk())return h1+'<p class="note">Die Online-Sicherung ist in dieser Version noch nicht eingerichtet.</p>'+foot;
+ const who=`<p class="mut">Angemeldet als <b>${esc(CL.mail||'')}</b></p>`,out='<button class="btn wide" style="margin:8px 0 0" onclick="clOut()">Abmelden</button>';
+ if(kt==='neupw')return h1+`<h2>Neues Passwort</h2><section class="card">${pwF('kt-p1','Neues Passwort (mindestens 8 Zeichen)')}${pwF('kt-p2','Wiederholen')}<p class="hint" id="kt-ph"></p>${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Passwort speichern</button></section>`;
+ if(CL.at&&['in','neu','pw'].includes(kt))kt=CL.dek?'on':'ent';
+ if(!CL.at&&!['in','neu','pw'].includes(kt))kt='in';
+ if(kt==='ent'){clEnt();return h1+who+'<section class="card"><p class="mut" style="margin:0">Prüfe dein Konto …</p></section>'}
+ if(kt==='entx')return h1+who+`<section class="card"><p style="margin-top:0">Das Konto konnte nicht geprüft werden. Vielleicht ist kein Netz da.</p><button class="btn pri wide" style="margin:0" onclick="kt='ent';render()">Noch einmal versuchen</button>${out}</section>`;
+ if(kt==='key')return h1+who+`<h2>Sicherungs-Passwort</h2><section class="card"><p class="mut" style="margin:0 0 10px">Damit werden deine Daten auf diesem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kennst es. Niemand sonst kann deine Daten lesen, auch wir nicht. Vergisst du es, geht es nur mit dem Wiederherstellungsschlüssel.</p>${pwF('kt-p1','Sicherungs-Passwort (mindestens 8 Zeichen)')}${pwF('kt-p2','Wiederholen')}<p class="hint" id="kt-ph"></p>${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Festlegen</button>${out}</section>`;
+ if(kt==='keyshow'&&clNeu)return h1+`<h2>Wiederherstellungsschlüssel</h2><section class="card"><p style="margin-top:0">Schreibe diesen Schlüssel auf Papier und hebe ihn gut auf. Wenn du dein Sicherungs-Passwort vergisst, kommst du nur damit wieder an deine Daten.</p><p class="big" style="font-size:1.3rem;letter-spacing:.05em;text-align:center">${clNeu.rk.slice(0,14)}<br>${clNeu.rk.slice(15)}</p><button class="btn wide" onclick="try{navigator.clipboard.writeText(clNeu.rk)}catch(e){};toast('Schlüssel kopiert.')">Schlüssel kopieren</button><div class="sl" style="margin-top:8px"><span><b>Ich habe ihn aufgeschrieben</b></span><button type="button" class="sw ${clNeu.ok?'on':''}" aria-label="Ich habe ihn aufgeschrieben" onclick="clNeu.ok=!clNeu.ok;render()"><i></i></button></div><button class="btn pri wide" style="margin:10px 0 0;opacity:${clNeu.ok?1:.45}" onclick="clFin()">Fertig</button></section>`;
+ if(kt==='keyshow'){kt='key';return vKonto()}
+ if(kt==='unlock')return h1+who+`<h2>Sicherungs-Passwort eingeben</h2><section class="card"><p class="mut" style="margin:0 0 10px">Gib dein Sicherungs-Passwort ein. Dann kannst du auf diesem Gerät sichern und Sicherungen laden.</p>${pwF('kt-p1','Sicherungs-Passwort')}${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Weiter</button><p style="text-align:center;margin:12px 0 0"><a href="#" style="color:var(--ac)" onclick="kt='unlockR';render();return false">Passwort vergessen?</a></p>${out}</section>`;
+ if(kt==='unlockR')return h1+who+`<h2>Mit Wiederherstellungsschlüssel</h2><section class="card"><p class="mut" style="margin:0 0 10px">Gib den Schlüssel ein, den du beim Einrichten aufgeschrieben hast. Danach legst du ein neues Sicherungs-Passwort fest.</p><label>Wiederherstellungsschlüssel<input id="kt-rk" autocomplete="off" autocapitalize="characters" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" oninput="ktChk()"></label>${pwF('kt-p1','Neues Sicherungs-Passwort (mindestens 8 Zeichen)')}${pwF('kt-p2','Wiederholen')}<p class="hint" id="kt-ph"></p>${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Neues Passwort festlegen</button><button class="btn wide" style="margin:8px 0 0" onclick="kt='unlock';render()">Zurück</button></section>`;
+ if(kt==='rest')return vRest();
+ if(kt==='on')return vOn();
+ /* abgemeldet */
  const tab=`<div class="seg"><button class="${kt==='in'?'on':''}" onclick="ktTab('in')">Anmelden</button><button class="${kt==='neu'?'on':''}" onclick="ktTab('neu')">Konto anlegen</button></div>`;
  const mail=`<label>E-Mail<input id="kt-m" type="email" inputmode="email" autocomplete="off" placeholder="name@beispiel.de" oninput="ktChk()"></label><p class="hint" id="kt-mh"></p>`;
  let b;
- if(kt==='pw')b=`<h2>Passwort vergessen</h2><section class="card">${mail}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Link schicken</button><button class="btn wide" style="margin:8px 0 0" onclick="ktTab('in')">Zurück zum Anmelden</button></section>`;
- else if(kt==='neu')b=`${tab}<section class="card">${mail}${pwF('kt-p1','Passwort (mindestens 8 Zeichen)')}${pwF('kt-p2','Passwort wiederholen')}<p class="hint" id="kt-ph"></p><button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Konto anlegen</button></section>`;
- else b=`${tab}<section class="card">${mail}${pwF('kt-p1','Passwort')}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Anmelden</button><p style="text-align:center;margin:12px 0 0"><a href="#" style="color:var(--ac)" onclick="ktTab('pw');return false">Passwort vergessen?</a></p></section>`;
- return `<h1>Konto und Cloud</h1><p class="note">Diese Seite ist noch ohne Funktion. Sie zeigt nur, wie das Anmelden später aussieht. Es wird nichts gesendet oder gespeichert.</p>${b}<p class="mut">ATWork funktioniert auch ohne Konto, ganz ohne Internet. Das Konto ist später nur für die Sicherung online gedacht.</p>`;
+ if(kt==='pw')b=`<h2>Passwort vergessen</h2><section class="card">${mail}${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Link schicken</button><button class="btn wide" style="margin:8px 0 0" onclick="ktTab('in')">Zurück zum Anmelden</button></section>`;
+ else if(kt==='neu')b=`${tab}<section class="card">${mail}${pwF('kt-p1','Passwort (mindestens 8 Zeichen)')}${pwF('kt-p2','Passwort wiederholen')}<p class="hint" id="kt-ph"></p><label>Firmen-Code<input id="kt-c" autocomplete="off" placeholder="Den Code bekommst du von deinem Chef" oninput="ktChk()"></label>${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Konto anlegen</button></section>`;
+ else b=`${tab}<section class="card">${mail}${pwF('kt-p1','Passwort')}${clMsgP()}<button class="btn pri wide" id="kt-go" style="opacity:.45;margin:0" onclick="ktGo()">Anmelden</button><p style="text-align:center;margin:12px 0 0"><a href="#" style="color:var(--ac)" onclick="ktTab('pw');return false">Passwort vergessen?</a></p></section>`;
+ return h1+b+foot;
 }
-
+function vOn(){
+ if(clBk===null&&!clBkL&&navigator.onLine)clBkLoad();
+ const l=clBk&&clBk[0]?{d:clBk[0].d,f:clBk[0].f}:(CL.last?{d:new Date(CL.last.iso),f:CL.last.f}:null);
+ const fo=CL.fotos!==false,au=CL.auto!==false,v=clVor();
+ const used=clUsed!=null?`<p class="mut" style="margin:10px 0 0">Belegt: ${clUsed<104858?'weniger als 0,1':(clUsed/1048576).toFixed(1).replace('.',',')} MB von ${MAXMB} MB</p>`:'';
+ return `<h1>Konto und Cloud</h1><section class="card"><div class="li" style="border:0;padding:0"><span><b>Angemeldet</b><br><span class="mut">${esc(CL.mail||'')}</span></span><button class="btn" style="min-height:40px" onclick="clOut()">Abmelden</button></div></section>
+ <h2>Sicherung online</h2><section class="card"><p class="lbl" style="margin-top:0">Letzte Sicherung</p><p style="margin:2px 0 10px"><b>${l?clWhen(l.d):'noch keine'}</b>${l&&!l.f?'<br><span class="mut">ohne Fotos</span>':''}</p>
+ ${clProg>=0?`<div class="ub-bar"><i id="kb-bar" style="width:${Math.min(100,clProg)}%"></i></div><p class="mut" id="kb-t" style="margin:0 0 8px">Sichere … ${Math.min(100,clProg)} %</p>`:''}
+ <button class="btn pri wide" style="margin:0;${clProg>=0?'opacity:.45':''}" onclick="${clProg>=0?'':'clSichern()'}">Jetzt sichern</button>${used}</section>
+ <section class="card"><div class="sl"><span><b>Automatisch sichern</b><small>${au?'An: Beim Öffnen der App, höchstens einmal am Tag und nur mit Internet.':'Aus: Du sicherst selbst mit „Jetzt sichern“.'}</small></span>${clSw(au,'auto','Automatisch sichern')}</div>
+ <div class="sl"><span><b>Fotos mitsichern</b><small>${fo?'An: Die Sicherung ist größer und braucht länger.':'Aus: nur Zahlen und Texte, ohne Fotos.'}</small></span>${clSw(fo,'fotos','Fotos mitsichern')}</div></section>
+ <h2>Wiederherstellen</h2><section class="card"><p class="mut" style="margin-top:0">Zum Beispiel auf einem neuen Handy oder Tablet. Melde dich dort an und lade eine Sicherung.</p><button class="btn wide" style="margin:0" onclick="kt='rest';render()">Sicherung laden …</button></section>
+ ${v&&v.S?`<h2>Alter Stand</h2><section class="card"><p class="mut" style="margin-top:0">Vor dem Laden hat die App deine Daten auf diesem Gerät gesichert (Stand ${clWhen(new Date(v.t))}). Du kannst sie zurückholen.</p>${clVorAsk?`<div class="note"><b>Das ersetzt die Daten auf diesem Gerät</b> wieder durch den alten Stand.<div class="row" style="margin-top:10px"><button class="btn pri" onclick="clVorBack()">Ja, zurückholen</button><button class="btn" onclick="clVorAsk=false;render()">Abbrechen</button></div></div>`:`<button class="btn wide" style="margin:0" onclick="clVorAsk=true;render()">Alten Stand zurückholen</button>`}</section>`:''}
+ <p class="mut">ATWork funktioniert auch ohne Konto und ohne Internet. Das Konto ist nur für die Sicherung online.</p>`;
+}
+function vRest(){
+ if(clBk===null&&!clBkL)clBkLoad();
+ let body;
+ if(clBk===null)body='<section class="card"><p class="mut" style="margin:0">Lade die Liste …</p></section>';
+ else if(clBk===false)body=`<section class="card"><p style="margin-top:0">Die Liste konnte nicht geladen werden. Vielleicht ist kein Netz da.</p><button class="btn pri wide" style="margin:0" onclick="clBk=null;clBkL=false;render()">Noch einmal versuchen</button></section>`;
+ else if(!clBk.length)body='<section class="card"><p class="mut" style="margin:0">Es gibt noch keine Sicherung online.</p></section>';
+ else body=`<section class="card">${clBk.map(b=>`<div class="li"><span><b>${clWhen(b.d)}</b><br><span class="mut">${b.f?'mit Fotos':'ohne Fotos'}</span></span><button class="btn" onclick="clRest='${b.name}';render()">Laden</button></div>`).join('')}</section>`;
+ const sel=clBk&&clBk.find(b=>b.name===clRest);
+ return `<h1>Sicherung laden</h1>${body}${sel?`<div class="note"><b>Das ersetzt alle Daten auf diesem Gerät</b> durch die Sicherung vom ${clWhen(sel.d)}. Vorher legt die App automatisch eine Sicherung auf dem Gerät an, so geht nichts verloren. Du findest sie danach unter „Alter Stand“.<div class="row" style="margin-top:10px"><button class="btn pri" id="cl-go" onclick="clLoad()">Ja, ersetzen</button><button class="btn" onclick="clRest='';render()">Abbrechen</button></div></div>`:''}<button class="btn wide" onclick="kt='on';clRest='';render()">Zurück zur Sicherung</button>`;
+}
+/* Link aus der E-Mail „Passwort vergessen“ */
+(function(){try{
+ const h=location.hash;if(!h||h.length<3)return;
+ if(h.includes('type=recovery')&&h.includes('access_token=')){clRec=new URLSearchParams(h.slice(1)).get('access_token')||'';history.replaceState(null,'',location.pathname+location.search);if(clRec&&clOk()){T='konto';kt='neupw'}}
+ else if(h.includes('error_code=')){history.replaceState(null,'',location.pathname+location.search);if(clOk()){T='konto';kt='pw';clM={t:'Der Link ist abgelaufen. Fordere einen neuen an.'}}}
+}catch(e){}})();
 /* Von Google Maps teilen */
 let SH=null;
 function readShare(){
@@ -1496,7 +1770,7 @@ function tick(){
 }
 setInterval(tick,1000);
 load();applyTheme();readShare();newsStart();if(T==='heute'&&!SH&&S.start&&S.start!=='heute'&&['kunden','zettel'].includes(S.start))T=S.start;render();try{navigator.storage.persist()}catch(e){}
-checkNew();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});
+checkNew();clAuto();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();clAuto()}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
