@@ -1,9 +1,7 @@
 {
- "version": "1.16.0",
+ "version": "1.16.1",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile, Tipp darauf zeigt die Einzelheiten.",
-  "Der Monat hat Pfeile und oben steht die Summe.",
-  "Neuer Schalter Stundenzettel mit Wochen unter Mehr, Benutzer."
+  "Nach dem Laden eines Updates kommen die Neuigkeiten erst beim nächsten Öffnen der App."
  ]
 }

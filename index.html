@@ -300,7 +300,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.16.0';
+const APP_VERSION='1.16.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -571,6 +571,7 @@ async function applyUpd(){
  try{
   if('serviceWorker' in navigator){const rs=await navigator.serviceWorker.getRegistrations();await Promise.all(rs.map(r=>r.unregister()))}
   if(window.caches){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}
+  try{sessionStorage.setItem('atwork-nonews','1')}catch(e){}
   location.reload();
  }catch(e){b.innerHTML='<p class="mut" style="margin:0">Das Laden hat nicht geklappt. Schließe die App ganz und öffne sie mit Netz noch einmal.</p>'}
 }
@@ -1078,14 +1079,14 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Mehr, Benutzer) gliederst du die Liste nach Wochen']},
+ {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Mehr, Benutzer) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest']},
  {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein','Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung (vorher 7)']},
  {v:'1.14',t:['Mehr: Die Kacheln sind kleiner, drei in einer Reihe','Rollen: Bei „Neuer Mitarbeiter“ gibt es den Knopf „Rolle hinzufügen“. Dort legst du eigene Rollen an','Monatszettel: Die Zeilen sind höher, wie auf deinem Papier']},
 ];
 const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;
 const newsMark=()=>lss('atwork-newsseen',APP_VERSION);
-function newsStart(){if(!S.rate){newsMark();return}if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
+function newsStart(){if(!S.rate){newsMark();return}let sk=false;try{sk=sessionStorage.getItem('atwork-nonews')==='1';sessionStorage.removeItem('atwork-nonews')}catch(e){}if(sk)return;if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
 const verBox=(e,cl)=>`<div class="ver ${cl||''}"><b>${e.v?'Version '+e.v:'Bald'}</b><ul>${e.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
 function vNeu(){
  const sv=lsg('atwork-newsseen');
