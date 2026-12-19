@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.0.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1204,7 +1204,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'2.0',t:['Neu: Konto und Cloud. Mit E-Mail, Passwort und dem Firmen-Code legst du ein Konto an','Sicherung online: Deine Daten werden auf dem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kannst sie lesen. Fotos sichert die App auf Wunsch mit','Automatisch sichern: einmal am Tag beim Öffnen der App, wenn Internet da ist. Beides stellst du mit Schiebern ein','Auf einem neuen Handy oder Tablet meldest du dich an und lädst eine Sicherung','Schreibe den Wiederherstellungsschlüssel auf. Damit kommst du an deine Daten, wenn du das Sicherungs-Passwort vergisst']},
+ {v:'2.0',t:['Neu: Konto und Cloud. Mit E-Mail, Passwort und dem Firmen-Code legst du ein Konto an','Sicherung online: Deine Daten werden auf dem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kannst sie lesen. Fotos sichert die App auf Wunsch mit','Automatisch sichern: einmal am Tag beim Öffnen der App, wenn Internet da ist. Beides stellst du mit Schiebern ein','Auf einem neuen Handy oder Tablet meldest du dich an und lädst eine Sicherung','Schreibe den Wiederherstellungsschlüssel auf. Damit kommst du an deine Daten, wenn du das Sicherungs-Passwort vergisst','Konto und Cloud ist jetzt mit dem Server verbunden']},
  {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an','Zettel eines Auftrags: Bei „Adresse“ steht die Adresse des Kunden, nicht mehr der Name des Auftrags']},
  {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App','Zettel: Die Spalten sind gleich breit und es stehen nur die Leute drauf, die gearbeitet haben. Auf der Materialseite steht nur das Material, das verbaut wurde. Ohne Material gibt es keine Materialseite']},
 ];
@@ -1223,7 +1223,7 @@ function vNeu(){
  return `<h1>Neuigkeiten</h1><p class="mut" style="margin-top:0">Du hast Version ${APP_VERSION}.</p>${NEWS.map(e=>verBox(e)).join('')}${SOON.length?verBox({t:SOON},'y'):''}`;
 }
 /* Konto und Cloud: Anmelden, Verschlüsselung, Sicherung online */
-const SB={url:'',key:''};
+const SB={url:'https://iqyknwkxdzaincgillhw.supabase.co',key:'sb_publishable_mZ6OP29VJ4T_tuhI3ajiCA_km7UNFxD'};
 const CLK='atwork-konto',CLVOR='atwork-vor-laden',MAXMB=200,KEEP=7;
 let CL=(()=>{try{return JSON.parse(localStorage.getItem(CLK))||{}}catch(e){return {}}})();
 const clSave=()=>{try{localStorage.setItem(CLK,JSON.stringify(CL))}catch(e){}};
