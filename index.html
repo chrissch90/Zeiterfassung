@@ -242,6 +242,12 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 
 .dot{position:absolute;top:-1px;left:calc(50% + 6px);width:13px;height:13px;border-radius:50%;background:#ff3b30;border:2px solid #0b1522;box-shadow:0 0 8px rgba(255,59,48,.8)}
 .dot[hidden]{display:none}
+.ub-mo{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}.ub-mo .btn{width:52px;padding:0;font-size:1.3rem}.ub-mo b{font-size:1.1rem}
+.ub-bar{height:12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}.ub-bar i{display:block;height:100%;background:linear-gradient(90deg,#4aa8ff,#1f6fd1);box-shadow:0 0 10px rgba(60,160,255,.5)}
+.ub-kr{margin:10px 0 0}.ub-kr .r{display:flex;justify-content:space-between;gap:8px}.ub-kr .ub-bar{height:8px;margin:5px 0 0}.ub-kr .ub-bar i{background:#5db4ff}
+.ub-t3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.ub-t3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 4px;font-size:.85rem;color:var(--mut)}.ub-t3 b{display:block;font-size:1.6rem;color:#fff}
+.ub-t3 .w{background:#1f6fd1;border-color:#6bbcff;color:#dbeaff}.ub-t3 .u{background:#1f8a5c;border-color:#3ecf8e;color:#d9ffe9}.ub-t3 .k b{color:#ff9a3d}
+.ub-pos{color:#3ecf8e}.ub-eye{display:flex;align-items:center;gap:8px;margin-top:10px}.ub-eye svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tile{position:relative}
 .grid.g3{grid-template-columns:repeat(3,1fr);gap:8px}.grid.g3 .tile{min-height:88px;align-items:center;text-align:center;gap:6px;padding:10px 4px}.grid.g3 .tile small{display:none}.grid.g3 .tile b{font-size:.82rem}.grid.g3 .tile svg{width:30px;height:30px}
 .tile .dot{top:8px;left:auto;right:8px;border-color:#142234}
@@ -286,7 +292,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.14.0';
+const APP_VERSION='1.15.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -307,7 +313,7 @@ const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}}
 const openDay=()=>S.days.find(d=>!d.end);
-function go(t){if(nuFirst||t==='neu')newsMark();nuFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
+function go(t){if(nuFirst||t==='neu')newsMark();nuFirst=false;ubFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
  if(t==='upd'){const v=lsg('atwork-newver');if(v&&vgt(v,APP_VERSION)){lss('atwork-seenver',v);paintDot();chkUpd()}}}
 const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
@@ -351,6 +357,7 @@ function vHeute(){
  <label>Dein Name für den Stundenzettel<input id="i-n"></label>
  <button class="btn pri wide" onclick="setup()">Speichern</button></section>`;
  const d=openDay();let h='<h1>ATWork</h1>';
+ if(ueOk()&&lsg('atwork-ueseen')!=='1')h+=`<section class="card" style="border-color:#2b5079"><p style="margin:0 0 4px"><b>Neu: Die Übersicht ist jetzt da</b></p><p class="mut" style="margin:0 0 10px">Stunden, Überstunden und Kunden im Monat. Du siehst sie nach dem Start. Ausschalten geht unter Mehr, Benutzer.</p><div class="row"><button class="btn pri" onclick="ueSeen();go('uebs')">Ansehen</button><button class="btn" onclick="ueSeen();render()">Schließen</button></div></section>`;
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
  if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
  if(!d){
@@ -1005,6 +1012,7 @@ const ICON_CAL='<svg class="pi" viewBox="0 0 24 24"><rect x="4" y="5" width="16"
 const ICON_PEN='<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>',ICON_BIN='<svg viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/><path d="M10 11v6M14 11v6"/></svg>';
 let crE=-1,crD=-1;
 const NI={
+ ueb:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
  ben:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
  arb:'<path d="M14 6l4 4-9 9H5v-4z"/><path d="M12 8l4 4"/>',
  mit:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5S15.5 16 15.5 20"/><circle cx="17" cy="9" r="2.8"/><path d="M17 14c3 0 4.5 2 4.5 5"/>',
@@ -1020,13 +1028,46 @@ const NI={
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud','Anmelden, bald',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud','Anmelden, bald',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid g3">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
 
+/* Übersicht */
+let ubM='',ubShow=false,ubFirst=false;
+function ueOk(){const ds=S.days.map(d=>d.date).sort();if(!ds.length)return false;return (Date.now()-new Date(ds[0]+'T12:00:00'))/864e5>=30}
+const ueAuto=()=>ueOk()&&S.ueStart!==false&&lsg('atwork-ueseen')==='1';
+function ueSeen(){lss('atwork-ueseen','1')}
+function ubData(m){
+ const [Y,M]=m.split('-').map(Number),dim=new Date(Y,M,0).getDate(),ab=absList().filter(a=>a.date.startsWith(m));
+ let ist=0,eur=0,soll=0;const dd=new Set(),ku={};
+ S.days.filter(d=>d.date.startsWith(m)&&d.end).forEach(d=>{ist+=dh(d);eur+=dh(d)*(Number(d.rate)||0);dd.add(d.date);d.visits.forEach(v=>{if(v.to&&v.customer)ku[v.customer]=(ku[v.customer]||0)+mins(v.from,v.to)/60})});
+ for(let i=1;i<=dim;i++){const dt=m+'-'+pad(i),a=ab.find(x=>x.date===dt);if(a&&a.type!=='abbau')continue;soll+=sollFor(dt)}
+ const nx=new Date(Y,M,1),ue=ueStand(ymd(nx));
+ return {ist,eur,soll,ue,ta:dd.size,tu:ab.filter(a=>a.type==='urlaub').length,tk:ab.filter(a=>a.type==='krank').length,ku:Object.entries(ku).sort((a,b)=>b[1]-a[1]).slice(0,3)}}
+function ubOpen(){
+ let n=0;(S.ci?Object.values(S.ci):[]).forEach(c=>{n+=(c.todos||[]).filter(t=>!t.done).length;(c.obj||[]).forEach(o=>{n+=(o.todos||[]).filter(t=>!t.done).length;Object.values(o.wt||{}).forEach(w=>{n+=((w&&w.todos)||[]).filter(t=>!t.done).length})})});
+ const t0=ymd(new Date()),t1=tmrw(),srt=(a,b)=>(a.time||'').localeCompare(b.time||'');
+ const pl2=[...plans().filter(p=>p.date===t0).sort(srt).map(p=>['Heute',p]),...plans().filter(p=>p.date===t1).sort(srt).map(p=>['Morgen',p])].slice(0,4);
+ return {n,pl:pl2}}
+function ubMv(k){const p=ubM.split('-').map(Number),d=new Date(p[0],p[1]-1+k,1);ubM=d.getFullYear()+'-'+pad(d.getMonth()+1);render()}
+function vUebs(){
+ const cur=ymd(new Date()).slice(0,7);if(!ubM)ubM=cur;
+ const z=ubData(ubM),[Y,M]=ubM.split('-').map(Number),MN=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],o=ubOpen();
+ const fx=x=>nf.format(x),sg=x=>(x>0.0008?'+':x<-0.0008?'−':'')+fx(Math.abs(x))+' h';
+ const left=z.soll-z.ist,txt=ubM===cur?(left>0.0083?'noch '+fx(left)+' h bis zum Soll':'Soll erreicht'):(left>0.0083?'Soll nicht erreicht, '+fx(left)+' h fehlen':'Soll erreicht');
+ const mx=z.ku.length?z.ku[0][1]:1;
+ return `<h1>Übersicht</h1><div class="ub-mo"><button class="btn" aria-label="Voriger Monat" onclick="ubMv(-1)">‹</button><b>${MN[M-1]} ${Y}</b><button class="btn" aria-label="Nächster Monat" onclick="ubMv(1)" ${ubM>=cur?'disabled':''}>›</button></div>
+ <h2>Stunden im Monat</h2><section class="card"><p class="big">${fx(z.ist)} <small style="font-size:1rem;font-weight:500;color:var(--mut)">von ${fx(z.soll)} h</small></p><div class="ub-bar"><i style="width:${z.soll>0?Math.min(100,z.ist/z.soll*100):0}%"></i></div><p class="mut">${txt}</p></section>
+ <h2>Überstunden-Stand</h2><section class="card"><p class="big" style="${z.ue<-0.0008?'color:var(--bad)':'color:#3ecf8e'}">${sg(z.ue)}</p><p class="mut">Stand am Monatsende. Nur für dich.</p></section>
+ <h2>Tage</h2><section class="card"><div class="ub-t3"><div class="w"><b>${z.ta}</b>gearbeitet</div><div class="u"><b>${z.tu}</b>Urlaub</div><div class="k"><b>${z.tk}</b>krank</div></div></section>
+ <h2>Kunden mit den meisten Stunden</h2><section class="card">${z.ku.length?z.ku.map(k=>`<div class="ub-kr"><div class="r"><span>${esc(k[0])}</span><b>${fx(k[1])} h</b></div><div class="ub-bar"><i style="width:${k[1]/mx*100}%"></i></div></div>`).join(''):'<p class="mut" style="margin:0">Keine Besuche in diesem Monat.</p>'}</section>
+ <h2>Verdienst</h2><section class="card"><p class="big">${ubShow?eur(z.eur):'•••• €'}</p><p class="mut">Stunden mal Stundenlohn. Nur für dich.</p><button class="btn ub-eye" onclick="ubShow=!ubShow;render()">${ubShow?ICON_EYEO:ICON_EYE}<span>${ubShow?'Verbergen':'Anzeigen'}</span></button></section>
+ <h2>Offen</h2><section class="card"><p style="margin:0"><b>${o.n}</b> ${o.n===1?'Punkt':'Punkte'} im Merkzettel offen</p><p class="lbl" style="margin-top:8px">Nächste Termine</p>${o.pl.length?'<ul class="pl">'+o.pl.map(x=>`<li>${x[0]}${x[1].time?' '+x[1].time:''} · ${esc(planTxt(x[1]))}</li>`).join('')+'</ul>':'<p class="mut" style="margin:2px 0 0">Heute und morgen ist nichts geplant.</p>'}</section>
+ ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer']},
  {v:'1.14',t:['Mehr: Die Kacheln sind kleiner, drei in einer Reihe','Rollen: Bei „Neuer Mitarbeiter“ gibt es den Knopf „Rolle hinzufügen“. Dort legst du eigene Rollen an','Monatszettel: Die Zeilen sind höher, wie auf deinem Papier']},
  {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel','Kalender: Tippst du einen Tag an, siehst du die Kunden dieses Tages','Updates: Nach dem Prüfen steht nur „Kein Update“ oder die neue Versionsnummer']},
  {v:'1.12',t:['Heute-Seite aufgeräumt: kleine Uhr, Nachtragen und Abwesenheit neben „Arbeitstag starten“','Kalender: Urlaub grün, Krank orange. Erst ein Hinweis, dann der Tag','In der Liste der Abwesenheiten gibt es einen Farbstrich']},
@@ -1036,7 +1077,7 @@ const NEWS=[
 const SOON=['Übersicht mit Stunden und Überstunden','Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;
 const newsMark=()=>lss('atwork-newsseen',APP_VERSION);
-function newsStart(){if(!S.rate){newsMark();return}if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true}}
+function newsStart(){if(!S.rate){newsMark();return}if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
 const verBox=(e,cl)=>`<div class="ver ${cl||''}"><b>${e.v?'Version '+e.v:'Bald'}</b><ul>${e.t.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
 function vNeu(){
  const sv=lsg('atwork-newsseen');
@@ -1192,7 +1233,7 @@ function vBen(){
   <p class="res" id="wz-r${k}">${wzRes(r)}</p></div>`}).join('')}
  <div class="li" style="border:0;padding-bottom:0"><span><b>Pro Woche</b></span><b style="font-size:1.2rem" id="wz-sum">${wzSum()}</b></div>
  <label style="margin-top:10px">Überstunden-Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save()"></label></section>
- <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}`;
+ <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}${ueOk()?`<h2>Start</h2><section class="card"><div class="li" style="border:0;padding:0"><span><b>Übersicht beim Start zeigen</b><br><span class="mut">${S.ueStart!==false?'Nach dem Start kommt erst die Übersicht, dann die Heute-Seite.':'Aus. Die App startet gleich mit der Heute-Seite.'}</span></span><button type="button" class="sw ${S.ueStart!==false?'on':''}" aria-label="Übersicht beim Start zeigen" onclick="S.ueStart=S.ueStart===false;save();render()"><i></i></button></div></section>`:''}`;
 }
 /* Stundenzettel */
 function zDays(){return S.days.filter(d=>d.date.startsWith(zm)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}
@@ -1284,10 +1325,10 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto,rollen:vRollen}[T];
- $('#app').innerHTML=(SUB.includes(T)&&!(T==='neu'&&nuFirst)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
- const nt=(T==='neu'&&nuFirst)?'heute':SUB.includes(T)||T==='rollen'?'mehr':T;
+ const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto,rollen:vRollen,uebs:vUebs}[T];
+ $('#app').innerHTML=(SUB.includes(T)&&!(T==='neu'&&nuFirst)&&!(T==='uebs'&&ubFirst)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
+ const nt=(T==='neu'&&nuFirst)||(T==='uebs'&&ubFirst)?'heute':SUB.includes(T)||T==='rollen'?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
  if(ve){loadPh('ph',ve.photos,true);showTd()}
  if(pl&&!ve)showTd();

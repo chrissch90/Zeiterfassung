@@ -1,9 +1,9 @@
 {
- "version": "1.14.0",
+ "version": "1.15.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Mehr: Die Kacheln sind kleiner, drei in einer Reihe.",
-  "Mitarbeiter: Neuer Knopf Rolle hinzufügen. Dort legst du eigene Rollen an.",
-  "Monatszettel: Die Zeilen sind höher, wie auf deinem Papier."
+  "Neue Seite Übersicht: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat.",
+  "Sie erscheint, wenn du die App einen Monat nutzt. Beim ersten Mal kommt ein Hinweis.",
+  "Ausschalten kannst du sie unter Mehr, Benutzer."
  ]
 }
