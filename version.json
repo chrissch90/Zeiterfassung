@@ -1,9 +1,8 @@
 {
- "version": "1.15.0",
+ "version": "1.15.1",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Neue Seite Übersicht: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat.",
-  "Sie erscheint, wenn du die App einen Monat nutzt. Beim ersten Mal kommt ein Hinweis.",
-  "Ausschalten kannst du sie unter Mehr, Benutzer."
+  "Übersicht: Neue Karte Resturlaub.",
+  "Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein."
  ]
 }

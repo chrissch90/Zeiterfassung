@@ -292,7 +292,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.15.0';
+const APP_VERSION='1.15.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1057,24 +1057,24 @@ function vUebs(){
  const fx=x=>nf.format(x),sg=x=>(x>0.0008?'+':x<-0.0008?'−':'')+fx(Math.abs(x))+' h';
  const left=z.soll-z.ist,txt=ubM===cur?(left>0.0083?'noch '+fx(left)+' h bis zum Soll':'Soll erreicht'):(left>0.0083?'Soll nicht erreicht, '+fx(left)+' h fehlen':'Soll erreicht');
  const mx=z.ku.length?z.ku[0][1]:1;
+ const U=Number(S.urlaub)||0,gen=absList().filter(a=>a.type==='urlaub'&&a.date.startsWith(String(Y))).length,rest=U-gen;
+ const urlC=U?`<h2>Resturlaub</h2><section class="card"><p class="big"${rest<0?' style="color:var(--bad)"':''}>${rest>=0?rest+' <small style="font-size:1rem;font-weight:500;color:var(--mut)">von '+U+' Tagen übrig</small>':(-rest)+' Tage zu viel'}</p><div class="ub-bar"><i style="width:${Math.min(100,gen/U*100)}%"></i></div><p class="mut">${gen} Urlaubstage in ${Y} genommen</p></section>`:'';
  return `<h1>Übersicht</h1><div class="ub-mo"><button class="btn" aria-label="Voriger Monat" onclick="ubMv(-1)">‹</button><b>${MN[M-1]} ${Y}</b><button class="btn" aria-label="Nächster Monat" onclick="ubMv(1)" ${ubM>=cur?'disabled':''}>›</button></div>
  <h2>Stunden im Monat</h2><section class="card"><p class="big">${fx(z.ist)} <small style="font-size:1rem;font-weight:500;color:var(--mut)">von ${fx(z.soll)} h</small></p><div class="ub-bar"><i style="width:${z.soll>0?Math.min(100,z.ist/z.soll*100):0}%"></i></div><p class="mut">${txt}</p></section>
  <h2>Überstunden-Stand</h2><section class="card"><p class="big" style="${z.ue<-0.0008?'color:var(--bad)':'color:#3ecf8e'}">${sg(z.ue)}</p><p class="mut">Stand am Monatsende. Nur für dich.</p></section>
  <h2>Tage</h2><section class="card"><div class="ub-t3"><div class="w"><b>${z.ta}</b>gearbeitet</div><div class="u"><b>${z.tu}</b>Urlaub</div><div class="k"><b>${z.tk}</b>krank</div></div></section>
  <h2>Kunden mit den meisten Stunden</h2><section class="card">${z.ku.length?z.ku.map(k=>`<div class="ub-kr"><div class="r"><span>${esc(k[0])}</span><b>${fx(k[1])} h</b></div><div class="ub-bar"><i style="width:${k[1]/mx*100}%"></i></div></div>`).join(''):'<p class="mut" style="margin:0">Keine Besuche in diesem Monat.</p>'}</section>
  <h2>Verdienst</h2><section class="card"><p class="big">${ubShow?eur(z.eur):'•••• €'}</p><p class="mut">Stunden mal Stundenlohn. Nur für dich.</p><button class="btn ub-eye" onclick="ubShow=!ubShow;render()">${ubShow?ICON_EYEO:ICON_EYE}<span>${ubShow?'Verbergen':'Anzeigen'}</span></button></section>
+ ${urlC}
  <h2>Offen</h2><section class="card"><p style="margin:0"><b>${o.n}</b> ${o.n===1?'Punkt':'Punkte'} im Merkzettel offen</p><p class="lbl" style="margin-top:8px">Nächste Termine</p>${o.pl.length?'<ul class="pl">'+o.pl.map(x=>`<li>${x[0]}${x[1].time?' '+x[1].time:''} · ${esc(planTxt(x[1]))}</li>`).join('')+'</ul>':'<p class="mut" style="margin:2px 0 0">Heute und morgen ist nichts geplant.</p>'}</section>
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer']},
+ {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein']},
  {v:'1.14',t:['Mehr: Die Kacheln sind kleiner, drei in einer Reihe','Rollen: Bei „Neuer Mitarbeiter“ gibt es den Knopf „Rolle hinzufügen“. Dort legst du eigene Rollen an','Monatszettel: Die Zeilen sind höher, wie auf deinem Papier']},
  {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel','Kalender: Tippst du einen Tag an, siehst du die Kunden dieses Tages','Updates: Nach dem Prüfen steht nur „Kein Update“ oder die neue Versionsnummer']},
- {v:'1.12',t:['Heute-Seite aufgeräumt: kleine Uhr, Nachtragen und Abwesenheit neben „Arbeitstag starten“','Kalender: Urlaub grün, Krank orange. Erst ein Hinweis, dann der Tag','In der Liste der Abwesenheiten gibt es einen Farbstrich']},
- {v:'1.11',t:['Schalter „Industrie“: ohne Haus und Wohnung']},
- {v:'1.10',t:['Adresse in Google Maps suchen und in ATWork teilen','Löschen, Bearbeiten und Zettel als kleines Bild','Route und Anrufen mit Bild']}
 ];
-const SOON=['Übersicht mit Stunden und Überstunden','Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
+const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;
 const newsMark=()=>lss('atwork-newsseen',APP_VERSION);
 function newsStart(){if(!S.rate){newsMark();return}if(T==='heute'&&lsg('atwork-newsseen')!==APP_VERSION){T='neu';nuFirst=true;return}if(T==='heute'&&ueAuto()){T='uebs';ubFirst=true}}
@@ -1233,6 +1233,7 @@ function vBen(){
   <p class="res" id="wz-r${k}">${wzRes(r)}</p></div>`}).join('')}
  <div class="li" style="border:0;padding-bottom:0"><span><b>Pro Woche</b></span><b style="font-size:1.2rem" id="wz-sum">${wzSum()}</b></div>
  <label style="margin-top:10px">Überstunden-Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save()"></label></section>
+ <h2>Urlaub</h2><section class="card"><label>Urlaubstage pro Jahr<input inputmode="numeric" value="${S.urlaub||''}" placeholder="z. B. 30" onchange="S.urlaub=Math.max(0,Math.round(pn(this.value)))||0;save();render()"></label><p class="mut" style="margin:0">Damit rechnet die Übersicht den Resturlaub. Gezählt wird pro Kalenderjahr. Wochenenden zählen nicht.</p></section>
  <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}${ueOk()?`<h2>Start</h2><section class="card"><div class="li" style="border:0;padding:0"><span><b>Übersicht beim Start zeigen</b><br><span class="mut">${S.ueStart!==false?'Nach dem Start kommt erst die Übersicht, dann die Heute-Seite.':'Aus. Die App startet gleich mit der Heute-Seite.'}</span></span><button type="button" class="sw ${S.ueStart!==false?'on':''}" aria-label="Übersicht beim Start zeigen" onclick="S.ueStart=S.ueStart===false;save();render()"><i></i></button></div></section>`:''}`;
 }
 /* Stundenzettel */
