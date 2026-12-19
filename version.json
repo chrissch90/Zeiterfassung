@@ -1,7 +1,9 @@
 {
- "version": "1.16.2",
+ "version": "1.17.0",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Updates: Es steht dabei, ob es ein Generalupdate, ein Funktionsupdate oder Bugfixes sind."
+  "Neue Seite Einstellungen (Zahnrad oben rechts).",
+  "Helles Design, auch passend zum Handy.",
+  "Sicherungs-Warnung und Startseite einstellbar."
  ]
 }

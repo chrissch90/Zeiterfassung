@@ -6,6 +6,7 @@
 <meta name="description" content="Zeiterfassung für Elektriker-Arbeiten">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0B1320">
+<script>try{var _t=localStorage.getItem("atwork-theme");if(_t==="hell"||(_t==="auto"&&matchMedia("(prefers-color-scheme: light)").matches))document.documentElement.className="hell"}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -267,6 +268,40 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .idx{position:fixed;right:3px;top:150px;bottom:104px;width:22px;z-index:5;display:flex;flex-direction:column;justify-content:space-between;align-items:center}
 .idx .il{flex:1;display:flex;align-items:center;justify-content:center;width:22px;padding:0;margin:0;font:inherit;font-size:10px;font-weight:800;line-height:1;color:#3b5878;background:none;border:0;min-height:0}
 .idx button.il{color:#5db4ff;font-size:11.5px;cursor:pointer}
+
+.sl{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}.sl>span{flex:1}.sl small{display:block;color:var(--mut)}.sl+.sl{border-top:1px solid var(--line)}
+.abbtn.gear{top:10px;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;right:66px}.abbtn.gear.info{right:14px}.abbtn.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sw[disabled]{opacity:.55;cursor:default}
+/* Helles Design */
+html.hell{--bg:#eef3f8;--sf:#ffffff;--ink:#14202E;--mut:#5b6b7c;--line:#cbd8e6;--ac:#1f6fd1;--bad:#c62828;color-scheme:light}
+html.hell body{background:linear-gradient(#f7fafd,#e6eef6) fixed #eef3f8}
+html.hell .card,html.hell .item,html.hell .tile,html.hell .ver,html.hell .zd,html.hell .wr2,html.hell .mg,html.hell .msb{background:#fff;box-shadow:0 1px 6px rgba(30,60,100,.08)}
+html.hell .msb{border-top-color:#cbd8e6}html.hell .grab{background:#cbd8e6}
+html.hell .run{border-color:#1f6fd1;box-shadow:0 0 14px rgba(31,111,209,.2)}
+html.hell .big,html.hell .zsum .g,html.hell .ub-t3 b{color:#14202E;text-shadow:none}
+html.hell .ub-t3 .w b,html.hell .ub-t3 .u b{color:#fff}
+html.hell .btn{background:#fff;border-color:#b6c7da;color:#14202E}
+html.hell .btn.pri{background:linear-gradient(180deg,#4aa8ff,#1f6fd1);color:#fff;border-color:#1f6fd1;box-shadow:0 2px 10px rgba(31,111,209,.3)}
+html.hell .seg button.on,html.hell .chip.on,html.hell .dc.on,html.hell .cd.w{box-shadow:0 1px 6px rgba(31,111,209,.35);border-color:#1f6fd1}
+html.hell .fb.on{background:#dcebfb;border-color:#1f6fd1;color:#14202E}
+html.hell nav{background:#fff;border-top-color:#cbd8e6}html.hell nav .ni{color:#6b7c8f}html.hell nav .ni.on{color:#1f6fd1}html.hell nav .fab{color:#14202E}html.hell nav .fb{border-color:#fff;box-shadow:0 2px 14px rgba(31,111,209,.5)}
+html.hell .dot{border-color:#fff;box-shadow:none}html.hell .tile .dot{border-color:#fff}
+html.hell .tile svg{stroke:#1f6fd1;filter:none}
+html.hell .abbtn{background:#fff;border-color:#b6c7da;color:#1f6fd1}
+html.hell .note,html.hell .rol,html.hell .ub-eye,html.hell .mi .pl{background:#eaf3fd;border-color:#b6c7da;color:#14202E}
+html.hell .pc .badge{background:#fff4cc;color:#7a5c00}
+html.hell .sw{background:#dfe8f2;border-color:#b6c7da}html.hell .sw i{background:#8da0b5}html.hell .sw.on{background:#1f6fd1;border-color:#1f6fd1}html.hell .sw.on i{background:#fff}
+html.hell .cd.we{color:#7b8a9a}html.hell .cd.k:not(.w){color:#d9710f}html.hell .cd.h:not(.w){color:#d93a30}html.hell .cd.p::after{box-shadow:0 0 0 1.5px #fff;background:#e0a800}
+html.hell .cd.s,html.hell .cd:focus-visible{outline-color:#14202E}
+html.hell .zkw b,html.hell .zch{color:#14202E}html.hell .zch.u{color:#fff}html.hell .zch.k{color:#d9710f}html.hell .zch.f{color:#d93a30}html.hell .zch.a{color:#a37b00}
+html.hell .zd.k .a span:last-child{color:#d9710f}html.hell .zd.f .a span:last-child{color:#d93a30}
+html.hell .zd .c .go,html.hell .ub-pos{color:#1f6fd1}html.hell .ub-pos{color:#1b9a62}
+html.hell .ub-bar{background:#e3ecf6}html.hell .ub-kr .ub-bar i{background:#1f6fd1}
+html.hell .clk{filter:none}html.hell .clk circle:nth-of-type(1){fill:#fff;stroke:#b6c7da}html.hell .clk circle:nth-of-type(2){stroke:#e3ecf6}
+html.hell .clk line[stroke="#9fc4ee"]{stroke:#5b6b7c}html.hell .clk line[stroke="#2f5280"]{stroke:#b9c8d9}html.hell .clk #ck-h{stroke:#14202E}html.hell .clk #ck-m{stroke:#3b5878}
+html.hell #zpv .zbar{background:#fff}
+html.hell .ab-feiertag b,html.hell .ab-krank b{filter:none}
+html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 </style>
 </head>
 <body>
@@ -282,7 +317,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <button class="ni" data-t="zettel" onclick="go('zettel')"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg>Stunden&shy;zettel</button>
 <button class="ni" data-t="mehr" onclick="go('mehr')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mehr<i class="dot" id="dmehr" hidden></i></button>
 </nav>
-<button class="abbtn noprint" onclick="openAb()">Über ATWork</button>
+<button class="abbtn gear noprint" aria-label="Einstellungen" onclick="go('set')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button class="abbtn gear info noprint" aria-label="Über ATWork" onclick="openAb()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.8" r=".6"/></svg></button>
 <div id="ab" role="dialog" aria-label="Über ATWork"><div class="pg"><div class="x"><button onclick="closeAb()">Schließen</button></div>
 <div class="hero"><div class="gl"></div><img src="logo-start.png" alt="ATWork"><div class="s">Zeiterfassung für das Handwerk</div></div>
 <div class="ph"><div class="nt"></div><div class="h">ATWork</div>
@@ -300,7 +335,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.16.2';
+const APP_VERSION='1.17.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -327,7 +362,8 @@ const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
 function dotUpd(){const v=lsg('atwork-newver');return !!v&&vgt(v,APP_VERSION)&&lsg('atwork-seenver')!==v}
 function bkDays(){return S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null}
-function dotSich(){if(!S.days.length)return false;const n=bkDays();return n===null||n>=3}
+const warnT=()=>S.sichTage===undefined?3:S.sichTage;
+function dotSich(){if(!S.days.length||!warnT())return false;const n=bkDays();return n===null||n>=warnT()}
 function tmrw(){const d=new Date();d.setDate(d.getDate()+1);return ymd(d)}
 function dotHeute(){return T!=='heute'&&plans().some(p=>p.date===tmrw())&&lsg('atwork-planseen')!==ymd(new Date())}
 function paintDot(){const e=$('#dmehr');if(e)e.hidden=!(dotUpd()||dotSich());const h=$('#dheute');if(h)h.hidden=!dotHeute()}
@@ -365,9 +401,9 @@ function vHeute(){
  <label>Dein Name für den Stundenzettel<input id="i-n"></label>
  <button class="btn pri wide" onclick="setup()">Speichern</button></section>`;
  const d=openDay();let h='<h1>ATWork</h1>';
- if(ueOk()&&lsg('atwork-ueseen')!=='1')h+=`<section class="card" style="border-color:#2b5079"><p style="margin:0 0 4px"><b>Neu: Die Übersicht ist jetzt da</b></p><p class="mut" style="margin:0 0 10px">Stunden, Überstunden und Kunden im Monat. Du siehst sie nach dem Start. Ausschalten geht unter Mehr, Benutzer.</p><div class="row"><button class="btn pri" onclick="ueSeen();go('uebs')">Ansehen</button><button class="btn" onclick="ueSeen();render()">Schließen</button></div></section>`;
+ if(ueOk()&&lsg('atwork-ueseen')!=='1')h+=`<section class="card" style="border-color:#2b5079"><p style="margin:0 0 4px"><b>Neu: Die Übersicht ist jetzt da</b></p><p class="mut" style="margin:0 0 10px">Stunden, Überstunden und Kunden im Monat. Du siehst sie nach dem Start. Ausschalten geht unter Einstellungen (Zahnrad oben).</p><div class="row"><button class="btn pri" onclick="ueSeen();go('uebs')">Ansehen</button><button class="btn" onclick="ueSeen();render()">Schließen</button></div></section>`;
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
- if(S.days.length&&(lb===null||lb>=3))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
+ if(S.days.length&&warnT()&&(lb===null||lb>=warnT()))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
  if(!d){
   h+=`<section class="card"><div class="cmp">${clockSvg()}<div><p class="lbl">Es läuft kein Arbeitstag</p><p class="big" id="nw">–</p></div></div><label style="margin:12px 0 0">Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><div class="row3"><button class="btn sd" onclick="newDay()">${ICON_CAL}<span>Nachtragen</span></button><button class="btn pri xl" onclick="startDay()">Arbeitstag starten</button><button class="btn sd" onclick="ab=true;render()">${ICON_ABS}<span>Abwesenheit</span></button></div></section>
   `;
@@ -1043,10 +1079,37 @@ function vMehr(){
  return `<h1>Mehr</h1><div class="grid g3">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
 
+
+/* Einstellungen und Design */
+const mqL=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+const themeHell=()=>S.autoTh?!!(mqL&&mqL.matches):!!S.hell;
+function applyTheme(){const h=themeHell();document.documentElement.classList.toggle('hell',h);lss('atwork-theme',S.autoTh?'auto':S.hell?'hell':'');const m=document.querySelector('meta[name=theme-color]');if(m)m.content=h?'#eef3f8':'#0B1320'}
+if(mqL&&mqL.addEventListener)mqL.addEventListener('change',()=>{if(S.autoTh){applyTheme();if(T==='set')render()}});
+function stSw(k,id){return `<button type="button" class="sw ${k?'on':''}" id="${id}" aria-label="${id}" onclick="stTog('${id}')"><i></i></button>`}
+function stTog(id){
+ if(id==='hell'){if(S.autoTh)return;S.hell=!S.hell}
+ else if(id==='auto'){S.autoTh=!S.autoTh;if(S.autoTh)S.hell=!!(mqL&&mqL.matches)}
+ else if(id==='wo')S.zwoche=!S.zwoche;
+ else if(id==='ue')S.ueStart=S.ueStart===false;
+ save();applyTheme();render()}
+function stWarn(n){S.sichTage=n;save();render()}
+function stStart(v){S.start=v;save();render()}
+function vSet(){
+ const h=themeHell(),au=!!S.autoTh,st=S.start||'heute',w=warnT();
+ const hs=au?`Das Handy ist gerade ${h?'hell':'dunkel'} eingestellt, die App folgt.`:(S.hell?'An: heller Hintergrund.':'Aus: dunkler Hintergrund, wie bisher.');
+ return `<h1>Einstellungen</h1>
+ <h2>Design</h2><section class="card"><div class="sl"><span><b>Helles Design</b><small>${hs}</small></span><button type="button" class="sw ${h?'on':''}" id="hell" aria-label="Helles Design" ${au?'disabled':''} onclick="stTog('hell')"><i></i></button></div>
+ <div class="sl"><span><b>Wie das Handy</b><small>Die App folgt der Einstellung deines Handys.</small></span>${stSw(au,'auto')}</div></section>
+ <h2>Anzeige</h2><section class="card"><div class="sl"><span><b>Stundenzettel mit Wochen</b><small>${S.zwoche?'Die Liste ist nach Kalenderwochen mit Wochensumme gegliedert.':'Aus. Die Liste läuft ohne Wochen durch.'}</small></span>${stSw(S.zwoche,'wo')}</div>
+ ${ueOk()?`<div class="sl"><span><b>Übersicht beim Start zeigen</b><small>${st!=='heute'?'Gilt nur, wenn die App mit Heute startet.':S.ueStart!==false?'Nach dem Start kommt erst die Übersicht.':'Aus. Die App startet gleich mit der Heute-Seite.'}</small></span>${stSw(S.ueStart!==false,'ue')}</div>`:''}</section>
+ <h2>Verhalten</h2><section class="card"><p class="lbl" style="margin-top:0">Sicherungs-Warnung nach</p><div class="seg">${[[3,'3 Tagen'],[7,'7 Tagen'],[14,'14 Tagen'],[0,'Aus']].map(x=>`<button type="button" class="${w===x[0]?'on':''}" onclick="stWarn(${x[0]})">${x[1]}</button>`).join('')}</div>
+ <label style="margin-top:14px">Die App startet mit<select onchange="stStart(this.value)">${[['heute','Heute'],['kunden','Kunden'],['zettel','Stundenzettel']].map(x=>`<option value="${x[0]}" ${st===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label></section>
+ <h2>Mehr</h2><section class="card"><button type="button" class="sl" style="width:100%;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer" onclick="go('ben')"><span><b>Benutzer</b><small>Name, Lohn, Arbeitszeit, Urlaub, Mitarbeiter</small></span><span style="flex:0;color:var(--ac);font-size:1.4rem">›</span></button></section>`}
+
 /* Übersicht */
 let ubM='',ubShow=false,ubFirst=false;
 function ueOk(){const ds=S.days.map(d=>d.date).sort();if(!ds.length)return false;return (Date.now()-new Date(ds[0]+'T12:00:00'))/864e5>=30}
-const ueAuto=()=>ueOk()&&S.ueStart!==false&&lsg('atwork-ueseen')==='1';
+const ueAuto=()=>ueOk()&&S.ueStart!==false&&(S.start||'heute')==='heute'&&lsg('atwork-ueseen')==='1';
 function ueSeen(){lss('atwork-ueseen','1')}
 function ubData(m){
  const [Y,M]=m.split('-').map(Number),dim=new Date(Y,M,0).getDate(),ab=absList().filter(a=>a.date.startsWith(m));
@@ -1080,9 +1143,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Mehr, Benutzer) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest','Updates: Es steht dabei, ob es ein Generalupdate, Funktionsupdate oder Bugfixes sind']},
- {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein','Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung (vorher 7)']},
- {v:'1.14',t:['Mehr: Die Kacheln sind kleiner, drei in einer Reihe','Rollen: Bei „Neuer Mitarbeiter“ gibt es den Knopf „Rolle hinzufügen“. Dort legst du eigene Rollen an','Monatszettel: Die Zeilen sind höher, wie auf deinem Papier']},
+ {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
+ {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Einstellungen, Zahnrad oben) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest','Updates: Es steht dabei, ob es ein Generalupdate, Funktionsupdate oder Bugfixes sind']},
+ {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Einstellungen (Zahnrad oben)','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein','Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung (vorher 7)']},
 ];
 const SOON=['Anmelden und Sicherung online, verschlüsselt: nur du kannst sie lesen'];
 let nuFirst=false;
@@ -1244,8 +1307,7 @@ function vBen(){
  <div class="li" style="border:0;padding-bottom:0"><span><b>Pro Woche</b></span><b style="font-size:1.2rem" id="wz-sum">${wzSum()}</b></div>
  <label style="margin-top:10px">Überstunden-Stand vor der App (Stunden, Minus mit Vorzeichen)<input inputmode="decimal" value="${String(S.saldo0||0).replace('.',',')}" onchange="S.saldo0=pn(this.value);save()"></label></section>
  <h2>Urlaub</h2><section class="card"><label>Urlaubstage pro Jahr<input inputmode="numeric" value="${S.urlaub||''}" placeholder="z. B. 30" onchange="S.urlaub=Math.max(0,Math.round(pn(this.value)))||0;save();render()"></label><p class="mut" style="margin:0">Damit rechnet die Übersicht den Resturlaub. Gezählt wird pro Kalenderjahr. Wochenenden zählen nicht.</p></section>
- <h2>Anzeige</h2><section class="card"><div class="li" style="border:0;padding:0"><span><b>Stundenzettel mit Wochen</b><br><span class="mut">${S.zwoche?'Die Liste ist nach Kalenderwochen mit Wochensumme gegliedert.':'Aus. Die Liste läuft ohne Wochen durch.'}</span></span><button type="button" class="sw ${S.zwoche?'on':''}" aria-label="Stundenzettel mit Wochen" onclick="S.zwoche=!S.zwoche;save();render()"><i></i></button></div></section>
- <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}${ueOk()?`<h2>Start</h2><section class="card"><div class="li" style="border:0;padding:0"><span><b>Übersicht beim Start zeigen</b><br><span class="mut">${S.ueStart!==false?'Nach dem Start kommt erst die Übersicht, dann die Heute-Seite.':'Aus. Die App startet gleich mit der Heute-Seite.'}</span></span><button type="button" class="sw ${S.ueStart!==false?'on':''}" aria-label="Übersicht beim Start zeigen" onclick="S.ueStart=S.ueStart===false;save();render()"><i></i></button></div></section>`:''}`;
+ <h2>Mitarbeiter im Betrieb</h2>${crewBlock()}`;
 }
 /* Stundenzettel */
 function zDays(){return S.days.filter(d=>d.date.startsWith(zm)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start))}
@@ -1348,8 +1410,8 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto,rollen:vRollen,uebs:vUebs}[T];
+ const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto,rollen:vRollen,uebs:vUebs,set:vSet}[T];
  $('#app').innerHTML=(SUB.includes(T)&&!(T==='neu'&&nuFirst)&&!(T==='uebs'&&ubFirst)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
  const nt=(T==='neu'&&nuFirst)||(T==='uebs'&&ubFirst)?'heute':SUB.includes(T)||T==='rollen'?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
@@ -1373,7 +1435,7 @@ function tick(){
  if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
 }
 setInterval(tick,1000);
-load();readShare();newsStart();render();try{navigator.storage.persist()}catch(e){}
+load();applyTheme();readShare();newsStart();if(T==='heute'&&!SH&&S.start&&S.start!=='heute'&&['kunden','zettel'].includes(S.start))T=S.start;render();try{navigator.storage.persist()}catch(e){}
 checkNew();document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNew()});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
