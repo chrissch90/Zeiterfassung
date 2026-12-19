@@ -335,7 +335,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.18.0';
+const APP_VERSION='1.18.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1051,7 +1051,32 @@ function openAb(){
 }
 function hideAb(){clearInterval(abT);if(abIO)abIO.disconnect();$('#ab').style.display='none'}
 function closeAb(){if(history.state&&history.state.ab){history.back()}else hideAb()}
-window.addEventListener('popstate',()=>{if($('#ab').style.display==='block')hideAb()});
+/* Zurück-Taste des Handys */
+let gOn=false;
+function gArm(){if(gOn)return;try{history.pushState({g:1},'');gOn=true}catch(e){}}
+['pointerdown','keydown','touchstart'].forEach(e=>addEventListener(e,gArm,{passive:true}));
+const SUBP=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set'];
+function backStep(){
+ const z=$('#zpv');if(z&&z.style.display==='block'){zClose();return true}
+ const o=$('#ov');if(o&&o.style.display==='flex'){o.style.display='none';return true}
+ if($('#msh')){msClose();return true}
+ if((T==='neu'&&nuFirst)||(T==='uebs'&&ubFirst)){go('heute');return true}
+ if(ve){leaveVisit();return true}
+ if(de){de=null;render();return true}
+ if(pl){pl=null;render();return true}
+ if(ab){abBack();return true}
+ if(T==='heute'&&dv){backCal();return true}
+ if(T==='kunden'){if(kw){closeWo();return true}if(ko){closeOb();return true}if(kdE){kdE=false;kd='';render();return true}if(kd){closeKd();return true}go('heute');return true}
+ if(T==='teilen'){shNo();return true}
+ if(T==='rollen'){go(rlBack);return true}
+ if(SUBP.includes(T)){go('mehr');return true}
+ if(T!=='heute'){go('heute');return true}
+ return false}
+window.addEventListener('popstate',()=>{
+ if($('#ab').style.display==='block'){hideAb();return}
+ if(history.state&&history.state.g)return;
+ gOn=false;
+ if(backStep())gArm();else history.back()});
 /* Einstellungen */
 function vEinst(){
  return `<h1>Optionen</h1><section class="card">
@@ -1168,7 +1193,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr']},
+ {v:'1.18',t:['Industrie-Kunden haben jetzt Aufträge. Jeder Auftrag hat einen eigenen Zettel mit den Terminen, Stunden und dem Material dieses Auftrags','Beim Termin wählst du den Auftrag. Einen beendeten Auftrag blendest du aus','Neue Kachel „Einstellungen“ unter Mehr','Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück. Nur auf der Heute-Seite schließt sie die App']},
  {v:'1.17',t:['Neu: Einstellungen. Tippe oben rechts auf das Zahnrad','Helles Design: ein Schalter. Mit „Wie das Handy“ folgt die App deinem Handy','Sicherungs-Warnung nach 3, 7 oder 14 Tagen oder aus. Du wählst auch, womit die App startet','Die Schalter „Stundenzettel mit Wochen“ und „Übersicht beim Start“ sind jetzt in den Einstellungen','Oben rechts öffnet das „i“ die Seite „Über ATWork“']},
  {v:'1.16',t:['Stundenzettel aufgeräumt: Jeder Tag ist eine Zeile. Tipp darauf zeigt alle Einzelheiten','Der Monat hat Pfeile und oben steht die Summe','Mit dem Schalter „Stundenzettel mit Wochen“ (Einstellungen, Zahnrad oben) gliederst du die Liste nach Wochen','Die Neuigkeiten kommen nach einem Update erst, wenn du die App das nächste Mal öffnest','Updates: Es steht dabei, ob es ein Generalupdate, Funktionsupdate oder Bugfixes sind']},
 ];

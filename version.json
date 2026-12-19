@@ -1,8 +1,8 @@
 {
- "version": "1.18.0",
+ "version": "1.18.1",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Industrie-Kunden haben jetzt Aufträge, jeder mit eigenem Zettel.",
-  "Neue Kachel Einstellungen unter Mehr."
+  "Die Zurück-Taste des Handys geht jetzt eine Seite in der App zurück.",
+  "Nur auf der Heute-Seite schließt sie die App."
  ]
 }
