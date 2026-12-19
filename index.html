@@ -292,7 +292,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='1.15.1';
+const APP_VERSION='1.15.2';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -319,7 +319,7 @@ const lsg=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
 const lss=(k,v)=>{try{if(v)localStorage.setItem(k,v);else localStorage.removeItem(k)}catch(e){}};
 function dotUpd(){const v=lsg('atwork-newver');return !!v&&vgt(v,APP_VERSION)&&lsg('atwork-seenver')!==v}
 function bkDays(){return S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null}
-function dotSich(){if(!S.days.length)return false;const n=bkDays();return n===null||n>=7}
+function dotSich(){if(!S.days.length)return false;const n=bkDays();return n===null||n>=3}
 function tmrw(){const d=new Date();d.setDate(d.getDate()+1);return ymd(d)}
 function dotHeute(){return T!=='heute'&&plans().some(p=>p.date===tmrw())&&lsg('atwork-planseen')!==ymd(new Date())}
 function paintDot(){const e=$('#dmehr');if(e)e.hidden=!(dotUpd()||dotSich());const h=$('#dheute');if(h)h.hidden=!dotHeute()}
@@ -359,7 +359,7 @@ function vHeute(){
  const d=openDay();let h='<h1>ATWork</h1>';
  if(ueOk()&&lsg('atwork-ueseen')!=='1')h+=`<section class="card" style="border-color:#2b5079"><p style="margin:0 0 4px"><b>Neu: Die Übersicht ist jetzt da</b></p><p class="mut" style="margin:0 0 10px">Stunden, Überstunden und Kunden im Monat. Du siehst sie nach dem Start. Ausschalten geht unter Mehr, Benutzer.</p><div class="row"><button class="btn pri" onclick="ueSeen();go('uebs')">Ansehen</button><button class="btn" onclick="ueSeen();render()">Schließen</button></div></section>`;
  const lb=S.lastBackup?Math.floor((Date.now()-new Date(S.lastBackup))/864e5):null;
- if(S.days.length&&(lb===null||lb>=7))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
+ if(S.days.length&&(lb===null||lb>=3))h+=`<section class="card" style="border-left:6px solid var(--bad)"><p style="margin:0 0 8px">${lb===null?'Noch keine Datensicherung gemacht.':'Letzte Datensicherung vor '+lb+' Tagen.'}</p><button class="btn wide" style="margin:0" onclick="go('sich')">Zur Sicherung</button></section>`;
  if(!d){
   h+=`<section class="card"><div class="cmp">${clockSvg()}<div><p class="lbl">Es läuft kein Arbeitstag</p><p class="big" id="nw">–</p></div></div><label style="margin:12px 0 0">Beginn<input id="s-t" type="time" value="${hm(new Date())}"></label><div class="row3"><button class="btn sd" onclick="newDay()">${ICON_CAL}<span>Nachtragen</span></button><button class="btn pri xl" onclick="startDay()">Arbeitstag starten</button><button class="btn sd" onclick="ab=true;render()">${ICON_ABS}<span>Abwesenheit</span></button></div></section>
   `;
@@ -1070,7 +1070,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein']},
+ {v:'1.15',t:['Neue Seite „Übersicht“: Stunden, Überstunden, Tage, Kunden und Verdienst im Monat. Sie ist da, wenn du die App einen Monat nutzt','Die Übersicht kommt nach dem Start. Ausschalten geht unter Mehr, Benutzer','Neue Karte „Resturlaub“. Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein','Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung (vorher 7)']},
  {v:'1.14',t:['Mehr: Die Kacheln sind kleiner, drei in einer Reihe','Rollen: Bei „Neuer Mitarbeiter“ gibt es den Knopf „Rolle hinzufügen“. Dort legst du eigene Rollen an','Monatszettel: Die Zeilen sind höher, wie auf deinem Papier']},
  {v:'1.13',t:['Neue Seite „Neuigkeiten“. Hier steht, was sich geändert hat. Nach einem Update kommt sie einmal von selbst.','Neue Seite „Konto und Cloud“ unter Mehr. Sie zeigt, wie das Anmelden später aussieht. Sie funktioniert noch nicht.','Die Seite „Über ATWork“ ist neu: neues Bild der Heute-Seite und neue Texte','Mitarbeiter kannst du jetzt immer löschen. In alten Besuchen bleibt der Name auf dem Zettel','Kalender: Tippst du einen Tag an, siehst du die Kunden dieses Tages','Updates: Nach dem Prüfen steht nur „Kein Update“ oder die neue Versionsnummer']},
 ];

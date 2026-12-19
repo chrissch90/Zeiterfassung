@@ -1,8 +1,7 @@
 {
- "version": "1.15.1",
+ "version": "1.15.2",
  "datum": "2026-12-19",
  "aenderungen": [
-  "Übersicht: Neue Karte Resturlaub.",
-  "Die Urlaubstage pro Jahr trägst du unter Mehr, Benutzer ein."
+  "Sicherungs-Warnung: Sie kommt jetzt nach 3 Tagen ohne Sicherung, vorher nach 7."
  ]
 }
