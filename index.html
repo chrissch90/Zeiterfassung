@@ -302,6 +302,56 @@ html.hell .clk line[stroke="#9fc4ee"]{stroke:#5b6b7c}html.hell .clk line[stroke=
 html.hell #zpv .zbar{background:#fff}
 html.hell .ab-feiertag b,html.hell .ab-krank b{filter:none}
 html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
+
+#hlp{position:fixed;inset:0;z-index:9500;pointer-events:none}
+#hlp .dim{position:absolute;inset:0;pointer-events:auto}
+#hlp .dim.soft{pointer-events:auto}
+#hlp .hole{position:absolute;border-radius:14px;box-shadow:0 0 0 100vmax rgba(3,8,14,.78),0 0 0 3px #F2B705,0 0 18px 4px rgba(242,183,5,.55);transition:all .25s;pointer-events:none}
+#hlp .hole.soft{box-shadow:0 0 0 100vmax rgba(3,8,14,.38),0 0 0 3px #F2B705,0 0 18px 4px rgba(242,183,5,.55)}
+#hlp .hole.line{box-shadow:0 0 0 3px #F2B705,0 0 18px 4px rgba(242,183,5,.55)}
+#hlp .bub,#hlp .strip{position:absolute;left:12px;right:12px;background:#10233a;border:1px solid #3a6ea5;color:#fff;border-radius:16px;padding:14px 14px 12px;pointer-events:auto;box-shadow:0 10px 30px rgba(0,0,0,.55)}
+#hlp .strip{bottom:92px}
+#hlp .strip.slim{padding:12px 14px}
+#hlp .bub p,#hlp .strip p{margin:0 0 10px;font-size:1.04rem;line-height:1.38}
+#hlp .st{font-size:.72rem!important;color:#9cc4f0;margin:0 0 4px!important;font-weight:800;letter-spacing:.06em}
+#hlp .row2{display:flex;gap:8px}
+#hlp .row2 button{flex:1;min-height:48px;border-radius:12px;font:inherit;font-weight:700;border:1px solid #3a6ea5;background:#0b1829;color:#cfe6ff}
+#hlp .row2 button.b1{background:#1f6fd1;border-color:#4aa0ff;color:#fff}
+#hlp .ar{position:absolute;width:18px;height:18px;background:#10233a;border-left:1px solid #3a6ea5;border-top:1px solid #3a6ea5;transform:rotate(45deg);pointer-events:none}
+#hlp .ar.dn{transform:rotate(225deg)}
+#hlp .hbox{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#hlp .hand{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+#hlp .rip{position:absolute;width:44px;height:44px;border-radius:50%;border:3px solid #F2B705;opacity:0}
+#hlp .dots{display:flex;gap:6px;margin:0 0 10px}#hlp .dots i{width:8px;height:8px;border-radius:50%;background:#35557a}#hlp .dots i.on{background:#F2B705;width:22px;border-radius:5px}
+#hlp .dot2{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid #0b1420;background:#F2B705;color:#0b1420;font-weight:800;font-size:.9rem;pointer-events:auto;animation:hp 1.6s infinite;padding:0}
+#hlp .dot2.ok{background:#3ecf8e;animation:none}
+@keyframes hp{0%{box-shadow:0 0 0 0 rgba(242,183,5,.8)}70%{box-shadow:0 0 0 14px rgba(242,183,5,0)}100%{box-shadow:0 0 0 0 rgba(242,183,5,0)}}
+.hl-li{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;text-align:left;font:inherit;color:inherit;background:transparent;border:0;border-top:1px solid #1f3752;padding:6px 2px}
+.hl-li:first-of-type{border-top:0}.hl-li .ico{display:flex;width:36px;height:36px;border-radius:10px;background:#0f2a49;color:#F2B705;align-items:center;justify-content:center;flex:none}.hl-li .go{margin-left:auto;font-size:1.4rem;opacity:.6}
+html.hell #hlp .bub,html.hell #hlp .strip{background:#fff;color:#14202E;border-color:#9bb8d6}html.hell #hlp .ar{background:#fff;border-color:#9bb8d6}html.hell #hlp .st{color:#1f6fd1}html.hell #hlp .row2 button{background:#eaf3fd;color:#14202E;border-color:#b6c7da}html.hell #hlp .row2 button.b1{background:#1f6fd1;color:#fff}
+#hlp .blk{position:absolute;inset:0;pointer-events:auto;touch-action:pan-y}
+#hlp .ring{position:absolute;border-radius:14px;border:3px solid #F2B705;box-shadow:0 0 16px 3px rgba(242,183,5,.5);pointer-events:none;animation:rg 1.8s infinite}
+@keyframes rg{0%,100%{box-shadow:0 0 10px 1px rgba(242,183,5,.35)}50%{box-shadow:0 0 20px 5px rgba(242,183,5,.7)}}
+#hlp .hg{position:absolute;pointer-events:none}
+#hlp .chip{position:absolute;left:14px;right:14px;background:rgba(8,18,32,.46);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(140,185,240,.32);color:#fff;border-radius:12px;padding:8px 12px 8px;pointer-events:auto;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#hlp .chip p{margin:0 28px 6px 0;font-size:.9rem;line-height:1.3}
+#hlp .chip .x{position:absolute;right:0;top:0;background:transparent;border:0;color:rgba(255,255,255,.75);font-size:1rem;width:40px;height:36px;padding:0}
+#hlp .chip .ch2{display:flex;align-items:center;justify-content:space-between}
+#hlp .chip .dots{margin:0}#hlp .chip .dots i{background:rgba(255,255,255,.35)}#hlp .chip .dots i.on{background:#F2B705}
+#hlp .chip .nx{background:transparent;border:0;color:#9fd0ff;font:inherit;font-weight:700;font-size:.95rem;min-height:36px;padding:0 4px 0 14px;text-shadow:inherit}
+#hlp .ar2{position:absolute;width:14px;height:14px;background:rgba(8,18,32,.46);border-left:1px solid rgba(140,185,240,.32);border-top:1px solid rgba(140,185,240,.32);transform:rotate(45deg)}
+#hlp .ar2.dn{transform:rotate(225deg)}
+html.hell #hlp .chip{background:rgba(255,255,255,.62);color:#14202E;border-color:rgba(60,110,170,.35);text-shadow:none}html.hell #hlp .ar2{background:rgba(255,255,255,.62);border-color:rgba(60,110,170,.35)}html.hell #hlp .chip .x{color:#14202E}html.hell #hlp .chip .nx{color:#1f6fd1}html.hell #hlp .chip .dots i{background:#b6c7da}
+html.hell .hl-li{border-color:#d3deea}html.hell .hl-li .ico{background:#e4eefb;color:#b07d00}
+#fsh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.62);display:flex;align-items:flex-end}
+#fsh .box{width:100%;max-height:92vh;overflow:auto;background:#0f1d2f;border-top:1px solid #3a6ea5;border-radius:18px 18px 0 0;padding:16px 14px 20px;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+#fsh h2{margin:0 0 8px}#fsh p{margin:0 0 10px}
+#fsh .tr{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}#fsh .tr img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid #2b5079}
+#fsh .warn{border:1px solid #5a2b2b;background:rgba(120,30,30,.18);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:.92rem}
+html.hell #fsh .box{background:#fff}html.hell #fsh .warn{background:#fdeaea;border-color:#e3a5a5}
+html.hell #hlp .chip .dots i.on{background:#F2B705}
+#wgw summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.wgw p{margin:0 0 10px;font-size:.95rem;line-height:1.4}
+
 </style>
 </head>
 <body>
@@ -335,7 +385,7 @@ html.hell .ab-urlaub b{color:#1b9a62}html.hell .ab-krank b{color:#d9710f}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.1.0';
+const APP_VERSION='2.2.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -479,9 +529,9 @@ function vDayPage(){
 }
 function visItem(d,v,back){return `<button class="item" onclick="editVisit('${d.id}','${v.id}'${back?',1':''})"><b>${esc(v.customer)}</b>${(v.obj||v.wo)?`<span>${esc([v.obj,v.wo].filter(Boolean).join(', '))}</span>`:''}<span>${v.from} bis ${v.to||'offen'}${v.to?', '+fmtMin(mins(v.from,v.to)):''}</span><span>${esc((v.works||[]).join(', '))}</span></button>`}
 let stp=1;
-function stpGo(n){stp=n;if(n>1&&!S.ein){S.ein=false;save()}render();window.scrollTo(0,0)}
-function stpBar(n){return `<p class="lbl" style="margin:0 0 6px">Schritt ${n} von 3</p><div class="ub-bar" style="margin:0 0 12px"><i style="width:${Math.round(n/3*100)}%"></i></div>`}
-function stpOk(){S.ein=true;save();stp=1;toast('Fertig. Viel Erfolg mit ATWork!');go('heute')}
+function stpGo(n){stp=n;if(n>1&&!S.ein){S.ein=false;if(n===4&&S.hilfe===undefined)S.hilfe=true;save()}render();window.scrollTo(0,0)}
+function stpBar(n){return `<p class="lbl" style="margin:0 0 6px">Schritt ${n} von 4</p><div class="ub-bar" style="margin:0 0 12px"><i style="width:${Math.round(n/4*100)}%"></i></div>`}
+function stpOk(){S.ein=true;if(S.hilfe===undefined)S.hilfe=true;save();stp=1;toast('Fertig. Viel Erfolg mit ATWork!');go('heute')}
 function vSetup(){
  if(stp===1)return `<h1>Willkommen bei ATWork</h1><section class="card"><p style="margin-top:0">Deine Arbeitszeit, deine Kunden und dein Stundenzettel an einem Ort. Wie möchtest du starten?</p>
  <button class="btn pri wide xl" style="margin:0 0 8px" onclick="stpGo(2)">Neu anfangen</button>
@@ -495,13 +545,15 @@ function vSetup(){
  <label>Stundenlohn (€), kannst du leer lassen<input inputmode="decimal" placeholder="0,00" value="${S.rate?String(S.rate).replace('.',','):''}" onchange="S.rate=pn(this.value)||0;save();render()"></label>
  <p class="mut" style="margin:0">${S.rate>0?'Mit Lohn zeigt die Übersicht später auch deinen Verdienst.':'Ohne Lohn zeigt die Übersicht später keinen Verdienst. Du kannst ihn jederzeit unter Benutzer nachtragen.'}</p></section>
  <div class="row" style="margin-top:12px"><button class="btn" onclick="stpGo(1)">Zurück</button><button class="btn pri" onclick="stpGo(3)">Weiter</button></div>`;
+ if(stp===4)return `<h1>Hilfe beim ersten Mal</h1>${stpBar(4)}<section class="card"><p style="margin:0 0 12px">Soll ATWork dir auf jeder Seite beim ersten Besuch kurz zeigen, wie es geht? Mit Hand und Pfeil, nur ein Mal pro Seite.</p><div class="sl"><span><b>Hilfen anzeigen</b><small>${hOn()?'An: Du bekommst kurze Hinweise.':'Aus: Du bekommst keine Hinweise.'}</small></span>${hSw(hOn())}</div></section><p class="mut">Das kannst du jederzeit unter Mehr → Einstellungen ändern. Eine Hilfe mit Fragen und Antworten findest du unter Mehr → Hilfe.</p>
+ <div class="row" style="margin-top:12px"><button class="btn" onclick="stpGo(3)">Zurück</button><button class="btn pri" onclick="stpOk()">Fertig</button></div>`;
  const b=vBen(),a=b.indexOf('<h2>Arbeitszeit pro Woche</h2>'),z=b.indexOf('<h2>Mitarbeiter im Betrieb</h2>');
  const mid=b.slice(a,z).replace(/<label style="margin-top:10px">Überstunden-Stand[\s\S]*?<\/label>/,'');
  return `<h1>Arbeitszeit</h1>${stpBar(3)}${mid}<p class="mut">Den Überstunden-Stand und deine Mitarbeiter trägst du später unter Mehr → Benutzer ein.</p>
- <div class="row" style="margin-top:12px"><button class="btn" onclick="stpGo(2)">Zurück</button><button class="btn pri" onclick="stpOk()">Fertig</button></div>`;
+ <div class="row" style="margin-top:12px"><button class="btn" onclick="stpGo(2)">Zurück</button><button class="btn pri" onclick="stpGo(4)">Weiter</button></div>`;
 }
 /* Wer schon Daten hat, gilt als eingerichtet (Geräte vor 2.1.0, Sicherungen, Import) */
-function einFix(f){if(S.ein===undefined||f){if(S.rate>0||(S.days&&S.days.length))S.ein=true}}
+function einFix(f){if(S.ein===undefined||f){if(S.rate>0||(S.days&&S.days.length))S.ein=true}if(S.hilfe===undefined&&S.ein===true)S.hilfe=false}
 function startDay(){const t=$('#s-t').value||hm(new Date());S.days.push({id:uid(),date:ymd(new Date()),start:t,end:'',pause:pauseFor(ymd(new Date())),rate:S.rate,visits:[]});save();render()}
 function newDay(dt){dt=dt||ymd(new Date());const r=wzRowFor(dt),w=r&&!r.free;de={id:uid(),isNew:true,date:dt,start:w?r.st:'06:30',end:w?r.en:'16:00',pause:pauseFor(dt),rate:S.rate,visits:[]};render()}
 let dq=false,dqNext=false;
@@ -511,7 +563,9 @@ function discardHtml(d){
  if(!dq)return `<button class="btn bad wide" style="margin-top:8px" onclick="discardAsk()">Arbeitstag verwerfen</button>`;
  return `<section class="card" style="border-color:#5a2b2b;margin-top:8px"><p style="margin:0 0 6px"><b>Diesen Arbeitstag wirklich löschen?</b></p><p class="mut" style="margin:0 0 10px">Begonnen um ${d.start} Uhr${n?'. '+n+' Kundentermin'+(n>1?'e werden':' wird')+' mit gelöscht':''}. Das geht nicht rückgängig.</p><div class="row"><button class="btn bad" onclick="discardDay()">Ja, löschen</button><button class="btn" onclick="render()">Nein</button></div></section>`;
 }
-function discardDay(){const d=openDay();if(d){d.visits.forEach(v=>(v.photos||[]).forEach(pDel));S.days=S.days.filter(x=>x.id!==d.id)}save();de=null;dq=false;render()}
+function discardDay(){const d=openDay();const go1=on=>{if(d){const ids=visIds(d);ids.forEach(pDel);if(on)fQueue(ids);S.days=S.days.filter(x=>x.id!==d.id)}save();de=null;dq=false;render()};
+ const ids=d?visIds(d):[];if(!ids.length){go1(false);return}
+ fAsk({title:'Arbeitstag löschen?',ids,text:'An diesem Tag '+(ids.length===1?'gibt es 1 Foto':'gibt es '+ids.length+' Fotos')+'. Der Tag und '+(ids.length===1?'das Foto':'die Fotos')+' werden auf diesem Gerät gelöscht.',ok:go1})}
 function closeDay(){const d=openDay();de=Object.assign({},d,{end:hm(new Date()),closing:true});if(Number(de.pause)===(Number(S.pause)||0))de.pause=pauseFor(de.date);render()}
 function editDay(id){de=Object.assign({},S.days.find(x=>x.id===id));render()}
 
@@ -534,7 +588,9 @@ function readDay(){
 }
 function putDay(o){const i=S.days.findIndex(x=>x.id===o.id);if(i>=0)S.days[i]=o;else S.days.push(o);save()}
 function saveDay(){const o=readDay();putDay(o);cd=o.date;cm=o.date.slice(0,7);if(dv)dv=o.date;de=null;render()}
-function delDay(){const o=S.days.find(x=>x.id===de.id);if(o)o.visits.forEach(v=>(v.photos||[]).forEach(pDel));S.days=S.days.filter(x=>x.id!==de.id);save();de=null;render()}
+function delDay(){const o=S.days.find(x=>x.id===de.id);const go1=on=>{if(o){const ids=visIds(o);ids.forEach(pDel);if(on)fQueue(ids)}S.days=S.days.filter(x=>x.id!==de.id);save();de=null;render()};
+ const ids=o?visIds(o):[];if(!ids.length){go1(false);return}
+ fAsk({title:'Arbeitstag löschen?',ids,text:'An diesem Tag '+(ids.length===1?'gibt es 1 Foto':'gibt es '+ids.length+' Fotos')+'. Der Tag und '+(ids.length===1?'das Foto':'die Fotos')+' werden auf diesem Gerät gelöscht.',ok:go1})}
 function addVisitToDay(){const o=readDay();putDay(o);ve={id:null,dayId:o.id,back:true,customer:'',from:o.start,to:'',mats:[],note:'',works:[]};de=null;render()}
 
 /* Kundentermin */
@@ -603,7 +659,7 @@ async function addPh(inp){
  for(const f of [...inp.files]){try{const u=await shrink(f);const id=uid();await pPut(id,u);ve.photos.push(id)}catch(e){m.textContent='Ein Foto konnte nicht gespeichert werden.'}}
  inp.value='';loadPh('ph',ve.photos,true);
 }
-function rmPh(id){ve.photos=ve.photos.filter(x=>x!==id);loadPh('ph',ve.photos,true)}
+function rmPh(id){fAsk({title:'Foto löschen?',ids:[id],text:'Das Foto wird auf diesem Gerät gelöscht, sobald du den Termin speicherst.',ok:on=>{ve.photos=ve.photos.filter(x=>x!==id);if(on)ve._on=[...(ve._on||[]),id];loadPh('ph',ve.photos,true);toast(fToast(on,1))}})}
 async function showPh(id){try{const u=await pGet(id);const o=$('#ov');o.querySelector('img').src=u;o.style.display='flex'}catch(e){}}
 let BK=null;
 const vnum=s=>String(s).split('.').map(n=>parseInt(n,10)||0);
@@ -645,15 +701,6 @@ async function exportAll(){
   S.lastBackup=new Date().toISOString();save();
   m.textContent='Sicherung gespeichert. Du findest sie im Ordner Downloads.';
  }catch(e){m.textContent='Die Sicherung wurde nicht gespeichert.'}
-}
-async function shareBk(){
- const m=$('#bk-m');m.textContent='';
- try{
-  const f=await buildBk();
-  if(!navigator.canShare||!navigator.canShare({files:[f]})){m.textContent='Teilen geht hier nicht. Nutze Sicherung speichern.';return}
-  await navigator.share({files:[f],title:'Zeiterfassung Sicherung'});
-  S.lastBackup=new Date().toISOString();save();m.textContent='Sicherung geteilt.';
- }catch(e){if(!e||e.name!=='AbortError')m.textContent='Das Teilen hat nicht geklappt.'}
 }
 async function pickBk(inp){
  const m=$('#bk-m');m.textContent='';$('#bk-go').innerHTML='';
@@ -786,7 +833,7 @@ function vKd(){
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
   ${kdCard(a,'t')}
-  ${indOf(kd)?aufBlock(os,a):`  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. Privatkunde) braucht keins.</p>'}
+  ${indOf(kd)?aufBlock(os,a):`  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. ein Privatkunde) braucht keins. Dann reicht die Adresse.</p>'}
   <section class="card"><div class="row"><input id="no" placeholder="Neues Haus: Straße und Nr." style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>`}
   <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
   ${tItems(a)}
@@ -1050,10 +1097,14 @@ function saveVisit(){
  const v={id:ve.id||uid(),photos:ve.photos||[],crew:cw,cx:cxo,customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(ve.wo)?ve.wo:'',from:$('#v-f').value||ve.from,to:$('#v-t').value,mats:readMats().filter(m=>m.n),note:$('#v-n').value.trim(),works:ve.works};
  const i=d.visits.findIndex(x=>x.id===v.id);if(i>=0){(d.visits[i].photos||[]).filter(p=>!v.photos.includes(p)).forEach(pDel);d.visits[i]=v}else d.visits.push(v);
  v.mats.forEach(m=>{if(!S.mats.includes(m.n))S.mats.push(m.n)});
+ fQueue((ve._on||[]).filter(p=>!v.photos.includes(p)));
  if(ve.planId)S.plan=plans().filter(x=>x.id!==ve.planId);
  save();leaveVisit();
 }
-function delVisit(){const d=S.days.find(x=>x.id===ve.dayId);const o=d.visits.find(x=>x.id===ve.id);new Set([...((o&&o.photos)||[]),...ve.photos]).forEach(pDel);d.visits=d.visits.filter(x=>x.id!==ve.id);save();leaveVisit()}
+function delVisit(){const d=S.days.find(x=>x.id===ve.dayId);const o=d.visits.find(x=>x.id===ve.id);const ids=[...new Set([...((o&&o.photos)||[]),...ve.photos])];
+ const go1=on=>{ids.forEach(pDel);if(on)fQueue(ids);d.visits=d.visits.filter(x=>x.id!==ve.id);save();leaveVisit()};
+ if(!ids.length){go1(false);return}
+ fAsk({title:'Termin löschen?',ids,text:'Dieser Termin hat '+ids.length+(ids.length===1?' Foto':' Fotos')+'. Der Termin und '+(ids.length===1?'das Foto':'die Fotos')+' werden auf diesem Gerät gelöscht.',ok:go1})}
 
 /* Arbeiten */
 function vArbeiten(){
@@ -1085,7 +1136,7 @@ function closeAb(){if(history.state&&history.state.ab){history.back()}else hideA
 let gOn=false;
 function gArm(){if(gOn)return;try{history.pushState({g:1},'');gOn=true}catch(e){}}
 ['pointerup','touchend','click','keydown'].forEach(e=>addEventListener(e,gArm,{passive:true}));
-const SUBP=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set'];
+const SUBP=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set','hilfe'];
 function backStep(){
  const z=$('#zpv');if(z&&z.style.display==='block'){zClose();return true}
  const o=$('#ov');if(o&&o.style.display==='flex'){o.style.display='none';return true}
@@ -1121,7 +1172,7 @@ function vSich(){
  <button class="btn pri wide" onclick="exportAll()">Sicherung speichern</button>
  <button class="btn wide" onclick="shareBk()">Sicherung teilen, z. B. in Google Drive</button>
  <label class="btn wide" style="display:flex;align-items:center;justify-content:center;font-size:1rem">Sicherung einlesen<input type="file" accept=".json,application/json" style="display:none" onchange="pickBk(this)"></label>
- <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div></section>`;
+ <p class="mut" id="bk-m" style="margin:0"></p><div id="bk-go" style="margin-top:8px"></div><p class="mut" style="margin:10px 0 0;font-size:.88rem">Die Datei ist nicht verschlüsselt. Sie enthält alle deine Daten und Fotos. Teile sie nur mit Orten, denen du vertraust.</p></section>`;
 }
 function vUpd(){
  return `<h1>Updates</h1><section class="card"><p class="mut" style="margin-top:0">Installierte Version: <b>${APP_VERSION}</b></p>
@@ -1151,11 +1202,12 @@ const NI={
  upd:'<path d="M4 12a8 8 0 0 1 14-5l2-2v6h-6l2.2-2.2A5 5 0 0 0 7 12M20 12a8 8 0 0 1-14 5l-2 2v-6h6l-2.2 2.2A5 5 0 0 0 17 12"/>',
  konto:'<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
  neu:'<path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.4 5.6L12 15l-5 3.2 1.4-5.6L4 8.8l5.8-.5z"/>',
- info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ hlp:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/>'
 };
 function vMehr(){
  const nb=bkDays(),nv=lsg('atwork-newver'),hasNew=!!nv&&vgt(nv,APP_VERSION);
- const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['set','Einstellungen','Design, Anzeige',"go('set')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud',CL.at?'angemeldet':'Anmelden, Sicherung online',"go('konto')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
+ const t=[...(ueOk()?[['ueb','Übersicht','Stunden, Kunden',"go('uebs')"]]:[]),['arb','Arbeiten','Liste der Tätigkeiten',"go('arbeiten')"],['mat','Material','Liste und Export',"go('mat')"],['ue','Überstunden','nur für dich',"go('ue')"],['abw','Abwesenheit','Urlaub, Krank …',"go('abw')"],['sich','Sicherung',S.days.length&&nb===null?'noch keine Sicherung':nb!==null&&nb>=7?'letzte vor '+nb+' Tagen':'speichern, einlesen',"go('sich')"],['ben','Benutzer','Name, Lohn, Arbeitszeit, Mitarbeiter',"go('ben')"],['set','Einstellungen','Design, Anzeige',"go('set')"],['upd','Updates',hasNew?'neue Version da':'Version prüfen',"go('upd')"],['konto','Konto und Cloud',CL.at?'angemeldet':'Anmelden, Sicherung online',"go('konto')"],['hlp','Hilfe','Fragen und Antworten',"go('hilfe')"],['neu','Neuigkeiten','Was ist neu?',"go('neu')"],['info','Über ATWork','Vorstellung','openAb()']];
  const any=dotUpd()||dotSich();
  return `<h1>Mehr</h1><div class="grid g3">${t.map(x=>`<button class="tile" onclick="${x[3]}"><svg viewBox="0 0 24 24">${NI[x[0]]}</svg><span><b>${x[1]}</b><small>${x[2]}</small></span>${(x[0]==='upd'&&dotUpd())||(x[0]==='sich'&&dotSich())?'<i class="dot"></i>':''}</button>`).join('')}</div>${any?'<p class="mut" style="margin-top:14px"><i class="dot" style="position:static;display:inline-block;vertical-align:-2px;margin-right:6px"></i>Roter Punkt: Hier gibt es etwas zu tun.</p>':''}`;
 }
@@ -1185,6 +1237,7 @@ function vSet(){
  ${ueOk()?`<div class="sl"><span><b>Übersicht beim Start zeigen</b><small>${st!=='heute'?'Gilt nur, wenn die App mit Heute startet.':S.ueStart!==false?'Nach dem Start kommt erst die Übersicht.':'Aus. Die App startet gleich mit der Heute-Seite.'}</small></span>${stSw(S.ueStart!==false,'ue')}</div>`:''}</section>
  <h2>Verhalten</h2><section class="card"><p class="lbl" style="margin-top:0">Sicherungs-Warnung nach</p><div class="seg">${[[3,'3 Tagen'],[7,'7 Tagen'],[14,'14 Tagen'],[0,'Aus']].map(x=>`<button type="button" class="${w===x[0]?'on':''}" onclick="stWarn(${x[0]})">${x[1]}</button>`).join('')}</div>
  <label style="margin-top:14px">Die App startet mit<select onchange="stStart(this.value)">${[['heute','Heute'],['kunden','Kunden'],['zettel','Stundenzettel']].map(x=>`<option value="${x[0]}" ${st===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label></section>
+ ${hSetCard()}
  <h2>Mehr</h2><section class="card"><button type="button" class="sl" style="width:100%;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer" onclick="go('ben')"><span><b>Benutzer</b><small>Name, Lohn, Arbeitszeit, Urlaub, Mitarbeiter</small></span><span style="flex:0;color:var(--ac);font-size:1.4rem">›</span></button></section>`}
 
 /* Übersicht */
@@ -1224,9 +1277,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.2',t:['Neu: Hilfen beim ersten Mal. Auf jeder Seite zeigen Hand und Pfeil kurz, wie es geht. Nur ein Mal pro Seite, und nur bei neuer Einrichtung','Neu: Mehr → Hilfe mit Fragen und Antworten, Suche und „Zeig es mir“. Dort holst du jede Hilfe wieder','Die Hilfen schaltest du unter Einstellungen mit einem Schieber an oder aus','Foto löschen: Die App fragt, ob das Foto auch aus der Online-Sicherung entfernt werden soll. Online Gelöschtes kommt nicht zurück','Sicherung teilen (z. B. in Google Drive) ist repariert. Klappt das Teilen nicht, speichert die App die Datei in Downloads','Beim Kunden steht jetzt: Ohne Haus reicht die Adresse']},
  {v:'2.1',t:['Neue Einrichtung beim ersten Start: In drei kurzen Schritten gibst du Name, Firma, Bundesland, Arbeitszeit und Urlaub ein','Wer schon eine Sicherung hat, meldet sich gleich beim Start an oder liest die Sicherung ein','Den Stundenlohn kannst du leer lassen. Dann zeigt die Übersicht keinen Verdienst. Du kannst ihn jederzeit unter Benutzer nachtragen']},
  {v:'2.0',t:['Neu: Konto und Cloud. Mit E-Mail, Passwort und dem Firmen-Code legst du ein Konto an','Sicherung online: Deine Daten werden auf dem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kannst sie lesen. Fotos sichert die App auf Wunsch mit','Automatisch sichern: einmal am Tag beim Öffnen der App, wenn Internet da ist. Beides stellst du mit Schiebern ein','Auf einem neuen Handy oder Tablet meldest du dich an und lädst eine Sicherung','Schreibe den Wiederherstellungsschlüssel auf. Damit kommst du an deine Daten, wenn du das Sicherungs-Passwort vergisst','Konto und Cloud ist jetzt mit dem Server verbunden']},
- {v:'1.19',t:['Neu beim Kunden: Schieber „Ansprechpartner“ neben dem Telefon. Ist er an, legst du Ansprechpartner mit Name, Funktion und Telefon an und rufst sie direkt an','Zettel eines Auftrags: Bei „Adresse“ steht die Adresse des Kunden, nicht mehr der Name des Auftrags']},
 ];
 const SOON=[];
 let nuFirst=false;
@@ -1446,6 +1499,7 @@ async function clSichern(auto){
  }
 }
 function clAuto(){
+ fRun();
  if(!clOk()||!CL.at||!CL.dek||CL.auto===false||clRun||!navigator.onLine)return;
  const l=CL.last&&CL.last.iso;if(l&&ymd(new Date(l))===ymd(new Date()))return;
  if(Date.now()-clTry<18e5)return;
@@ -1764,8 +1818,8 @@ function render(){
  const names=[...new Set([...S.days.flatMap(d=>d.visits.map(v=>v.customer)),...Object.keys(S.ci||{})])];
  $('#kl').innerHTML=names.map(n=>`<option value="${esc(n)}">`).join('');
  $('#ml').innerHTML=S.mats.map(n=>`<option value="${esc(n)}">`).join('');
- const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set'];
- const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto,rollen:vRollen,uebs:vUebs,set:vSet}[T];
+ const SUB=['arbeiten','mat','mit','ue','abw','sich','einst','upd','ben','konto','neu','uebs','set','hilfe'];
+ const vw={heute:vHeute,arbeiten:vArbeiten,zettel:vZettel,mat:vMat,mit:vMit,ben:vBen,teilen:vTeilen,ue:vUeber,kunden:vKd,einst:vEinst,mehr:vMehr,abw:vAbs,sich:vSich,upd:vUpd,neu:vNeu,konto:vKonto,rollen:vRollen,uebs:vUebs,set:vSet,hilfe:vHilfe}[T];
  $('#app').innerHTML=(SUB.includes(T)&&!(T==='neu'&&nuFirst)&&!(T==='uebs'&&ubFirst)?'<button class="back noprint" onclick="go(\'mehr\')">‹ Zurück</button>':'')+vw();
  const nt=(T==='neu'&&nuFirst)||(T==='uebs'&&ubFirst)?'heute':SUB.includes(T)||T==='rollen'?'mehr':T;
  document.querySelectorAll('nav .ni').forEach(b=>b.classList.toggle('on',b.dataset.t===nt));
@@ -1789,6 +1843,201 @@ function tick(){
  if(b&&ov)b.textContent=fmtMin(Math.max(0,Math.floor((Date.now()-new Date(d.date+'T'+ov.from+':00'))/60000)));
 }
 setInterval(tick,1000);
+/* ===== Hilfen (2.2.0) ===== */
+const HELP={
+ heute:[
+  {el:()=>btnT('Arbeitstag starten'),s:'Arbeitstag starten',t:'Tippe hier, wenn du mit der Arbeit anfängst. Erst dann kannst du einen geplanten Kundentermin starten.',g:'tap'},
+  {el:()=>btnT('Nachtragen'),s:'Tag nachtragen',t:'Du hast vergessen zu starten? Hier trägst du einen Tag nachträglich ein.',g:'tap'},
+  {el:()=>btnT('Abwesenheit'),s:'Urlaub oder krank',t:'Urlaub, krank oder Feiertag trägst du hier ein.',g:'tap'},
+  {el:()=>document.querySelector('.cd.w')||document.querySelector('.cd.t'),s:'Tag im Kalender ansehen',t:'Tippe auf einen Tag: Du siehst, was war. Tippe noch einmal, dann öffnet er sich. Bei einem Tag in der Zukunft planst du dort einen Kundentermin.',g:'tap2'},
+  {el:()=>document.querySelector('.fab'),s:'Beim Kunden eintragen',t:'Bist du bei einem Kunden? Tippe auf den Blitz. Dort trägst du Zeit, Arbeit und Material ein.',g:'tap'}],
+ kunden:[
+  {el:()=>document.querySelector('#ks'),s:'Kunde suchen',t:'Tippe hier und schreibe den Namen. Die Liste zeigt nur die passenden Kunden.',g:'tap'},
+  {el:()=>document.querySelector('.idx'),s:'Buchstaben-Leiste',t:'Wische an der Buchstaben-Leiste nach oben oder unten. So springst du schnell zu einem Buchstaben.',g:'swipe'},
+  {el:()=>document.querySelector('.item'),s:'Kunde öffnen',t:'Tippe auf einen Kunden: Du siehst Adresse, Telefon, Häuser und Merkzettel.',g:'tap'},
+  {el:()=>{const k=document.querySelector('#ks');return k&&k.parentElement.querySelector('button')},s:'Liste bearbeiten',t:'Mit dem Stift bearbeitest du die Kundenliste.',g:'tap'},
+  {el:()=>{const i=[...document.querySelectorAll('#app input')].find(x=>/Name oder Ort/.test(x.placeholder));return i&&i.closest('section')},s:'Neuer Kunde',t:'Neuer Kunde: Name oder Ort tippen, dann auf Anlegen tippen.',g:'tap'}],
+ zettel:[
+  {el:()=>{const b=document.querySelector('#app .btn');return b&&b.parentElement},s:'Monat wechseln',t:'Mit den Pfeilen wechselst du den Monat.',g:'tap'},
+  {el:()=>btnT('PDF ansehen'),s:'PDF ansehen',t:'Der Monatszettel als PDF. Zum Ansehen, Drucken oder Verschicken.',g:'tap'},
+  {el:()=>btnT('Text kopieren'),s:'Text kopieren',t:'Kopiert die Stunden als Text, zum Beispiel für eine Nachricht.',g:'tap'},
+  {el:()=>document.querySelector('.zd'),s:'Tag ändern',t:'Tippe auf einen Tag, wenn du ihn ändern willst.',g:'tap'}],
+ tag:[
+  {el:()=>btnT('Kundentermin planen')||btnT('nachtragen'),s:'Termin planen',t:'Tag in der Zukunft: Hier planst du einen Kundentermin. Bei einem Tag in der Vergangenheit trägst du stattdessen einen Arbeitstag nach.',g:'tap'},
+  {el:()=>document.querySelector('.back'),s:'Zurück',t:'Mit dem Pfeil kommst du zurück zum Kalender.',g:'tap'}],
+ plan:[
+  {el:()=>document.querySelector('#v-cs'),s:'Kunde wählen',t:'Wähle den Kunden. Ist er neu, tippe auf „Neuer Kunde“. Ohne Kunde kannst du nicht speichern.',g:'tap'},
+  {el:()=>{const o=document.querySelector('#ob');return o&&o.children.length?o:null},s:'Haus oder Auftrag',t:'Hat der Kunde Häuser oder Aufträge, wähle hier eins aus. Ein Privatkunde ohne Haus braucht das nicht.',g:'tap'},
+  {el:()=>document.querySelector('#p-t'),s:'Uhrzeit',t:'Die Uhrzeit ist nur für dich zur Erinnerung. Sie kann leer bleiben.',g:'tap'},
+  {el:()=>btnT('Termin speichern'),s:'Speichern',t:'Der Termin steht dann im Kalender. Starten kannst du ihn erst am Tag selbst, und nur wenn dein Arbeitstag läuft und kein anderer Kundentermin offen ist.',g:'tap'}],
+ kd:[
+  {el:()=>{return document.querySelector('#ksw')},s:'Industrie',t:'Industrie: Schalte ein, wenn der Kunde keine Häuser und Wohnungen hat, z. B. ein Werk. Dann legst du Aufträge an statt Häuser.',g:'tap'},
+  {el:()=>document.querySelector('#app .isw:not(#ksw)'),s:'Ansprechpartner',t:'Ansprechpartner: Schalte ein, wenn mehrere Personen beim Kunden wichtig sind. Dann erscheint eine Liste mit Name, Funktion und Nummer.',g:'tap'},
+  {el:()=>{const h=[...document.querySelectorAll('#app h2')].find(x=>/Merkzettel/.test(x.textContent));return h&&h.nextElementSibling},s:'Merkzettel',t:'Merkzettel: Punkte, die du beim nächsten Mal nicht vergessen willst. Mit dem Kästchen hakst du sie ab.',g:'tap'},
+  {el:()=>document.querySelector('#no'),s:'Neues Haus',t:'Neues Haus: Straße und Nr. tippen, dann Anlegen. Danach legst du im Haus die Wohnungen an.',g:'tap'},
+  {el:()=>document.querySelector('#app .item'),s:'Haus öffnen',t:'Tippe auf ein Haus: Du siehst die Wohnungen, die Termine und den Zettel.',g:'tap'}],
+ kdInd:[
+  {el:()=>document.querySelector('#ksw'),s:'Industrie ist an',t:'Industrie ist an: Der Kunde hat Aufträge statt Häuser und Wohnungen. Jeder Auftrag bekommt einen eigenen Zettel.',g:'tap'},
+  {el:()=>document.querySelector('#app .isw:not(#ksw)'),s:'Ansprechpartner',t:'Ansprechpartner: Schalte ein, dann trägst du Personen mit Name, Funktion und Nummer ein.',g:'tap'},
+  {el:()=>document.querySelector('#no'),s:'Neuer Auftrag',t:'Neuer Auftrag, z. B. Halle 3 Umbau. Tippe auf Anlegen. Bei jedem Termin wählst du dann den Auftrag.',g:'tap'},
+  {el:()=>document.querySelector('#app .item'),s:'Auftrag öffnen',t:'Tippe auf einen Auftrag: Dort siehst du die Stunden und holst den Zettel als PDF.',g:'tap'},
+  {el:()=>[...document.querySelectorAll('#app p.mut')].find(p=>/ohne Auftrag/.test(p.textContent)),s:'Ohne Auftrag',t:'Ein Termin ohne Auftrag steht auf keinem Zettel. Wähle beim Termin den Auftrag aus.',g:'tap'}],
+ haus:[
+  {el:()=>document.querySelector('#o-nw'),s:'Neue Wohnung',t:'Neue Wohnung, z. B. EG links. Tippe auf Hinzufügen. Jede Wohnung bekommt ihren eigenen Zettel.',g:'tap'},
+  {el:()=>document.querySelector('.wr'),s:'Wohnung öffnen',t:'Tippe auf eine Wohnung: Termine, Merkzettel und Zettel dieser Wohnung.',g:'tap'},
+  {el:()=>document.querySelector('.li .ib'),s:'Zettel der Wohnung',t:'Das Blatt-Symbol öffnet den Stundenzettel dieser Wohnung als PDF. Es zählen nur Termine, die du beendet hast.',g:'tap'},
+  {el:()=>{const i=document.querySelector('#o-r');return i&&i.closest('section')},s:'Name und Löschen',t:'Mit dem Stift änderst du den Namen. Löschen geht nur, wenn das Haus noch keine Termine hat.',g:'tap'}],
+ wohnung:[
+  {el:()=>btnT('Zettel als PDF'),s:'Zettel ansehen',t:'Der Stundenzettel dieser Wohnung als PDF. Er zeigt nur beendete Termine. Ohne beendeten Termin ist er leer.',g:'tap'},
+  {el:()=>{const h=[...document.querySelectorAll('#app h2')].find(x=>/Merkzettel/.test(x.textContent));return h&&h.nextElementSibling},s:'Merkzettel',t:'Merkzettel nur für diese Wohnung. Er erscheint beim Termin, wenn du diese Wohnung wählst.',g:'tap'},
+  {el:()=>{const i=document.querySelector('#w-r');return i&&i.closest('section')},s:'Name und Löschen',t:'Löschen geht nur, wenn die Wohnung keine Termine und keine Planung hat.',g:'tap'}],
+ auftrag:[
+  {el:()=>btnT('Zettel als PDF'),s:'Zettel ansehen',t:'Der Stundenzettel dieses Auftrags als PDF. Er zeigt nur beendete Termine. Ohne beendeten Termin ist er leer.',g:'tap'},
+  {el:()=>{const i=document.querySelector('#app input[onchange^="setKz"]');return i&&i.closest('section')},s:'Kürzel',t:'Das Kürzel steht auf dem Zettel bei „Projekt“. Du kannst es ändern.',g:'tap'},
+  {el:()=>{const s=document.querySelector('#app .sw');return s&&s.closest('section')},s:'Auftrag beendet',t:'Wenn der Auftrag fertig ist, schalte das ein. Er erscheint dann nicht mehr bei der Terminwahl. Der Zettel bleibt.',g:'tap'}],
+ mat:[
+  {el:()=>{const s=document.querySelector('#app select');return s&&s.closest('section')},s:'Liste wählen',t:'Wähle Kunde und Zeitraum. Die Liste zählt das Material aus deinen Terminen. Ohne Termin bei dem Kunden ist sie leer.',g:'tap'},
+  {el:()=>btnT('Text kopieren'),s:'Text kopieren',t:'Kopiert die Materialliste als Text, zum Beispiel für den Großhandel.',g:'tap'},
+  {el:()=>document.querySelector('#m-n'),s:'Neues Material',t:'Neues Material: Name tippen, dann „Material speichern“. Beim Termin wählst du es dann mit einem Tipp.',g:'tap'}],
+ ben:[
+  {el:()=>document.querySelector('#cr-n'),s:'Neuer Mitarbeiter',t:'Neuer Mitarbeiter: Name tippen, Rolle wählen, dann Hinzufügen. Beim Termin kannst du ihn auswählen. Er steht dann auf dem Zettel.',g:'tap'},
+  {el:()=>btnT('Rolle hinzufügen'),s:'Neue Rolle',t:'Gibt es die Rolle noch nicht, lege sie hier an, zum Beispiel Helfer oder Azubi.',g:'tap'}],
+ mehr:[
+  {el:()=>{const t=document.querySelector('.tile');return t&&t.parentElement},s:'Alle Kacheln',t:'Hier findest du alles andere: Material, Überstunden, Sicherung, Benutzer und mehr. Tippe eine Kachel an.',g:'tap'},
+  {el:()=>{const d=document.querySelector('.tile .dot');return d&&d.closest('.tile')},s:'Roter Punkt',t:'Ein roter Punkt heißt: Hier gibt es etwas zu tun.',g:'tap'},
+  {el:()=>[...document.querySelectorAll('.tile')].find(x=>/Konto und Cloud/.test(x.textContent)),s:'Konto und Cloud',t:'Hier meldest du dich an und sicherst deine Daten online.',g:'tap'}]
+ ,sich:[
+  {el:()=>btnT('Sicherung speichern'),s:'Sicherung speichern',t:'Speichert alle Daten und Fotos als Datei in Downloads.',g:'tap'},
+  {el:()=>btnT('Sicherung teilen'),s:'Sicherung teilen',t:'Schickt die Datei an Google Drive, Dropbox, E-Mail oder eine andere App. Du brauchst dafür kein Konto bei ATWork.',g:'tap'},
+  {el:()=>[...document.querySelectorAll('#app label.btn')].find(b=>/einlesen/.test(b.textContent)),s:'Sicherung einlesen',t:'Holt eine gespeicherte Datei zurück in die App. Dabei werden die jetzigen Daten ersetzt.',g:'tap'}]
+};
+const FAQ=[["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Wohnung oder Auftrag öffnen und auf „Zettel als PDF ansehen“ tippen. Beim Haus gibt es für jede Wohnung ein Blatt-Symbol. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
+const PGN={heute:'Heute',tag:'Tag im Kalender',plan:'Termin planen',kunden:'Kunden',kd:'Kunde',kdInd:'Kunde (Industrie)',haus:'Haus',wohnung:'Wohnung',auftrag:'Auftrag',zettel:'Stundenzettel',mehr:'Mehr',mat:'Material',ben:'Benutzer',sich:'Sicherung'};
+const HK='atwork-hilfe',HAND='<svg viewBox="0 0 24 24" width="46" height="46" fill="rgba(255,255,255,.95)" stroke="#0b1420" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';
+function btnT(t){return [...document.querySelectorAll('#app button,#app .btn')].find(b=>b.textContent.includes(t))}
+const hSeen=()=>{try{return JSON.parse(localStorage.getItem(HK))||{}}catch(e){return {}}};
+const hMark=t=>{const o=hSeen();o[t]=1;try{localStorage.setItem(HK,JSON.stringify(o))}catch(e){}};
+let HP=null,HRAF=0,LK='',hSkipT=0;
+const hOn=()=>S.hilfe===true;
+function hRoot(){let r=document.getElementById('hlp');if(!r){r=document.createElement('div');r.id='hlp';document.body.appendChild(r)}return r}
+function hlpStop(done){cancelAnimationFrame(HRAF);const r=document.getElementById('hlp');if(r)r.remove();if(done&&HP)hMark(HP.page);HP=null}
+function pageKey(){
+ if(T==='heute'){if(pl)return 'plan';if(dv)return 'tag';return 'heute'}
+ if(T==='kunden'){if(!kd||kdE)return 'kunden';const ind=indOf(kd);if(ko&&objOf(kd,ko)){if(ind)return 'auftrag';return kw?'wohnung':'haus'}return ind?'kdInd':'kd'}
+ return T}
+function hlpCheck(){const t=pageKey();hlpStop(false);if(!S.ein||Date.now()<hSkipT||!hOn()||!HELP[t]||hSeen()[t]||ve||de||ab)return;let n=0;const w=()=>{if(document.getElementById('intro')&&n++<20){setTimeout(w,500);return}if(pageKey()===t&&!HP&&!ve&&!de&&!ab&&!document.getElementById('fsh'))hlpStart(t)};setTimeout(w,400)}
+function hlpStart(t){hlpStop(false);if(!HELP[t])return;HP={page:t,i:0};hlpC()}
+const vis=e=>e&&e.getBoundingClientRect().width>0;
+function hStep(){return HELP[HP.page][HP.i]}
+function hNext(d){const L=HELP[HP.page];HP.i+=d;if(HP.i>=L.length){hlpStop(true);return}if(HP.i<0)HP.i=0;hlpC()}
+const hLock=e=>{if(HP)e.preventDefault()};
+addEventListener('wheel',hLock,{passive:false});addEventListener('touchmove',hLock,{passive:false});addEventListener('keydown',e=>{if(HP&&[' ','ArrowDown','ArrowUp','PageDown','PageUp'].includes(e.key)&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))e.preventDefault()});
+function handLocal(w,h,tx,g,box){
+ const SZ=40,fx=SZ*8/24,fy=SZ*2/24,hand=document.createElement('div');hand.className='hand';hand.innerHTML=HAND;const sv=hand.firstChild;sv.setAttribute('width',SZ);sv.setAttribute('height',SZ);box.appendChild(hand);
+ const rip=document.createElement('div');rip.className='rip';box.appendChild(rip);
+ let x0=tx,y0=h/2,x1=tx,y1=h/2;
+ if(g==='swipe'){if(h>=w){y0=h*.2;y1=h*.8}else{x0=w*.2;x1=w*.8}}
+ const P=(x,y,sc,o)=>({transform:`translate(${x-fx}px,${y-fy}px) scale(${sc})`,opacity:o});
+ let kf;const D=2400;
+ if(g==='swipe')kf=[{...P(x0,y0+22,1,0),offset:0},{...P(x0,y0,1,1),offset:.15},{...P(x0,y0,.9,1),offset:.25},{...P(x1,y1,.9,1),offset:.7},{...P(x1,y1,1,1),offset:.8},{...P(x1,y1+22,1,0),offset:1}];
+ else if(g==='tap2')kf=[{...P(x0,y0+22,1,0),offset:0},{...P(x0,y0,1,1),offset:.15},{...P(x0,y0,.88,1),offset:.25},{...P(x0,y0,1,1),offset:.33},{...P(x0,y0,.88,1),offset:.45},{...P(x0,y0,1,1),offset:.53},{...P(x0,y0+22,1,0),offset:1}];
+ else kf=[{...P(x0,y0+22,1,0),offset:0},{...P(x0,y0,1,1),offset:.2},{...P(x0,y0,.88,1),offset:.32},{...P(x0,y0,1,1),offset:.42},{...P(x0,y0+22,1,0),offset:1}];
+ hand.animate(kf,{duration:D,iterations:Infinity});
+ rip.style.left=x0-20+'px';rip.style.top=y0-20+'px';
+ if(g!=='swipe'){const t=g==='tap2'?[.25,.45]:[.32];const rk=[{opacity:0,transform:'scale(.3)',offset:0}];t.forEach(o=>{rk.push({opacity:.9,transform:'scale(.5)',offset:o});rk.push({opacity:0,transform:'scale(1.4)',offset:o+.14})});rk.push({opacity:0,transform:'scale(1.4)',offset:1});rip.animate(rk,{duration:D,iterations:Infinity})}else rip.style.display='none'}
+function hlpC(){ // C = Gesten-Film, leicht: kein Abdunkeln, folgt dem Scrollen
+ cancelAnimationFrame(HRAF);const root=hRoot(),L=HELP[HP.page],s=hStep(),last=HP.i===L.length-1,el0=s.el();
+ if(!vis(el0)){hNext(1);return}
+ const lab=s.g==='swipe'?'WISCHEN':s.g==='tap2'?'ZWEIMAL TIPPEN':'TIPPEN';
+ root.innerHTML=`<div class="blk"></div><div class="ring"></div><div class="hg"></div><div class="chip"><button class="x" aria-label="Hilfe schließen" onclick="hlpStop(true)">✕</button><p>${s.t}</p><div class="ch2"><div class="dots">${L.map((x,k)=>`<i class="${k===HP.i?'on':''}"></i>`).join('')}</div><button class="nx" onclick="hNext(1)">${last?'Fertig':'Weiter ›'}</button></div><div class="ar2"></div></div>`;
+ const ring=root.querySelector('.ring'),hg=root.querySelector('.hg'),chip=root.querySelector('.chip'),ar=root.querySelector('.ar2');
+ let r=el0.getBoundingClientRect(),top0=70,bot0=innerHeight-96;
+ {const want=innerHeight*.34,dy=r.top+r.height/2-want;if(Math.abs(dy)>30)window.scrollTo({top:scrollY+dy,behavior:'smooth'})}
+ let built=false;const W0=r.width,H0=r.height;
+ const tick=()=>{if(!HP)return;const el=hStep().el();if(!vis(el)){HRAF=requestAnimationFrame(tick);return}
+  const q=el.getBoundingClientRect(),pad=6,inV=q.bottom>top0&&q.top<bot0;
+  ring.style.cssText=`left:${q.left-pad}px;top:${q.top-pad}px;width:${q.width+2*pad}px;height:${q.height+2*pad}px;display:${inV?'block':'none'}`;
+  hg.style.cssText=`left:${q.left}px;top:${q.top}px;width:${q.width}px;height:${q.height}px;display:${inV?'block':'none'}`;
+  if(!built){built=true;const tx=Math.min(q.left+q.width/2,innerWidth-34)-q.left;handLocal(q.width,q.height,tx,hStep().g,hg)}
+  const ch=chip.offsetHeight,cx=Math.min(Math.max(q.left+q.width/2,30),innerWidth-30);
+  let y,below=true;
+  if(inV){below=(q.top+q.height/2)<innerHeight*.5;y=below?q.bottom+pad+12:q.top-pad-12-ch}
+  else{below=q.top>bot0?false:true;y=q.top>bot0?bot0-ch-6:top0+4}
+  y=Math.min(Math.max(y,top0),innerHeight-ch-96);
+  chip.style.top=y+'px';
+  if(inV){ar.style.display='block';ar.style.left=(cx-9-12)+'px';if(below){ar.style.top='-9px';ar.style.bottom='auto';ar.className='ar2'}else{ar.style.bottom='-9px';ar.style.top='auto';ar.className='ar2 dn'}}
+  else ar.style.display='none';
+  HRAF=requestAnimationFrame(tick)};
+ HRAF=requestAnimationFrame(tick)}
+/* Fotos löschen, auch online */
+const fAng=()=>!!(clOk()&&CL.at&&CL.fotos!==false);
+let fBusy=false;
+function fQueue(ids){ids=(ids||[]).filter(Boolean);if(!ids.length)return;CL.del=[...new Set([...(CL.del||[]),...ids])];clSave();fRun()}
+async function fRun(){
+ if(fBusy||!clOk()||!CL.at||!(CL.del&&CL.del.length)||!navigator.onLine)return;fBusy=true;
+ try{const t=await clTok(),ids=[...CL.del],uid0=CL.uid;
+  const r=await clApi('/storage/v1/object/sicherungen',{m:'DELETE',auth:t,json:{prefixes:ids.map(i=>uid0+'/fotos/'+i+'.bin')}});
+  if(r.ok){CL.del=(CL.del||[]).filter(x=>!ids.includes(x));clSave()}
+ }catch(e){}
+ fBusy=false}
+addEventListener('online',()=>{fRun()});
+function fAsk(o){
+ const ang=fAng(),off=!navigator.onLine,n=o.ids.length;
+ const sw=ang?`<div class="sl"><span><b>Auch aus der Sicherung entfernen</b><small id="fsT"></small></span><button type="button" class="sw on" id="fsw" aria-label="Auch aus der Sicherung entfernen" onclick="this.classList.toggle('on');fsTx()"><i></i></button></div>`:'';
+ const info=ang?'':`<p class="mut">Du hast kein Konto oder bist nicht angemeldet. Es gibt hier nichts online zu löschen.</p>`;
+ const ofl=ang&&off?'<p class="mut">Du hast kein Internet. Online wird es später gelöscht, sobald du wieder verbunden bist.</p>':'';
+ const d=document.createElement('div');d.id='fsh';
+ d.innerHTML=`<div class="box" role="dialog" aria-modal="true"><h2>${o.title}</h2><div class="tr">${o.ids.slice(0,6).map(i=>`<img alt="" data-i="${i}">`).join('')}</div><p>${o.text}</p>${info}${sw}${ofl}<div class="warn" id="fsW"></div><p class="mut" style="font-size:.88rem">Sicherungs-Dateien, die du selbst gespeichert hast (Mehr → Sicherung), bleiben so, wie sie sind. Mit ihnen kannst du ${n>1?'die Fotos':'das Foto'} später zurückholen.</p><div class="row"><button class="btn" onclick="fsClose()">Abbrechen</button><button class="btn bad" onclick="fsOk()">Löschen</button></div></div>`;
+ document.body.appendChild(d);window._fo=o;window._fn=n;
+ o.ids.slice(0,6).forEach(async i=>{try{const u=await pGet(i);const im=d.querySelector('img[data-i="'+i+'"]');if(im&&u)im.src=u}catch(e){}});
+ fsTx()}
+function fsOn(){const e=document.getElementById('fsw');return !!(e&&e.classList.contains('on'))}
+function fsTx(){const on=fsOn(),t=document.getElementById('fsT'),w=document.getElementById('fsW'),n=window._fn;
+ if(t)t.textContent=on?'An: Online wird es auch gelöscht.':'Aus: Online bleibt es liegen.';
+ w.style.display=on?'block':'none';w.innerHTML='<b>Achtung:</b> Was online gelöscht ist, kann nicht zurückgeholt werden. Auch „Alten Stand zurückholen“ bringt '+(n>1?'die Fotos':'das Foto')+' nicht wieder.'}
+function fsClose(){const d=document.getElementById('fsh');if(d)d.remove()}
+function fsOk(){const on=fsOn(),o=window._fo;fsClose();o.ok(on)}
+function fToast(on,n){const s=n>1?'Fotos':'Foto';return on?(navigator.onLine?s+' entfernt. Online '+(n>1?'werden sie':'wird es')+' gleich gelöscht.':s+' entfernt. Online '+(n>1?'werden sie':'wird es')+' später gelöscht.'):s+' entfernt.'}
+function visIds(d){return (d.visits||[]).flatMap(v=>v.photos||[])}
+/* Hilfecenter */
+function hSw(on){return `<button type="button" class="sw ${on?'on':''}" aria-label="Hilfen anzeigen" onclick="hTog()"><i></i></button>`}
+function hTog(){S.hilfe=!hOn();save();if(!S.hilfe)hlpStop(false);render()}
+function hWgw(){return `<details class="card" id="wgw"><summary><b>Wann geht was? Wann nicht?</b></summary><div class="wgw"><p><b>Kundentermin starten</b><br>Geht nur, wenn dein Arbeitstag läuft und kein anderer Kundentermin offen ist. Sonst sagt dir ATWork, was fehlt.</p><p><b>Kundentermin planen</b><br>Geht für jeden Tag ab heute. Für einen Tag in der Vergangenheit trägst du einen Arbeitstag nach. Speichern geht nur mit Kunde.</p><p><b>Industrie</b><br>Schalter auf der Kundenseite. An: Aufträge statt Häuser und Wohnungen. Aus: Häuser mit Wohnungen.</p><p><b>Ansprechpartner</b><br>Schalter auf der Kundenseite, neben dem Telefon. Gilt für diesen Kunden. Bei Häusern und Aufträgen gibt es ihn nicht.</p><p><b>Zettel für Wohnung oder Auftrag</b><br>Auf der Seite der Wohnung oder des Auftrags: „Zettel als PDF ansehen“. Er zeigt nur beendete Termine.</p><p><b>Haus, Wohnung oder Auftrag löschen</b><br>Geht nur ohne Termine.</p><p><b>Material</b><br>Die Liste unter Mehr → Material zählt, was du bei Terminen einträgst. Neues Material legst du dort an.</p><p><b>Mitarbeiter</b><br>Unter Mehr → Benutzer anlegen. Alte Termine behalten den Namen.</p></div></details>`}
+function hSetCard(){return `<h2>Hilfen</h2><section class="card"><div class="sl"><span><b>Hilfen anzeigen</b><small>${hOn()?'An: Auf jeder Seite kommt beim ersten Besuch ein kurzer Hinweis.':'Aus: Es kommen keine Hinweise.'}</small></span>${hSw(hOn())}</div><button class="btn wide" style="margin:10px 0 0" onclick="hAgain()">Hilfen noch einmal zeigen</button></section>${hWgw()}`}
+function hAgain(){try{localStorage.removeItem(HK)}catch(e){}S.hilfe=true;save();toast('Die Hilfen kommen wieder, wenn du die Seiten besuchst.');render()}
+let hq='';
+function hcF(q){const SW='wie ich die der das den dem ein eine einen einem für fuer und oder mit von zu zum zur ist sind was wo wann warum kann muss soll man nicht auf im in an bei es mir mich dir mein meine meinen'.split(' ');const W=q.toLowerCase().replace(/[^a-zäöüß0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!SW.includes(w)).map(w=>w.length>6?w.slice(0,w.length-2):w.length>4?w.slice(0,w.length-1):w);if(!W.length)return FAQ;return FAQ.map(f=>{const t=(f[0]+' '+f[1]).toLowerCase();return [W.filter(w=>t.includes(w)).length,f]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+function hcList(L,q){let h='';if(!L.length&&q&&q.trim()){h='<p class="mut">Dazu habe ich keine Antwort gefunden. Hier sind alle Fragen:</p>';L=FAQ}return h+L.map(f=>`<details class="card"><summary><b>${f[0]}</b></summary><p style="margin:8px 0">${f[1]}</p>${HELP[f[2]]?`<button class="btn wide" style="margin:0" onclick="hcShow('${f[2]}')">Zeig es mir</button>`:''}</details>`).join('')}
+function hcS(v){hq=v;const e=document.getElementById('hl');if(e)e.innerHTML=hcList(hcF(v),v)}
+function vHilfe(){return `<h1>Hilfe</h1><section class="card"><input id="hq" type="search" placeholder="Frage suchen …" value="${esc(hq)}" oninput="hcS(this.value)" style="margin:0"></section>
+ <h2>Häufige Fragen</h2><div id="hl">${hcList(hcF(hq),hq)}</div>
+ <h2>Hilfe auf der Seite</h2><section class="card"><p class="mut" style="margin:0 0 8px">Tippe auf eine Zeile. Hand und Pfeil zeigen es dir noch einmal.</p>${Object.keys(PGN).filter(k=>HELP[k]).map(k=>`<button class="hl-li" onclick="hcShow('${k}')"><span><b>${PGN[k]}</b></span><span class="go">›</span></button>`).join('')}</section>
+ <h2>Einstellung</h2><section class="card"><div class="sl"><span><b>Hilfen beim ersten Besuch</b><small>${hOn()?'An':'Aus'}</small></span>${hSw(hOn())}</div></section>${hWgw()}`}
+function hcShow(k){
+ const day=()=>ymd(new Date(Date.now()+864e5)),cs=Object.keys(S.ci||{});
+ const kdN=cs.find(n=>!indOf(n)),kiN=cs.find(n=>indOf(n)),ob=n=>((S.ci[n]||{}).obj||[])[0];
+ const m={heute:()=>go('heute'),tag:()=>{go('heute');cd=day();dv=cd;render()},plan:()=>{go('heute');newPlan(day())},kunden:()=>go('kunden'),
+  kd:()=>{go('kunden');if(kdN)openKd(kdN)},kdInd:()=>{go('kunden');if(kiN)openKd(kiN)},
+  haus:()=>{go('kunden');if(kdN&&ob(kdN)){openKd(kdN);openOb(ob(kdN).n)}},
+  wohnung:()=>{go('kunden');const o=kdN&&ob(kdN);if(o&&o.wo.length){openKd(kdN);openOb(o.n);openWo(0)}},
+  auftrag:()=>{go('kunden');if(kiN&&ob(kiN)){openKd(kiN);openOb(ob(kiN).n)}},zettel:()=>go('zettel'),mehr:()=>go('mehr'),mat:()=>go('mat'),ben:()=>go('ben'),sich:()=>go('sich')};
+ hSkipT=Date.now()+2000;hlpStop(false);(m[k]||(()=>{}))();
+ setTimeout(()=>{LK=pageKey();if(HELP[LK])hlpStart(LK);else toast('Dafür fehlt dir noch '+(k==='kdInd'||k==='auftrag'?'ein Industrie-Kunde mit Auftrag.':k==='haus'||k==='wohnung'?'ein Kunde mit Haus'+(k==='wohnung'?' und Wohnung.':'.'):'die passende Seite.'))},700)}
+/* Sicherung teilen */
+let BKF=null;
+function prepBk(){BKF=null;buildBk().then(f=>{BKF=new File([f],f.name,{type:'text/plain'})}).catch(()=>{})}
+function shareBk(){
+ const m=$('#bk-m');m.textContent='';
+ const go2=async f=>{
+  if(!navigator.canShare||!navigator.canShare({files:[f]})){await exportAll();m.textContent='Teilen geht hier nicht. Ich habe die Sicherung stattdessen in Downloads gespeichert.';return}
+  try{await navigator.share({files:[f],title:'ATWork Sicherung'});S.lastBackup=new Date().toISOString();save();m.textContent='Sicherung geteilt.'}
+  catch(e){if(e&&e.name==='AbortError')return;await exportAll();m.textContent='Teilen ging nicht ('+((e&&e.name)||'Fehler')+'). Ich habe die Sicherung stattdessen in Downloads gespeichert.'}
+ };
+ if(BKF)go2(BKF);else{m.textContent='Einen Moment …';buildBk().then(f=>go2(new File([f],f.name,{type:'text/plain'}))).catch(()=>{m.textContent='Das Sichern hat nicht geklappt.'})}
+}
+const _go=go;go=function(t){_go(t);LK=pageKey();hlpCheck()};
+const _rn=render;render=function(){_rn();if(T==='sich')prepBk();const k=pageKey();if(k!==LK){LK=k;if(!HP||HP.page!==k)hlpCheck()}};
+
 load();applyTheme();readShare();newsStart();if(T==='heute'&&!SH&&S.start&&S.start!=='heute'&&['kunden','zettel'].includes(S.start))T=S.start;render();try{navigator.storage.persist()}catch(e){}
 checkNew();clAuto();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();clAuto()}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));

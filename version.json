@@ -1,9 +1,9 @@
 {
- "version": "2.1.0",
- "datum": "2026-12-19",
+ "version": "2.2.0",
+ "datum": "2026-12-20",
  "aenderungen": [
-  "Neue Einrichtung beim ersten Start in drei kurzen Schritten.",
-  "Beim Start kannst du dich mit deinem Konto anmelden oder eine Sicherung einlesen.",
-  "Der Stundenlohn darf leer bleiben. Dann zeigt die Übersicht keinen Verdienst."
+  "Neu: Hilfen beim ersten Mal auf jeder Seite und ein Hilfecenter mit Fragen und Antworten (Mehr → Hilfe).",
+  "Foto löschen: Auf Wunsch wird das Foto auch aus der Online-Sicherung entfernt.",
+  "Sicherung teilen ist repariert."
  ]
 }
