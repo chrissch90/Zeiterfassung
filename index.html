@@ -385,7 +385,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.2.1';
+const APP_VERSION='2.3.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -808,9 +808,15 @@ function woT(o,w){o.wt=o.wt||{};return o.wt[w]||(o.wt[w]={todos:[]})}
 function todosFor(n,obj,wo){const c=S.ci&&S.ci[n],o=objOf(n,obj);return [...(c?(c.todos||[]):[]),...(o?(o.todos||[]):[]),...(o&&wo&&o.wt&&o.wt[wo]?(o.wt[wo].todos||[]):[])]}
 function showTd(){
  const el=$('#td'),x=cx();if(!el||!x)return;
- const o=todosFor(cname(),x.obj,x.wo).filter(t=>!t.done),pn=!!pl;
- el.innerHTML=o.length?`<div class="card" style="border-left:6px solid var(--sig);padding:10px 14px"><p class="lbl" style="margin-bottom:4px">${pn?'Im Merkzettel offen':'Offene Punkte'}</p>${o.map(t=>pn?`<div class="li"><span>• ${esc(t.t)}</span></div>`:`<div class="li"><input type="checkbox" style="width:24px;min-height:24px;margin:0" onchange="tdDone('${t.id}')"><span>${esc(t.t)}</span></div>`).join('')}</div>`:'';
+ const nm=cname(),o=todosFor(nm,x.obj,x.wo).filter(t=>!t.done),pn=!!pl;
+ if(pn){el.innerHTML=o.length?`<div class="card" style="border-left:6px solid var(--sig);padding:10px 14px"><p class="lbl" style="margin-bottom:4px">Im Merkzettel offen</p>${o.map(t=>`<div class="li"><span>• ${esc(t.t)}</span></div>`).join('')}</div>`:'';return}
+ if(!nm){el.innerHTML='';return}
+ const wo=x.wo&&x.obj?x.wo+', '+x.obj:(x.obj||nm);
+ el.innerHTML=`<h2>Merkzettel</h2><section class="card"${o.length?' style="border-left:6px solid var(--sig)"':''}>${o.map(t=>`<div class="li"><input type="checkbox" style="width:24px;min-height:24px;margin:0" onchange="tdDone('${t.id}')"><span>${esc(t.t)}</span></div>`).join('')||'<p class="mut" style="margin:0 0 8px">Keine offenen Punkte.</p>'}<div class="row" style="margin-top:8px"><input id="td-n" placeholder="Neuer Punkt" style="margin:0" onkeydown="if(event.key===\'Enter\')tdAdd()"><button class="btn" style="flex:0 0 auto" onclick="tdAdd()">Hinzufügen</button></div><p class="mut" style="margin:6px 0 0;font-size:.85rem">Wird gespeichert bei: ${esc(wo)}</p></section>`;
 }
+function tdAdd(){const x=cx(),nm=cname(),i=$('#td-n'),v=i.value.trim();if(!v||!nm)return;
+ S.ci=S.ci||{};const c=S.ci[nm]||(S.ci[nm]={addr:'',tel:'',todos:[]});let t=c;const o=x.obj?objOf(nm,x.obj):null;if(o)t=x.wo?woT(o,x.wo):o;
+ t.todos=t.todos||[];t.todos.push({id:uid(),t:v,done:false});save();showTd();toast('Punkt gespeichert.');const n=$('#td-n');n&&n.focus()}
 function tdDone(id){const x=cx(),t=todosFor(cname(),x.obj,x.wo).find(y=>y.id===id);if(t){t.done=true;save();showTd()}}
 function custData(){const m={};S.days.forEach(d=>d.visits.forEach(v=>{(m[v.customer]=m[v.customer]||[]).push({d,v})}));Object.keys(S.ci||{}).forEach(n=>{if(!m[n])m[n]=[]});return m}
 const vmin=x=>x.v.to?mins(x.v.from,x.v.to):0;
@@ -833,6 +839,7 @@ function vKd(){
   const os=(S.ci[kd]&&S.ci[kd].obj)||[];
   return `<button class="back" onclick="closeKd()">‹ Zurück zu allen Kunden</button><h1>${esc(kd)}</h1>
   ${kdCard(a,'t')}
+  ${zBlock()}
   ${indOf(kd)?aufBlock(os,a):`  <h2>Objekte (Häuser)</h2>${os.map(o=>`<button class="item" data-n="${esc(o.n)}" onclick="openOb(this.dataset.n)"><b>${esc(o.n)}</b><span>${o.wo.length?o.wo.length+' Wohnung'+(o.wo.length===1?'':'en')+', ':''}${a.filter(x=>x.v.obj===o.n).length} Termine</span></button>`).join('')||'<p class="mut">Noch kein Haus. Ein Kunde ohne Haus (z. B. ein Privatkunde) braucht keins. Dann reicht die Adresse.</p>'}
   <section class="card"><div class="row"><input id="no" placeholder="Neues Haus: Straße und Nr." style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="newOb()">Anlegen</button></div></section>`}
   <h2>Termine</h2><section class="card"><p class="mut" style="margin:0">${a.length} Termine, ${fmtMin(a.reduce((s,x)=>s+vmin(x),0))} insgesamt</p></section>
@@ -876,6 +883,7 @@ function vAuf(a){
 function vObj(a){
  const o=objOf(kd,ko),b=a.filter(x=>x.v.obj===ko),used=w=>b.some(x=>x.v.wo===w);
  return `<button class="back" onclick="closeOb()">‹ ${esc(kd)}</button><h1>${esc(ko)}</h1>
+ ${zBlock()}
  ${kdCard([],'t')}
  <h2>Wohnungen</h2><section class="card">${o.wo.map((w,i)=>{const n=((o.wt&&o.wt[w]&&o.wt[w].todos)||[]).filter(t=>!t.done).length,k=b.filter(x=>x.v.wo===w).length;return `<div class="li"><button type="button" class="wr" onclick="openWo(${i})"><b>${esc(w)}</b><span class="mut">${k} ${k===1?'Termin':'Termine'}${n?' · '+n+' offen':''}</span></button><button type="button" class="ib" aria-label="Zettel" onclick="zFor(${i})">${ICON_DOC}</button></div>`}).join('')||'<span class="mut">Noch keine Wohnung.</span>'}
  <div class="row"><input id="o-nw" placeholder="Neue Wohnung, z. B. EG links" style="margin:0"><button class="btn pri" style="flex:0 0 auto" onclick="addWoK()">Hinzufügen</button></div></section>
@@ -1033,12 +1041,32 @@ function zettelHtml(b,projekt,adresse){
  mp.forEach(m=>pg.push(`<div class="ztw"><div class="ztp">${hd}<table class="ztm"><tr class="zhd"><td class="zq"><b>Menge</b></td><td><b>Material</b></td></tr>${m.map(x=>mrow(x[0],x[1])).join('')}</table>${sn()}</div></div>`));
  return pg.join('');
 }
-function zOpen(){
- const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&(x.v.wo||'')===kw);
+function zShow(b,pj,ad){
  const z=Math.min(window.innerWidth,560)-20,sc=z/794;
- $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,o.kz||(kd+' '+ko),indOf(kd)?((S.ci[kd]||{}).addr||''):[ko,kw].filter(Boolean).join(', ')).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,pj,ad).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
  $('#zpv').style.display='block';$('#zpv').scrollTop=0;
 }
+function zOpen(){const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&(x.v.wo||'')===kw);zShow(b,o.kz||(kd+' '+ko),indOf(kd)?((S.ci[kd]||{}).addr||''):[ko,kw].filter(Boolean).join(', '))}
+let zs={k:'',o:'*',w:'*'};
+const zAll=()=>custData()[kd]||[];
+function zOpts(){const all=zAll(),ind=indOf(kd),os=((S.ci[kd]||{}).obj)||[];
+ if(!ko){const so=os.map(o=>({v:o.n,t:o.n,k:all.filter(x=>x.v.obj===o.n).length}));const lo=all.filter(x=>!x.v.obj).length;
+  return {lab:ind?'Auftrag':'Haus',opts:[{v:'*',t:ind?'Alle Aufträge':'Alle Häuser',k:all.length},...so,...(lo?[{v:'',t:ind?'Ohne Auftrag':'Ohne Haus',k:lo}]:[])]}}
+ return null}
+function zWoOpts(){const o=objOf(kd,ko||(zs.o!=='*'&&zs.o!==''?zs.o:'')),all=zAll().filter(x=>ko?x.v.obj===ko:x.v.obj===zs.o);if(!o||indOf(kd)||!(o.wo||[]).length)return null;
+ return [{v:'*',t:'Alle Wohnungen',k:all.length},...o.wo.map(w=>({v:w,t:w,k:all.filter(x=>x.v.wo===w).length})),...(all.some(x=>!x.v.wo)?[{v:'',t:'Ohne Wohnung',k:all.filter(x=>!x.v.wo).length}]:[])]}
+function zSelData(){let b=zAll(),o=ko||(zs.o!=='*'?zs.o:null);
+ if(ko)b=b.filter(x=>x.v.obj===ko);else if(zs.o!=='*')b=b.filter(x=>(x.v.obj||'')===zs.o);
+ if(zs.w!=='*'&&zWoOpts())b=b.filter(x=>(x.v.wo||'')===zs.w);return b}
+function zSet(k,v){zs[k]=v;if(k==='o')zs.w='*';zRef()}
+function zRef(){const e=$('#zb');if(e)e.innerHTML=zInner()}
+function zInner(){const key=kd+'|'+ko;if(zs.k!==key)zs={k:key,o:'*',w:'*'};
+ const b=zSelData(),ms=matSumB(b),mn=Object.keys(ms.cat).length+Object.keys(ms.ex).length,so=zOpts(),sw=zWoOpts();
+ const sel=(id,lab,L,cur)=>`<label>${lab}<select onchange="zSet('${id}',this.value)">${L.map(x=>`<option value="${esc(x.v)}"${x.v===cur?' selected':''}>${esc(x.t)} (${x.k} ${x.k===1?'Termin':'Termine'})</option>`).join('')}</select></label>`;
+ return `${so?sel('o',so.lab+' wählen',so.opts,zs.o):''}${sw?sel('w','Wohnung wählen',sw,zs.w):''}<p class="mut" style="margin:0 0 10px">${b.length?`Zettel: ${b.length} ${b.length===1?'Termin':'Termine'}, ${fmtMin(b.reduce((s,x)=>s+vmin(x),0))}${mn?`, ${mn} ${mn===1?'Material':'Materialien'}`:''}.`:'Dazu gibt es noch keinen Termin. Der Zettel wäre leer.'}</p><button class="btn pri wide" style="margin:0" onclick="zSel()">Zettel als PDF ansehen</button>`}
+function zBlock(){const key=kd+'|'+ko;if(zs.k!==key)zs={k:key,o:'*',w:'*'};return `<h2>Zettel</h2><section class="card" id="zb">${zInner()}</section>`}
+function zSel(){const c=S.ci[kd]||{},o=ko?objOf(kd,ko):(zs.o!=='*'&&zs.o!==''?objOf(kd,zs.o):null),w=zs.w!=='*'&&zWoOpts()?zs.w:'';
+ zShow(zSelData(),o?(o.kz||(kd+' '+o.n)):kd,indOf(kd)||!o?(c.addr||''):[o.n,w].filter(Boolean).join(', '))}
 function zFor(i){kw=objOf(kd,ko).wo[i];zOpen();kw=''}
 function zClose(){$('#zpv').style.display='none';$('#zpv').innerHTML=''}
 function zPrint(){document.body.classList.add('ztp-on');window.print()}
@@ -1277,9 +1305,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.3',t:['Merkzettel beim aktiven Kunden: Du schreibst einen neuen Punkt direkt auf die Termin-Seite. Er wird bei der Wohnung, beim Haus oder beim Kunden gespeichert','Den Merkzettel gibt es jetzt bei jedem Kunden, auch bei Industrie und ohne Haus','Zettel für jeden Kunden: Du wählst zuerst das Haus oder den Auftrag, bei einem Haus auch die Wohnung. Die App zeigt vorher, wie viele Termine und Stunden auf dem Zettel stehen']},
  {v:'2.2',t:['Neu: Hilfen beim ersten Mal. Auf jeder Seite zeigen Hand und Pfeil kurz, wie es geht. Nur ein Mal pro Seite, und nur bei neuer Einrichtung','Neu: Mehr → Hilfe mit Fragen und Antworten, Suche und „Zeig es mir“. Dort holst du jede Hilfe wieder','Die Hilfen schaltest du unter Einstellungen mit einem Schieber an oder aus','Foto löschen: Die App fragt, ob das Foto auch aus der Online-Sicherung entfernt werden soll. Online Gelöschtes kommt nicht zurück','Sicherung teilen (z. B. in Google Drive) ist repariert. Klappt das Teilen nicht, speichert die App die Datei in Downloads','Beim Kunden steht jetzt: Ohne Haus reicht die Adresse','Updates: Die App lädt eine neue Version nicht mehr von selbst. Sie kommt nur, wenn du unter Mehr → Updates auf „Jetzt laden“ tippst']},
  {v:'2.1',t:['Neue Einrichtung beim ersten Start: In drei kurzen Schritten gibst du Name, Firma, Bundesland, Arbeitszeit und Urlaub ein','Wer schon eine Sicherung hat, meldet sich gleich beim Start an oder liest die Sicherung ein','Den Stundenlohn kannst du leer lassen. Dann zeigt die Übersicht keinen Verdienst. Du kannst ihn jederzeit unter Benutzer nachtragen']},
- {v:'2.0',t:['Neu: Konto und Cloud. Mit E-Mail, Passwort und dem Firmen-Code legst du ein Konto an','Sicherung online: Deine Daten werden auf dem Gerät verschlüsselt, bevor sie ins Internet gehen. Nur du kannst sie lesen. Fotos sichert die App auf Wunsch mit','Automatisch sichern: einmal am Tag beim Öffnen der App, wenn Internet da ist. Beides stellst du mit Schiebern ein','Auf einem neuen Handy oder Tablet meldest du dich an und lädst eine Sicherung','Schreibe den Wiederherstellungsschlüssel auf. Damit kommst du an deine Daten, wenn du das Sicherungs-Passwort vergisst','Konto und Cloud ist jetzt mit dem Server verbunden']},
 ];
 const SOON=[];
 let nuFirst=false;
@@ -1874,6 +1902,7 @@ const HELP={
   {el:()=>{return document.querySelector('#ksw')},s:'Industrie',t:'Industrie: Schalte ein, wenn der Kunde keine Häuser und Wohnungen hat, z. B. ein Werk. Dann legst du Aufträge an statt Häuser.',g:'tap'},
   {el:()=>document.querySelector('#app .isw:not(#ksw)'),s:'Ansprechpartner',t:'Ansprechpartner: Schalte ein, wenn mehrere Personen beim Kunden wichtig sind. Dann erscheint eine Liste mit Name, Funktion und Nummer.',g:'tap'},
   {el:()=>{const h=[...document.querySelectorAll('#app h2')].find(x=>/Merkzettel/.test(x.textContent));return h&&h.nextElementSibling},s:'Merkzettel',t:'Merkzettel: Punkte, die du beim nächsten Mal nicht vergessen willst. Mit dem Kästchen hakst du sie ab.',g:'tap'},
+  {el:()=>{const h=[...document.querySelectorAll('#app h2')].find(x=>/^Zettel$/.test(x.textContent));return h&&h.nextElementSibling},s:'Zettel',t:'Wähle zuerst das Haus oder den Auftrag, dann die Wohnung. Unten steht, wie viele Termine auf dem Zettel sind. Dann tippst du auf „Zettel als PDF ansehen“.',g:'tap'},
   {el:()=>document.querySelector('#no'),s:'Neues Haus',t:'Neues Haus: Straße und Nr. tippen, dann Anlegen. Danach legst du im Haus die Wohnungen an.',g:'tap'},
   {el:()=>document.querySelector('#app .item'),s:'Haus öffnen',t:'Tippe auf ein Haus: Du siehst die Wohnungen, die Termine und den Zettel.',g:'tap'}],
  kdInd:[
@@ -1911,7 +1940,7 @@ const HELP={
   {el:()=>btnT('Sicherung teilen'),s:'Sicherung teilen',t:'Schickt die Datei an Google Drive, Dropbox, E-Mail oder eine andere App. Du brauchst dafür kein Konto bei ATWork.',g:'tap'},
   {el:()=>[...document.querySelectorAll('#app label.btn')].find(b=>/einlesen/.test(b.textContent)),s:'Sicherung einlesen',t:'Holt eine gespeicherte Datei zurück in die App. Dabei werden die jetzigen Daten ersetzt.',g:'tap'}]
 };
-const FAQ=[["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Wohnung oder Auftrag öffnen und auf „Zettel als PDF ansehen“ tippen. Beim Haus gibt es für jede Wohnung ein Blatt-Symbol. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
+const FAQ=[["Wie lege ich einen Merkzettel-Punkt an?", "Beim Kunden, Haus oder bei der Wohnung gibt es den Abschnitt „Merkzettel“. Beim aktiven Termin steht das Feld „Neuer Punkt“ gleich auf der Seite. Tippe auf Hinzufügen. Der Punkt wird bei der Wohnung gespeichert, sonst beim Haus, sonst beim Kunden.", "kd"], ["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Öffne den Kunden. Dort steht der Abschnitt „Zettel“. Wähle das Haus oder den Auftrag (und bei einem Haus die Wohnung) und tippe auf „Zettel als PDF ansehen“. Das geht bei jedem Kunden, auch ohne Haus. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
 const PGN={heute:'Heute',tag:'Tag im Kalender',plan:'Termin planen',kunden:'Kunden',kd:'Kunde',kdInd:'Kunde (Industrie)',haus:'Haus',wohnung:'Wohnung',auftrag:'Auftrag',zettel:'Stundenzettel',mehr:'Mehr',mat:'Material',ben:'Benutzer',sich:'Sicherung'};
 const HK='atwork-hilfe',HAND='<svg viewBox="0 0 24 24" width="46" height="46" fill="rgba(255,255,255,.95)" stroke="#0b1420" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';
 function btnT(t){return [...document.querySelectorAll('#app button,#app .btn')].find(b=>b.textContent.includes(t))}

@@ -1,7 +1,9 @@
 {
- "version": "2.2.1",
+ "version": "2.3.0",
  "datum": "2026-12-21",
  "aenderungen": [
-  "Die App lädt eine neue Version nicht mehr von selbst. Sie kommt nur noch, wenn du unter Mehr → Updates auf „Jetzt laden“ tippst."
+  "Neu: Merkzettel beim aktiven Kunden. Neue Punkte schreibst du direkt auf die Termin-Seite.",
+  "Neu: Merkzettel und Zettel gibt es bei jedem Kunden, auch bei Industrie und ohne Haus.",
+  "Neu: Beim Zettel wählst du zuerst das Haus, den Auftrag oder die Wohnung."
  ]
 }
