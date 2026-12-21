@@ -4,14 +4,14 @@ Eine Datei-App ohne Build-Schritt. Veröffentlicht über GitHub Pages aus dem Br
 
 ## Dateien
 - `index.html`: die ganze App (HTML, CSS, JavaScript). Daten liegen im Browser (localStorage, Fotos in IndexedDB).
-- `sw.js`: Service Worker für den Offline-Betrieb. Erst aus dem Speicher, im Hintergrund erneuern.
+- `sw.js`: Service Worker für den Offline-Betrieb. Immer aus dem Speicher, keine Erneuerung im Hintergrund (Updates nur über „Jetzt laden“).
 - `manifest.webmanifest`, `icon-*.png`: Installation als App.
 - `version.json`: Quelle für die Update-Prüfung in den Optionen.
 
 ## Neue Version veröffentlichen (immer alle drei zusammen)
 1. `APP_VERSION` in `index.html` erhöhen.
 2. `version.json`: `version`, `datum` und `aenderungen` (kurze Sätze auf Deutsch, für den Nutzer) anpassen. Die Version muss zu `APP_VERSION` passen.
-3. `CACHE` in `sw.js` hochzählen, wenn sich Dateien der App ändern.
+3. `sw.js` NICHT mehr ändern (ab 2.2.1). Der Offline-Speicher ist fest (`CACHE='atwork-fest'`) und erneuert sich nie von selbst. Eine neue Version holt der Nutzer nur mit „Jetzt laden“ (Mehr → Updates), die App leert dann den Speicher. Neue Dateien nur in `FILES` ergänzen, wenn nötig.
 4. `NEWS` (und bei Bedarf `SOON`) in `index.html` ergänzen: kurze Sätze für das Fenster „Neuigkeiten“. Es liegt offline in der App und kommt nach einem Update einmal. `NEWS` enthält nur die aktuelle und die letzten zwei Versionen (ältere Einträge löschen). `SOON` („Bald“) bei jeder Version prüfen: Fertiges entfernen, nur Geplantes lassen.
 Danach nach `main` pushen. GitHub braucht 1 bis 2 Minuten, die Prüfung sieht die neue Version bis zu 10 Minuten später.
 
