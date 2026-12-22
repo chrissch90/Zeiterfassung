@@ -1,9 +1,9 @@
 {
- "version": "2.3.0",
- "datum": "2026-12-21",
+ "version": "2.4.0",
+ "datum": "2026-12-22",
  "aenderungen": [
-  "Neu: Merkzettel beim aktiven Kunden. Neue Punkte schreibst du direkt auf die Termin-Seite.",
-  "Neu: Merkzettel und Zettel gibt es bei jedem Kunden, auch bei Industrie und ohne Haus.",
-  "Neu: Beim Zettel wählst du zuerst das Haus, den Auftrag oder die Wohnung."
+  "Neu: Teilen. Zettel und Stundenzettel gehen als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps.",
+  "Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei.",
+  "Neu: Knopf Hochladen, noch grau. Er geht an, sobald ATWork Teams fertig ist."
  ]
 }

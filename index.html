@@ -224,7 +224,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 @media print{#ab,.abbtn{display:none!important}}
 #zpv{display:none;position:fixed;inset:0;z-index:150;background:#cfd6dd;overflow:auto;padding:10px}
 #zpv .zbar{position:sticky;top:0;z-index:2;background:#07101a;padding:8px;border-radius:12px;margin:0 0 10px;display:flex;gap:8px}
-#zpv .zbar .btn{margin:0;flex:1}
+#zpv .zbar{gap:6px}#zpv .zbar .btn{margin:0;flex:1 1 0;min-width:0;padding:0 4px;font-size:.78rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px}#zpv .zbar .btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.btn.off{opacity:.45;border-style:dashed}.zbt .btn{flex-direction:column;gap:2px;font-size:.78rem;padding:0 4px;min-height:54px}.zbt .btn span{display:block}
 .ztw{margin:0 auto 10px;width:210mm}
 .ztp{width:210mm;height:297mm;background:#fff;color:#000;font-family:Calibri,Carlito,Arial,sans-serif;padding:10mm 14mm;position:relative;overflow:hidden}
 .zth{display:flex;justify-content:space-between;gap:6mm;font-size:11pt;margin:0 0 6mm 4mm}
@@ -385,7 +385,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.3.0';
+const APP_VERSION='2.4.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1042,8 +1042,8 @@ function zettelHtml(b,projekt,adresse){
  return pg.join('');
 }
 function zShow(b,pj,ad){
- const z=Math.min(window.innerWidth,560)-20,sc=z/794;
- $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+zettelHtml(b,pj,ad).replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
+ const z=Math.min(window.innerWidth,560)-20,sc=z/794,h=zettelHtml(b,pj,ad);ZCUR={h,n:'Zettel '+pj};
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">PDF speichern</button><button class="btn" onclick="zTeil()"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>Teilen</button><button class="btn off" aria-disabled="true" onclick="zUp()"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>Hochladen</button></div>`+h.replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
  $('#zpv').style.display='block';$('#zpv').scrollTop=0;
 }
 function zOpen(){const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&(x.v.wo||'')===kw);zShow(b,o.kz||(kd+' '+ko),indOf(kd)?((S.ci[kd]||{}).addr||''):[ko,kw].filter(Boolean).join(', '))}
@@ -1068,6 +1068,47 @@ function zBlock(){const key=kd+'|'+ko;if(zs.k!==key)zs={k:key,o:'*',w:'*'};retur
 function zSel(){const c=S.ci[kd]||{},o=ko?objOf(kd,ko):(zs.o!=='*'&&zs.o!==''?objOf(kd,zs.o):null),w=zs.w!=='*'&&zWoOpts()?zs.w:'';
  zShow(zSelData(),o?(o.kz||(kd+' '+o.n)):kd,indOf(kd)||!o?(c.addr||''):[o.n,w].filter(Boolean).join(', '))}
 function zFor(i){kw=objOf(kd,ko).wo[i];zOpen();kw=''}
+/* Teilen: Zettel als PDF-Datei (Bild jeder Seite in einer PDF) */
+let ZCUR=null;
+async function zPdfBlob(h){
+ const css=[...document.querySelectorAll('style')].map(x=>x.textContent).join('\n').replace(/@media print\{[\s\S]*?\}\}/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const t=document.createElement('div');t.innerHTML=h;const pages=[...t.querySelectorAll('.ztw')],jp=[];
+ for(const pg of pages){
+  const x=new XMLSerializer().serializeToString(pg);
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="794" height="1123"><foreignObject width="794" height="1123"><div xmlns="http://www.w3.org/1999/xhtml" style="background:#fff;font:16px/1.45 sans-serif"><style>'+css+' .ztw{margin:0!important;zoom:1!important}</style>'+x+'</div></foreignObject></svg>';
+  const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)});
+  const c=document.createElement('canvas');c.width=1588;c.height=2246;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+  const b=await new Promise(ok=>c.toBlob(ok,'image/jpeg',.92));if(!b)throw 0;jp.push(new Uint8Array(await b.arrayBuffer()));
+ }
+ const enc=new TextEncoder(),out=[],off=[];let len=0;
+ const put=d=>{const u=typeof d==='string'?enc.encode(d):d;out.push(u);len+=u.length};
+ const n=jp.length;put('%PDF-1.4\n');
+ const obj=(i,f)=>{off[i]=len;put(i+' 0 obj\n');f();put('\nendobj\n')};
+ obj(1,()=>put('<</Type/Catalog/Pages 2 0 R>>'));
+ obj(2,()=>put('<</Type/Pages/Count '+n+'/Kids['+jp.map((_,k)=>(3+k*3)+' 0 R').join(' ')+']>>'));
+ jp.forEach((d,k)=>{const p=3+k*3;
+  obj(p,()=>put('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I '+(p+2)+' 0 R>>>>/Contents '+(p+1)+' 0 R>>'));
+  const cs='q 595.28 0 0 841.89 0 0 cm /I Do Q';
+  obj(p+1,()=>put('<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream'));
+  obj(p+2,()=>{put('<</Type/XObject/Subtype/Image/Width 1588/Height 2246/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length '+d.length+'>>\nstream\n');put(d);put('\nendstream')});
+ });
+ const xr=len,m=3+n*3;put('xref\n0 '+m+'\n0000000000 65535 f \n');
+ for(let i=1;i<m;i++)put(String(off[i]).padStart(10,'0')+' 00000 n \n');
+ put('trailer\n<</Size '+m+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
+ return new Blob(out,{type:'application/pdf'});
+}
+async function zTeil(){
+ if(!ZCUR){return}
+ toast('PDF wird gemacht …');
+ try{
+  const b=await zPdfBlob(ZCUR.h),nm=(ZCUR.n.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()||'Zettel')+'.pdf',f=new File([b],nm,{type:'application/pdf'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){if(e&&e.name==='AbortError')return;throw e}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('Teilen geht hier nicht. Ich habe die PDF in Downloads gespeichert.');
+ }catch(e){toast('Das Teilen hat nicht geklappt. Nimm „PDF speichern“.')}
+}
+function zTeilMz(){ZCUR={h:mzHtml(zm),n:'Stundenzettel '+zm};zTeil()}
+function zUp(){toast('Hochladen kommt mit ATWork Teams. Dann gehen Stunden- und Materialzettel mit einem Tipp zusammen an deine Firma.')}
 function zClose(){$('#zpv').style.display='none';$('#zpv').innerHTML=''}
 function zPrint(){document.body.classList.add('ztp-on');window.print()}
 window.addEventListener('afterprint',()=>document.body.classList.remove('ztp-on'));
@@ -1305,9 +1346,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander']},
  {v:'2.3',t:['Merkzettel beim aktiven Kunden: Du schreibst einen neuen Punkt direkt auf die Termin-Seite. Er wird bei der Wohnung, beim Haus oder beim Kunden gespeichert','Den Merkzettel gibt es jetzt bei jedem Kunden, auch bei Industrie und ohne Haus','Zettel für jeden Kunden: Du wählst zuerst das Haus oder den Auftrag, bei einem Haus auch die Wohnung. Die App zeigt vorher, wie viele Termine und Stunden auf dem Zettel stehen']},
  {v:'2.2',t:['Neu: Hilfen beim ersten Mal. Auf jeder Seite zeigen Hand und Pfeil kurz, wie es geht. Nur ein Mal pro Seite, und nur bei neuer Einrichtung','Neu: Mehr → Hilfe mit Fragen und Antworten, Suche und „Zeig es mir“. Dort holst du jede Hilfe wieder','Die Hilfen schaltest du unter Einstellungen mit einem Schieber an oder aus','Foto löschen: Die App fragt, ob das Foto auch aus der Online-Sicherung entfernt werden soll. Online Gelöschtes kommt nicht zurück','Sicherung teilen (z. B. in Google Drive) ist repariert. Klappt das Teilen nicht, speichert die App die Datei in Downloads','Beim Kunden steht jetzt: Ohne Haus reicht die Adresse','Updates: Die App lädt eine neue Version nicht mehr von selbst. Sie kommt nur, wenn du unter Mehr → Updates auf „Jetzt laden“ tippst']},
- {v:'2.1',t:['Neue Einrichtung beim ersten Start: In drei kurzen Schritten gibst du Name, Firma, Bundesland, Arbeitszeit und Urlaub ein','Wer schon eine Sicherung hat, meldet sich gleich beim Start an oder liest die Sicherung ein','Den Stundenlohn kannst du leer lassen. Dann zeigt die Übersicht keinen Verdienst. Du kannst ihn jederzeit unter Benutzer nachtragen']},
 ];
 const SOON=[];
 let nuFirst=false;
@@ -1721,8 +1762,8 @@ function mzHtml(m){
  <tr class="zmh">${th.map(x=>`<td>${x}</td>`).join('')}</tr>
  ${z.rows.map(o=>`<tr class="${o.line?'zwe':''}"><td>${o.d}</td><td>${o.st}</td><td>${o.en}</td><td>${o.pa}</td><td>${c(o.az)}</td><td class="zk">${o.uk}</td><td>${c(o.ue)}</td><td>${c(o.abb)}</td><td class="zb">${esc(o.bs)}</td></tr>`).join('')}
  <tr class="zmf"><td colspan="4" style="text-align:left">Gesamtstunden:</td><td>${c(z.sa)}</td><td></td><td>${c(z.su)}</td><td>${c(z.sb)}</td><td></td></tr></table></div></div>`}
-function mzOpen(){const sc=(Math.min(window.innerWidth,560)-20)/794;
- $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">Als PDF speichern</button></div>`+mzHtml(zm).replace('class="ztw"',`class="ztw" style="zoom:${sc}"`);
+function mzOpen(){const sc=(Math.min(window.innerWidth,560)-20)/794,h=mzHtml(zm);ZCUR={h,n:'Stundenzettel '+zm};
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">PDF speichern</button><button class="btn" onclick="zTeil()"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>Teilen</button><button class="btn off" aria-disabled="true" onclick="zUp()"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>Hochladen</button></div>`+h.replace('class="ztw"',`class="ztw" style="zoom:${sc}"`);
  $('#zpv').style.display='block';$('#zpv').scrollTop=0}
 /* Benutzer */
 function vBen(){
@@ -1780,7 +1821,7 @@ function vZettel(){
   ${o?`<div class="c"><div class="mut">${d.pause?'Pause '+d.pause+' min':'Keine Pause'}</div>${d.visits.map(v=>`<div class="vis"><b>${esc(vloc(v))}</b>, ${v.from} bis ${v.to||'offen'}${(v.works||[]).length?'<br>Arbeiten: '+esc(v.works.join(', ')):''}${(v.mats||[]).length?'<br>Material: '+esc(matStr(v)):''}${v.note?'<br>Bemerkung: '+esc(v.note):''}</div>`).join('')}<span class="go" onclick="event.stopPropagation();go('heute');pickD('${d.date}')">Tag öffnen ›</span></div>`:''}</button>`});
  return `<h1>Stundenzettel</h1><div class="zmo noprint"><button class="btn" aria-label="Voriger Monat" onclick="zMv(-1)">‹</button><b>${MN[M-1]} ${Y}</b><button class="btn" aria-label="Nächster Monat" onclick="zMv(1)">›</button></div>
  <div class="zsum"><span class="g">${nf.format(t.h)} h</span><span>${ds.length} ${ds.length===1?'Tag':'Tage'}</span>${chip('u','Urlaub',cn('urlaub'))}${chip('k','Krank',cn('krank'))}${chip('f','Feiertag',cn('feiertag'))}${chip('a','Abbau',cn('abbau'))}</div>
- <div class="zbt noprint"><button class="btn pri" onclick="mzOpen()">${ICON_DOC}<span>PDF ansehen</span></button><button class="btn" onclick="cp()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Text kopieren</span></button></div>
+ <div class="zbt noprint"><button class="btn pri" onclick="mzOpen()">${ICON_DOC}<span>PDF ansehen</span></button><button class="btn" onclick="zTeilMz()"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg><span>Teilen</span></button><button class="btn off" aria-disabled="true" onclick="zUp()"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg><span>Hochladen</span></button><button class="btn" onclick="cp()"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>Text kopieren</span></button></div>
  ${out||'<p class="mut">Für diesen Monat gibt es keine Arbeitstage.</p>'}
  <details class="noprint" id="dt" style="margin-top:14px"><summary class="mut">Text anzeigen</summary><textarea id="tx" readonly style="min-height:160px">${esc(zText())}</textarea></details>`;
 }
@@ -1940,7 +1981,8 @@ const HELP={
   {el:()=>btnT('Sicherung teilen'),s:'Sicherung teilen',t:'Schickt die Datei an Google Drive, Dropbox, E-Mail oder eine andere App. Du brauchst dafür kein Konto bei ATWork.',g:'tap'},
   {el:()=>[...document.querySelectorAll('#app label.btn')].find(b=>/einlesen/.test(b.textContent)),s:'Sicherung einlesen',t:'Holt eine gespeicherte Datei zurück in die App. Dabei werden die jetzigen Daten ersetzt.',g:'tap'}]
 };
-const FAQ=[["Wie lege ich einen Merkzettel-Punkt an?", "Beim Kunden, Haus oder bei der Wohnung gibt es den Abschnitt „Merkzettel“. Beim aktiven Termin steht das Feld „Neuer Punkt“ gleich auf der Seite. Tippe auf Hinzufügen. Der Punkt wird bei der Wohnung gespeichert, sonst beim Haus, sonst beim Kunden.", "kd"], ["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Öffne den Kunden. Dort steht der Abschnitt „Zettel“. Wähle das Haus oder den Auftrag (und bei einem Haus die Wohnung) und tippe auf „Zettel als PDF ansehen“. Das geht bei jedem Kunden, auch ohne Haus. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
+const FAQ=[["Wie schicke ich einen Zettel weiter?", "Öffne den Zettel und tippe auf Teilen. Die App macht eine PDF-Datei. Dann wählst du, wohin sie geht, zum Beispiel WhatsApp, E-Mail oder Drive. Beim Kunden sind Stunden- und Materialzettel in einer Datei. Den Stundenzettel kannst du auch auf der Seite Stundenzettel teilen. Der Knopf Hochladen ist noch grau. Er geht an, wenn ATWork Teams fertig ist.", "zettel"],
+["Wie lege ich einen Merkzettel-Punkt an?", "Beim Kunden, Haus oder bei der Wohnung gibt es den Abschnitt „Merkzettel“. Beim aktiven Termin steht das Feld „Neuer Punkt“ gleich auf der Seite. Tippe auf Hinzufügen. Der Punkt wird bei der Wohnung gespeichert, sonst beim Haus, sonst beim Kunden.", "kd"], ["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Öffne den Kunden. Dort steht der Abschnitt „Zettel“. Wähle das Haus oder den Auftrag (und bei einem Haus die Wohnung) und tippe auf „Zettel als PDF ansehen“. Das geht bei jedem Kunden, auch ohne Haus. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
 const PGN={heute:'Heute',tag:'Tag im Kalender',plan:'Termin planen',kunden:'Kunden',kd:'Kunde',kdInd:'Kunde (Industrie)',haus:'Haus',wohnung:'Wohnung',auftrag:'Auftrag',zettel:'Stundenzettel',mehr:'Mehr',mat:'Material',ben:'Benutzer',sich:'Sicherung'};
 const HK='atwork-hilfe',HAND='<svg viewBox="0 0 24 24" width="46" height="46" fill="rgba(255,255,255,.95)" stroke="#0b1420" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';
 function btnT(t){return [...document.querySelectorAll('#app button,#app .btn')].find(b=>b.textContent.includes(t))}
