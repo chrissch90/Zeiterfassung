@@ -236,7 +236,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 .zsn{position:absolute;bottom:6mm;right:14mm;font-size:12pt}
 @media print{@page{size:A4;margin:0}html:has(body.ztp-on),body.ztp-on{background:#fff!important;padding:0!important}body.ztp-on #app,body.ztp-on nav,body.ztp-on #toast,body.ztp-on #ab,body.ztp-on #zpv .zbar{display:none!important}body.ztp-on #zpv{display:block!important;position:static;padding:0;background:#fff;overflow:visible}body.ztp-on .ztw{margin:0;zoom:1!important;page-break-after:always;break-after:page}}
 
-.toast{position:fixed;left:16px;right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:20;padding:12px 14px;border-radius:12px;background:#0b1522;border:1px solid #6bbcff;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 22px rgba(60,160,255,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:9700;padding:12px 14px;border-radius:12px;background:#0b1522;border:1px solid #6bbcff;color:#fff;font-weight:600;text-align:center;box-shadow:0 0 22px rgba(60,160,255,.45);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s}
 .toast.on{opacity:1;transform:none}
 .pulse{animation:pls 0.7s ease-in-out 3}
 @keyframes pls{0%,100%{box-shadow:0 0 20px rgba(60,160,255,.4)}50%{box-shadow:0 0 0 4px rgba(242,183,5,.9),0 0 30px rgba(242,183,5,.7)}}
@@ -385,7 +385,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.4.0';
+const APP_VERSION='2.4.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1346,7 +1346,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander']},
+ {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander','Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht']},
  {v:'2.3',t:['Merkzettel beim aktiven Kunden: Du schreibst einen neuen Punkt direkt auf die Termin-Seite. Er wird bei der Wohnung, beim Haus oder beim Kunden gespeichert','Den Merkzettel gibt es jetzt bei jedem Kunden, auch bei Industrie und ohne Haus','Zettel für jeden Kunden: Du wählst zuerst das Haus oder den Auftrag, bei einem Haus auch die Wohnung. Die App zeigt vorher, wie viele Termine und Stunden auf dem Zettel stehen']},
  {v:'2.2',t:['Neu: Hilfen beim ersten Mal. Auf jeder Seite zeigen Hand und Pfeil kurz, wie es geht. Nur ein Mal pro Seite, und nur bei neuer Einrichtung','Neu: Mehr → Hilfe mit Fragen und Antworten, Suche und „Zeig es mir“. Dort holst du jede Hilfe wieder','Die Hilfen schaltest du unter Einstellungen mit einem Schieber an oder aus','Foto löschen: Die App fragt, ob das Foto auch aus der Online-Sicherung entfernt werden soll. Online Gelöschtes kommt nicht zurück','Sicherung teilen (z. B. in Google Drive) ist repariert. Klappt das Teilen nicht, speichert die App die Datei in Downloads','Beim Kunden steht jetzt: Ohne Haus reicht die Adresse','Updates: Die App lädt eine neue Version nicht mehr von selbst. Sie kommt nur, wenn du unter Mehr → Updates auf „Jetzt laden“ tippst']},
 ];

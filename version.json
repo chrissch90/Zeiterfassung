@@ -1,9 +1,7 @@
 {
- "version": "2.4.0",
+ "version": "2.4.1",
  "datum": "2026-12-22",
  "aenderungen": [
-  "Neu: Teilen. Zettel und Stundenzettel gehen als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps.",
-  "Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei.",
-  "Neu: Knopf Hochladen, noch grau. Er geht an, sobald ATWork Teams fertig ist."
+  "Korrigiert: Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht."
  ]
 }
