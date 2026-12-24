@@ -351,7 +351,8 @@ html.hell .hl-li{border-color:#d3deea}html.hell .hl-li .ico{background:#e4eefb;c
 html.hell #fsh .box{background:#fff}html.hell #fsh .warn{background:#fdeaea;border-color:#e3a5a5}
 html.hell #hlp .chip .dots i.on{background:#F2B705}
 #wgw summary{min-height:44px;display:flex;align-items:center;cursor:pointer}.wgw p{margin:0 0 10px;font-size:.95rem;line-height:1.4}
-
+.er-row{display:flex;align-items:center;gap:10px;margin:8px 0 0}.er-row label{flex:1;font-size:.95rem}.er-row select,.er-row input{width:auto;min-width:110px;margin:0}
+.er-off{opacity:.45;pointer-events:none}.er-d{margin:12px 0 0}.er-d summary{cursor:pointer;padding:6px 0;list-style:none;display:flex;justify-content:space-between;align-items:center}.er-d summary::-webkit-details-marker{display:none}.er-d summary::after{content:'›';font-size:1.4rem;transform:rotate(90deg);color:var(--mut)}.er-d[open] summary::after{transform:rotate(-90deg)}.er-d>.er-r:first-of-type{margin-top:6px}.er-h{font-weight:700;font-size:1.02rem;margin:16px 0 6px}.er-r{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 8px}.er-r b{display:block}.er-r span{display:block;color:var(--mut);margin-top:2px}
 </style>
 </head>
 <body>
@@ -385,7 +386,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.6.0';
+const APP_VERSION='2.7.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -403,7 +404,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const mins=(a,b)=>{const x=a.split(':').map(Number),y=b.split(':').map(Number);let m=(y[0]*60+y[1])-(x[0]*60+x[1]);if(m<0)m+=1440;return m};
 const dh=d=>d.end?Math.max(mins(d.start,d.end)-(Number(d.pause)||0),0)/60:0;
 const fmtMin=m=>Math.floor(m/60)+' h '+pad(m%60)+' min';
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}erSoon()}
 function load(){try{const r=localStorage.getItem(KEY);if(r){S=Object.assign(S,JSON.parse(r));S.days.forEach(d=>d.visits.forEach(v=>{if(!Array.isArray(v.mats)){v.mats=v.materials?[{q:'',n:v.materials}]:[];delete v.materials}}))}}catch(e){}einFix()}
 const openDay=()=>S.days.find(d=>!d.end);
 function go(t){apE=null;if(nuFirst||t==='neu')newsMark();nuFirst=false;ubFirst=false;T=t;if(t!=='kunden'){ked=false;kdE=false}pl=null;ve=null;de=null;ab=null;dv=null;render();window.scrollTo(0,0);
@@ -1225,7 +1226,7 @@ function vPlan(){
 }
 function savePlan(){
  const c=$('#v-c').value.trim();if(!c){toast('Bitte einen Kunden wählen.');return}
- const ob=objOf(c,pl.obj),p={id:pl.id||uid(),date:pl.date,time:$('#p-t').value||'',customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(pl.wo)?pl.wo:'',note:$('#p-n').value.trim()};
+ const ob=objOf(c,pl.obj),p={id:pl.id||uid(),date:pl.date,time:$('#p-t').value||'',customer:c,obj:ob?ob.n:'',wo:ob&&ob.wo.includes(pl.wo)?pl.wo:'',note:$('#p-n').value.trim(),made:(pl.id&&pl.made)||ymd(new Date())};
  S.ci=S.ci||{};if(!S.ci[c])S.ci[c]={addr:'',tel:'',todos:[]};
  const a=plans(),i=a.findIndex(x=>x.id===p.id);if(i>=0)a[i]=p;else a.push(p);
  save();pl=null;render();window.scrollTo(0,0);
@@ -1384,6 +1385,87 @@ function stTog(id){
  else if(id==='wo')S.zwoche=!S.zwoche;
  else if(id==='ue')S.ueStart=S.ueStart===false;
  save();applyTheme();render()}
+
+/* Erinnerungen (nur in der ATWork-App für Android, im Browser unsichtbar) */
+var erT=0,erOpen=false;
+function erNat(){return !!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())}
+function erLN(){return window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.LocalNotifications}
+const erC=()=>S.er||(S.er={on:false,termin:true,merk:true,ende:true,min:30});
+function erSoon(){if(!erNat())return;clearTimeout(erT);erT=setTimeout(erRun,1500)}
+const erD=(dt,tm)=>new Date(dt+'T'+(tm||'00:00')+':00');
+function erPlanTimes(p,now){
+ const out=[];if(!p.time)return out;const t0=erD(p.date,p.time);if(isNaN(t0))return out;
+ const lead=Math.round((erD(p.date,'12:00')-erD(p.made||ymd(now),'12:00'))/864e5),h1=new Date(+t0-36e5);
+ if(lead>=3){let t=new Date(+t0-864e5);const D=ymd(t),r=wzRowFor(D),tm=hm(t);
+  if(r&&!r.free&&!holName(D)&&tm>=r.st&&tm<=r.en)t=new Date(+erD(D,r.en)+72e5);
+  else if(t.getDay()===0&&tm<'18:00')t=erD(D,'18:00');
+  if(t>now&&t<h1)out.push({at:t,k:'tag'})}
+ if(h1>now)out.push({at:h1,k:'std'});
+ return out}
+function erBody(p,mz){
+ let b=p.time+' Uhr · '+planTxt(p);if(p.note)b+='\n'+p.note;
+ if(mz){const o=todosFor(p.customer,p.obj,p.wo).filter(t=>!t.done).map(t=>t.t);if(o.length)b+='\nOffen: '+o.slice(0,5).join(', ')+(o.length>5?' und '+(o.length-5)+' weitere':'')}
+ return b}
+async function erRun(){
+ const LN=erLN();if(!LN)return;
+ try{
+  const pe=await LN.getPending();
+  if(pe&&pe.notifications&&pe.notifications.length)await LN.cancel({notifications:pe.notifications.map(n=>({id:n.id}))});
+  const c=S.er;if(!c||!c.on)return;
+  const now=new Date(),lim=+now+30*864e5,list=[];let dirty=false;
+  if(c.termin!==false)plans().forEach((p,i)=>{
+   if(!p.made){p.made=ymd(now);dirty=true}
+   erPlanTimes(p,now).forEach(x=>{if(+x.at<lim)list.push({id:100+i*2+(x.k==='tag'?0:1),at:x.at,title:x.k==='tag'?'Termin morgen':'Termin in 1 Stunde',body:erBody(p,c.merk!==false)})})});
+  if(dirty)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  if(c.ende!==false){const od=openDay();if(od){const r=wzRowFor(od.date);if(r&&!r.free){const at=new Date(+erD(od.date,r.en)+(Number(c.min)||30)*6e4);if(at>now)list.push({id:1,at,title:'Arbeitstag noch offen',body:'Dein Arbeitstag läuft noch. Hast du vergessen, ihn zu beenden?'})}}}
+  if(!list.length)return;
+  await LN.createChannel({id:'atwork',name:'ATWork Erinnerungen',importance:4,visibility:1});
+  await LN.schedule({notifications:list.map(n=>({id:n.id,title:n.title,body:n.body,channelId:'atwork',schedule:{at:n.at,allowWhileIdle:true}}))});
+ }catch(e){try{console.log('Erinnerungen:',e&&e.message||e)}catch(x){}}}
+async function erAsk(){
+ const LN=erLN();if(!LN){toast('Das geht nur in der ATWork-App für Android.');return false}
+ try{let p=await LN.checkPermissions();if(p.display!=='granted')p=await LN.requestPermissions();
+  if(p.display!=='granted'){toast('Ohne Erlaubnis kann ATWork nichts melden. Du kannst sie in den Handy-Einstellungen geben.');return false}return true}catch(e){return false}}
+async function erTog(k){
+ const c=erC();
+ if(k==='on'){if(!c.on){if(!(await erAsk()))return;c.on=true}else c.on=false}
+ else if(k==='termin')c.termin=c.termin===false;
+ else if(k==='merk')c.merk=c.merk===false;
+ else if(k==='ende')c.ende=c.ende===false;
+ save();render()}
+function erMin(v){erC().min=+v;save();render()}
+async function erTest(k){
+ const LN=erLN();if(!LN)return;
+ const T={tag:['Termin morgen','08:00 Uhr · Max Mustermann, Haus 4\nOffen: Dosen setzen, Leitung prüfen'],std:['Termin in 1 Stunde','08:00 Uhr · Max Mustermann, Haus 4'],ende:['Arbeitstag noch offen','Dein Arbeitstag läuft noch. Hast du vergessen, ihn zu beenden?']}[k];
+ try{await LN.createChannel({id:'atwork',name:'ATWork Erinnerungen',importance:4,visibility:1});
+  await LN.schedule({notifications:[{id:9000,title:T[0],body:T[1],channelId:'atwork',schedule:{at:new Date(Date.now()+5000),allowWhileIdle:true}}]});
+  toast('Die Beispiel-Meldung kommt in 5 Sekunden. Du kannst die App schließen.')}catch(e){toast('Das hat nicht geklappt.')}}
+function erSw(k,a){return `<button type="button" class="sw ${k?'on':''}" aria-label="${a}" onclick="erTog('${a}')"><i></i></button>`}
+function vErin(){
+ if(!erNat())return '';
+ const c=erC(),off=c.on?'':' er-off',bt=(k,l)=>`<button class="btn wide" style="margin:10px 0 0" onclick="erTest('${k}')">${l}</button>`;
+ return `<h2 id="erin">Erinnerungen</h2>
+ <p class="mut">ATWork meldet sich bei dir, auch ohne Internet.</p>
+ <section class="card"><div class="sl"><span><b>Erinnerungen</b><small>${c.on?'An: ATWork darf dir Meldungen schicken.':'Aus: Es kommen keine Meldungen.'}</small></span>${erSw(c.on,'on')}</div></section>
+ <div class="${off}">
+ <div class="er-h">Kundentermine</div>
+ <section class="card"><div class="sl"><span><b>Vor dem Termin</b><small>Du bekommst eine Meldung vor jedem geplanten Termin.</small></span>${erSw(c.termin!==false,'termin')}</div>
+ <div class="${c.termin!==false?'':'er-off'}">
+ <details class="er-d" ${erOpen?'open':''} ontoggle="erOpen=this.open"><summary><b>So oft meldet sich ATWork</b></summary>
+ <div class="er-r"><b>Termin mit mindestens 3 Tagen Vorlauf</b><span>Meldung 1 Tag vorher und 1 Stunde vorher</span></div><div class="er-r"><b>Termin mit weniger Vorlauf, auch für denselben Tag</b><span>Meldung 1 Stunde vorher</span></div>
+ <p class="mut" style="margin:8px 0 0">Vorlauf heißt: So viele Tage vor dem Termin hast du ihn angelegt.</p>
+ </details>
+ ${bt('tag','Beispiel: 1 Tag vorher')}${bt('std','Beispiel: 1 Stunde vorher')}</div></section>
+ <div class="er-h">Merkzettel</div>
+ <section class="card"><div class="sl"><span><b>Offene Punkte dazu</b><small>${c.merk!==false?'An: Die Meldung nennt die offenen Merkzettel-Punkte.':'Aus: Die Meldung nennt nur den Termin.'}</small></span>${erSw(c.merk!==false,'merk')}</div>
+ <p class="mut" style="margin:6px 0 0">Das kommt mit denselben Meldungen wie oben. Es stehen nur die Punkte darin, die zu Kunde und Auftrag (oder Haus und Wohnung) dieses Termins gehören. Ist nichts offen, steht dort nichts.</p></section>
+ <div class="er-h">Arbeitsende vergessen</div>
+ <section class="card"><div class="sl"><span><b>Arbeitstag noch offen</b><small>Du bekommst eine Meldung, wenn dein Arbeitstag nach dem Ende noch läuft.</small></span>${erSw(c.ende!==false,'ende')}</div>
+ <div class="er-row ${c.ende!==false?'':'er-off'}"><label>Melden nach dem Ende</label><select onchange="erMin(this.value)">${[15,30,60].map(m=>`<option value="${m}" ${(Number(c.min)||30)===m?'selected':''}>${m} Minuten</option>`).join('')}</select></div>
+ <p class="mut" style="margin:8px 0 0">Das Ende nimmt ATWork aus deiner Arbeitszeit. Beendest du den Tag, ist die Meldung weg.</p>${bt('ende','Beispiel-Meldung zeigen')}</section>
+ </div>
+ <div class="er-h">Damit es pünktlich klappt</div>
+ <section class="card"><p style="margin:0 0 6px"><b>Samsung-Handy:</b> Android kann Meldungen verzögern, wenn es Akku sparen will.</p><p class="mut" style="margin:0">Gehe zu Einstellungen → Apps → ATWork → Akku und wähle „Nicht eingeschränkt“. Öffne ATWork außerdem ab und zu, damit die Meldungen zu deinen Terminen passen.</p></section>`}
 function stWarn(n){S.sichTage=n;save();render()}
 function stStart(v){S.start=v;save();render()}
 function vSet(){
@@ -1397,7 +1479,7 @@ function vSet(){
  <h2>Verhalten</h2><section class="card"><p class="lbl" style="margin-top:0">Sicherungs-Warnung nach</p><div class="seg">${[[3,'3 Tagen'],[7,'7 Tagen'],[14,'14 Tagen'],[0,'Aus']].map(x=>`<button type="button" class="${w===x[0]?'on':''}" onclick="stWarn(${x[0]})">${x[1]}</button>`).join('')}</div>
  <label style="margin-top:14px">Die App startet mit<select onchange="stStart(this.value)">${[['heute','Heute'],['kunden','Kunden'],['zettel','Stundenzettel']].map(x=>`<option value="${x[0]}" ${st===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label></section>
  ${hSetCard()}
- <h2>Mehr</h2><section class="card"><button type="button" class="sl" style="width:100%;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer" onclick="go('ben')"><span><b>Benutzer</b><small>Name, Lohn, Arbeitszeit, Urlaub, Mitarbeiter</small></span><span style="flex:0;color:var(--ac);font-size:1.4rem">›</span></button></section>`}
+ <h2>Mehr</h2><section class="card"><button type="button" class="sl" style="width:100%;font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer" onclick="go('ben')"><span><b>Benutzer</b><small>Name, Lohn, Arbeitszeit, Urlaub, Mitarbeiter</small></span><span style="flex:0;color:var(--ac);font-size:1.4rem">›</span></button></section>${vErin()}`}
 
 /* Übersicht */
 let ubM='',ubShow=false,ubFirst=false;
@@ -1436,9 +1518,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.7',t:['Neu: Erinnerungen in der ATWork-App für Android. Unter Einstellungen → Erinnerungen meldet sich ATWork vor Kundenterminen (1 Tag und 1 Stunde vorher) und, wenn du das Ende deines Arbeitstags vergessen hast. Auf Wunsch stehen die offenen Merkzettel-Punkte des Termins in der Meldung','Im Browser gibt es die Erinnerungen nicht']},
  {v:'2.6',t:['Kundenzettel: Auf dem Stundenzettel stehen jetzt alle Mitarbeiter, die du unter Mehr → Benutzer angelegt hast. Stunden stehen nur bei denen, die dabei waren. Das gilt auch für die PDF und die Excel-Datei']},
  {v:'2.5',t:['Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf „Teilen“ und wählst „Als PDF senden“ oder „Als xlsx senden“. Die Excel-Datei sieht aus wie der Zettel: Stundenzettel und Materialzettel auf zwei Blättern, ohne Formeln','Die Monatszettel gibt es weiter nur als PDF','Der Hinweis heißt jetzt „PDF wird erstellt …“','Korrigiert: Geht das Teilen der Excel-Datei nicht, speichert die App sie jetzt in Downloads']},
- {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander','Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht']},
 ];
 const SOON=[];
 let nuFirst=false;
@@ -2071,7 +2153,7 @@ const HELP={
   {el:()=>btnT('Sicherung teilen'),s:'Sicherung teilen',t:'Schickt die Datei an Google Drive, Dropbox, E-Mail oder eine andere App. Du brauchst dafür kein Konto bei ATWork.',g:'tap'},
   {el:()=>[...document.querySelectorAll('#app label.btn')].find(b=>/einlesen/.test(b.textContent)),s:'Sicherung einlesen',t:'Holt eine gespeicherte Datei zurück in die App. Dabei werden die jetzigen Daten ersetzt.',g:'tap'}]
 };
-const FAQ=[["Wie schicke ich einen Zettel weiter?", "Öffne den Zettel und tippe auf Teilen. Beim Kunden fragt die App: Als PDF senden oder Als xlsx senden (Excel). Dann wählst du, wohin die Datei geht, zum Beispiel WhatsApp, E-Mail oder Drive. Beim Kunden sind Stunden- und Materialzettel in einer Datei. Den Stundenzettel (Monat) kannst du auf der Seite Stundenzettel teilen, den gibt es nur als PDF. Der Knopf Hochladen ist noch grau. Er geht an, wenn ATWork Teams fertig ist.", "zettel"],
+const FAQ=[["Wie bekomme ich Erinnerungen?", "Erinnerungen gibt es in der ATWork-App für Android. Gehe zu Mehr → Einstellungen und ganz nach unten zu Erinnerungen. Schalte sie ein und erlaube die Meldungen. Dann meldet sich ATWork vor deinen Kundenterminen und wenn du das Ende deines Arbeitstags vergessen hast. Im Browser gibt es die Erinnerungen nicht."],["Wie schicke ich einen Zettel weiter?", "Öffne den Zettel und tippe auf Teilen. Beim Kunden fragt die App: Als PDF senden oder Als xlsx senden (Excel). Dann wählst du, wohin die Datei geht, zum Beispiel WhatsApp, E-Mail oder Drive. Beim Kunden sind Stunden- und Materialzettel in einer Datei. Den Stundenzettel (Monat) kannst du auf der Seite Stundenzettel teilen, den gibt es nur als PDF. Der Knopf Hochladen ist noch grau. Er geht an, wenn ATWork Teams fertig ist.", "zettel"],
 ["Wie lege ich einen Merkzettel-Punkt an?", "Beim Kunden, Haus oder bei der Wohnung gibt es den Abschnitt „Merkzettel“. Beim aktiven Termin steht das Feld „Neuer Punkt“ gleich auf der Seite. Tippe auf Hinzufügen. Der Punkt wird bei der Wohnung gespeichert, sonst beim Haus, sonst beim Kunden.", "kd"], ["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Öffne den Kunden. Dort steht der Abschnitt „Zettel“. Wähle das Haus oder den Auftrag (und bei einem Haus die Wohnung) und tippe auf „Zettel als PDF ansehen“. Das geht bei jedem Kunden, auch ohne Haus. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
 const PGN={heute:'Heute',tag:'Tag im Kalender',plan:'Termin planen',kunden:'Kunden',kd:'Kunde',kdInd:'Kunde (Industrie)',haus:'Haus',wohnung:'Wohnung',auftrag:'Auftrag',zettel:'Stundenzettel',mehr:'Mehr',mat:'Material',ben:'Benutzer',sich:'Sicherung'};
 const HK='atwork-hilfe',HAND='<svg viewBox="0 0 24 24" width="46" height="46" fill="rgba(255,255,255,.95)" stroke="#0b1420" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';
@@ -2200,7 +2282,7 @@ const _go=go;go=function(t){_go(t);LK=pageKey();hlpCheck()};
 const _rn=render;render=function(){_rn();if(T==='sich')prepBk();const k=pageKey();if(k!==LK){LK=k;if(!HP||HP.page!==k)hlpCheck()}};
 
 load();applyTheme();readShare();newsStart();if(T==='heute'&&!SH&&S.start&&S.start!=='heute'&&['kunden','zettel'].includes(S.start))T=S.start;render();try{navigator.storage.persist()}catch(e){}
-checkNew();clAuto();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();clAuto()}});
+checkNew();clAuto();erSoon();document.addEventListener('visibilitychange',()=>{if(!document.hidden){checkNew();clAuto();erSoon()}});
 if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>

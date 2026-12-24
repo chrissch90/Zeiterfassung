@@ -1,7 +1,7 @@
 {
- "version": "2.6.0",
+ "version": "2.7.0",
  "datum": "2026-12-24",
  "aenderungen": [
-  "Kundenzettel: Auf dem Stundenzettel stehen jetzt alle angelegten Mitarbeiter. Stunden stehen nur bei denen, die beim Termin dabei waren."
+  "Neu: Erinnerungen in der ATWork-App für Android. ATWork meldet sich vor Kundenterminen und wenn der Arbeitstag nach dem Ende noch offen ist. Im Browser gibt es sie nicht."
  ]
 }

@@ -31,6 +31,12 @@ jobs:
           mkdir -p android/app/src/main/assets
           cp native/atwork-hook.js android/app/src/main/assets/atwork-hook.js
           cp native/MainActivity.java android/app/src/main/java/de/atwork/test/MainActivity.java
+      - name: Rechte fuer Erinnerungen eintragen
+        working-directory: android-test
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>\n    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>\n    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32"/>\n    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>\n    <application#' $M
+          grep -c "POST_NOTIFICATIONS" $M
       - name: APK bauen
         working-directory: android-test/android
         run: ./gradlew assembleDebug --no-daemon
