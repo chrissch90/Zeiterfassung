@@ -1,12 +1,12 @@
 {
- "name": "ATWork Zeiterfassung",
- "short_name": "ATWork",
- "description": "ATWork – Zeiterfassung für das Handwerk",
+ "name": "OnTools Zeiterfassung",
+ "short_name": "OnTools",
+ "description": "OnTools – Zeiterfassung für das Handwerk",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#0A1420",
+ "background_color": "#021830",
  "theme_color": "#0B1320",
  "lang": "de",
  "share_target": {
