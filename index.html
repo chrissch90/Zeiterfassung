@@ -385,7 +385,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.5.0';
+const APP_VERSION='2.5.1';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1171,12 +1171,18 @@ function zXlsx(h){
 async function zExcel(){
  if(!ZCUR)return;
  toast('Excel-Datei wird erstellt …');
+ let b,nm,f;
+ try{b=zXlsx(ZCUR.h);nm=(ZCUR.n.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()||'Zettel')+'.xlsx';f=new File([b],nm,{type:b.type})}
+ catch(e){toast('Die Excel-Datei konnte nicht erstellt werden ('+((e&&e.name)||'Fehler')+').');return}
+ let ps=false;
+ if(navigator.canShare&&navigator.canShare({files:[f]})){
+  try{await navigator.share({files:[f],title:nm});return}
+  catch(e){if(e&&e.name==='AbortError')return;ps=true}
+ }
  try{
-  const b=zXlsx(ZCUR.h),nm=(ZCUR.n.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()||'Zettel')+'.xlsx',f=new File([b],nm,{type:b.type});
-  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){if(e&&e.name==='AbortError')return;throw e}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast('Teilen geht hier nicht. Ich habe die Excel-Datei in Downloads gespeichert.');
- }catch(e){toast('Die Excel-Datei hat nicht geklappt.')}
+  toast((ps?'Das Teilen hat nicht geklappt. ':'Teilen geht hier nicht. ')+'Ich habe die Excel-Datei in Downloads gespeichert.');
+ }catch(e){toast('Die Excel-Datei hat nicht geklappt ('+((e&&e.name)||'Fehler')+').')}
 }
 function zTeilWahl(){if(!ZCUR)return;fsClose();const d=document.createElement('div');d.id='fsh';
  d.innerHTML='<div class="box" role="dialog" aria-modal="true"><h2>Zettel senden</h2><button class="btn wide pri" style="margin:0 0 8px;min-height:56px" onclick="fsClose();zTeil()">Als PDF senden</button><button class="btn wide" style="margin:0 0 8px;min-height:56px" onclick="fsClose();zExcel()">Als xlsx senden</button><button class="btn wide" style="margin:0" onclick="fsClose()">Abbrechen</button></div>';
@@ -1430,7 +1436,7 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
- {v:'2.5',t:['Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf „Teilen“ und wählst „Als PDF senden“ oder „Als xlsx senden“. Die Excel-Datei sieht aus wie der Zettel: Stundenzettel und Materialzettel auf zwei Blättern, ohne Formeln','Die Monatszettel gibt es weiter nur als PDF','Der Hinweis heißt jetzt „PDF wird erstellt …“']},
+ {v:'2.5',t:['Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf „Teilen“ und wählst „Als PDF senden“ oder „Als xlsx senden“. Die Excel-Datei sieht aus wie der Zettel: Stundenzettel und Materialzettel auf zwei Blättern, ohne Formeln','Die Monatszettel gibt es weiter nur als PDF','Der Hinweis heißt jetzt „PDF wird erstellt …“','Korrigiert: Geht das Teilen der Excel-Datei nicht, speichert die App sie jetzt in Downloads']},
  {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander','Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht']},
  {v:'2.3',t:['Merkzettel beim aktiven Kunden: Du schreibst einen neuen Punkt direkt auf die Termin-Seite. Er wird bei der Wohnung, beim Haus oder beim Kunden gespeichert','Den Merkzettel gibt es jetzt bei jedem Kunden, auch bei Industrie und ohne Haus','Zettel für jeden Kunden: Du wählst zuerst das Haus oder den Auftrag, bei einem Haus auch die Wohnung. Die App zeigt vorher, wie viele Termine und Stunden auf dem Zettel stehen']},
 ];

@@ -1,9 +1,7 @@
 {
- "version": "2.5.0",
+ "version": "2.5.1",
  "datum": "2026-12-24",
  "aenderungen": [
-  "Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf Teilen und wählst Als PDF senden oder Als xlsx senden.",
-  "Die Monatszettel gibt es weiter nur als PDF.",
-  "Der Hinweis heißt jetzt PDF wird erstellt."
+  "Korrigiert: Geht das Teilen der Excel-Datei nicht, speichert die App sie jetzt in Downloads. Klappt auch das nicht, nennt der Hinweis den Grund."
  ]
 }
