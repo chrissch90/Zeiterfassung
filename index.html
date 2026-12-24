@@ -385,7 +385,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.4.1';
+const APP_VERSION='2.5.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1043,7 +1043,7 @@ function zettelHtml(b,projekt,adresse){
 }
 function zShow(b,pj,ad){
  const z=Math.min(window.innerWidth,560)-20,sc=z/794,h=zettelHtml(b,pj,ad);ZCUR={h,n:'Zettel '+pj};
- $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">PDF speichern</button><button class="btn" onclick="zTeil()"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>Teilen</button><button class="btn off" aria-disabled="true" onclick="zUp()"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>Hochladen</button></div>`+h.replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
+ $('#zpv').innerHTML=`<div class="zbar"><button class="btn" onclick="zClose()">Schließen</button><button class="btn pri" onclick="zPrint()">PDF speichern</button><button class="btn" onclick="zTeilWahl()"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="6" r="2.6"/><circle cx="18" cy="18" r="2.6"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg>Teilen</button><button class="btn off" aria-disabled="true" onclick="zUp()"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M5 20h14"/></svg>Hochladen</button></div>`+h.replace(/class="ztw"/g,`class="ztw" style="zoom:${sc}"`);
  $('#zpv').style.display='block';$('#zpv').scrollTop=0;
 }
 function zOpen(){const o=objOf(kd,ko),b=(custData()[kd]||[]).filter(x=>x.v.obj===ko&&(x.v.wo||'')===kw);zShow(b,o.kz||(kd+' '+ko),indOf(kd)?((S.ci[kd]||{}).addr||''):[ko,kw].filter(Boolean).join(', '))}
@@ -1097,9 +1097,93 @@ async function zPdfBlob(h){
  put('trailer\n<</Size '+m+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
  return new Blob(out,{type:'application/pdf'});
 }
+/* Excel-Datei aus dem Zettel (gleiche Daten wie die PDF) */
+function zXlsx(h){
+ const t=document.createElement('div');t.innerHTML=h;
+ const tx=e=>(e?e.textContent:'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+ const pg=[...t.querySelectorAll('.ztw')];
+ const head=pg[0]?[...pg[0].querySelectorAll('.zth span')].map(s=>({a:(s.firstChild?s.firstChild.textContent:'').replace(/\u00a0/g,' ').trim(),b:tx(s.querySelector('b'))})):[];
+ const mk=()=>({c:{},m:[],w:[],br:[],mx:0,my:0});
+ const put=(s,r,c,v,o)=>{s.c[r+','+c]=Object.assign({v},o||{});s.mx=Math.max(s.mx,r);s.my=Math.max(s.my,c)};
+ const bdr=(s,r1,r2,c1,c2,k)=>{for(let r=r1;r<=r2;r++)for(let c=c1;c<=c2;c++){const x=s.c[r+','+c]||(s.c[r+','+c]={v:''});x.bd=x.bd||[0,0,0,0];
+  if(k==='g')x.bd=[1,1,1,1];else{if(c===c1)x.bd[0]=2;if(c===c2)x.bd[1]=2;if(r===r1)x.bd[2]=2;if(r===r2)x.bd[3]=2}}};
+ const isNum=v=>/^-?\d+(,\d+)?$/.test(v);
+ const kop=(s,r,cols)=>{const A=head[0]||{a:'Projekt',b:''},B=head[1]||{a:'Adresse',b:''};
+  put(s,r,0,A.a+'  '+A.b);s.m.push([r,0,r,cols-3]);put(s,r,cols-2,B.a+'  '+B.b,{al:'r'});s.m.push([r,cols-2,r,cols-1])};
+ /* Blatt 1: Stunden */
+ const S1=mk();S1.w=[22,10,10,10,10,10,11];let r=0,n1=0;
+ pg.filter(p=>p.querySelector('.ztf')).forEach((p,i)=>{
+  if(i){S1.br.push(r)}
+  const r0=r;kop(S1,r,7);r+=2;
+  put(S1,r,0,'');S1.m.push([r,0,r+1,6]);bdr(S1,r,r+1,0,6,'o');const fr=r;r+=2;
+  p.querySelectorAll('.ztb').forEach(tb=>{const b0=r;
+   tb.querySelectorAll('tr').forEach((tr,k)=>{[...tr.children].forEach((td,c)=>{const v=tx(td);
+    put(S1,r,c,isNum(v)?parseFloat(v.replace(',','.')):v,{b:k===0||c===0&&k===0||c===6,al:c===0?'l':'c'})});r++});
+   bdr(S1,b0,r-1,0,6,'g');bdr(S1,b0,r-1,0,6,'o')});
+  const ft=[...p.querySelectorAll('.zfs,.zfr')].map(tx);
+  for(let k=0;k<3;k++){if(ft[k]){put(S1,r,3,ft[k],{b:true,al:'r'});S1.m.push([r,3,r,6])}r++}
+  put(S1,r,0,'');r++;
+  bdr(S1,fr+2,r-1,0,6,'x');
+ });
+ /* Blatt 2: Material */
+ const S2=mk();S2.w=[12,44,8,12];r=0;
+ pg.filter(p=>p.querySelector('.ztm')).forEach((p,i)=>{
+  if(i)S2.br.push(r);
+  kop(S2,r,4);r+=2;const b0=r;
+  p.querySelectorAll('.ztm tr').forEach((tr,k)=>{const c=[...tr.children].map(tx);put(S2,r,0,c[0]||'',{b:true,al:'c'});put(S2,r,1,c[1]||'',{b:k===0,al:k===0?'c':'l'});r++});
+  bdr(S2,b0,r-1,0,1,'g');bdr(S2,b0,r-1,0,1,'o');r+=1;
+ });
+ /* Dateien */
+ const esc=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),XF=[],XK={},BD=[],BK={};
+ const col=n=>String.fromCharCode(65+n);
+ const sty=(o,bd)=>{const bk=(bd||[0,0,0,0]).join('');let bi=BK[bk];if(bi===undefined){bi=BK[bk]=BD.length;BD.push(bd||[0,0,0,0])}
+  const k=(o.b?1:0)+(o.al||'l')+bi;if(XK[k]===undefined){XK[k]=XF.length;XF.push({b:!!o.b,al:o.al||'l',bi})}return XK[k]};
+ sty({},null);
+ const sheet=(s,nm)=>{let x='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><cols>'+s.w.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')+'</cols><sheetData>';
+  for(let r=0;r<=s.mx;r++){x+=`<row r="${r+1}">`;for(let c=0;c<=Math.max(s.my,s.w.length-1);c++){const e=s.c[r+','+c];if(!e)continue;const st=sty(e,e.bd);const ref=col(c)+(r+1);
+    if(typeof e.v==='number')x+=`<c r="${ref}" s="${st}"><v>${e.v}</v></c>`;else x+=`<c r="${ref}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${esc(e.v)}</t></is></c>`}x+='</row>'}
+  x+='</sheetData>';if(s.m.length)x+=`<mergeCells count="${s.m.length}">`+s.m.map(m=>`<mergeCell ref="${col(m[1])}${m[0]+1}:${col(m[3])}${m[2]+1}"/>`).join('')+'</mergeCells>';
+  x+='<pageMargins left="0.5" right="0.5" top="0.6" bottom="0.7" header="0.3" footer="0.3"/><pageSetup paperSize="9" fitToWidth="1" fitToHeight="0"/><headerFooter><oddFooter>&amp;RSeite &amp;P von &amp;N</oddFooter></headerFooter>';
+  if(s.br.length)x+=`<rowBreaks count="${s.br.length}" manualBreakCount="${s.br.length}">`+s.br.map(b=>`<brk id="${b}" max="16383" man="1"/>`).join('')+'</rowBreaks>';
+  return x+'</worksheet>'};
+ const sh=[];if(S1.mx>0||Object.keys(S1.c).length)sh.push([S1,'Stundenzettel']);if(Object.keys(S2.c).length)sh.push([S2,'Materialzettel']);
+ const xs=sh.map(a=>sheet(a[0]));
+ const ln=['none','thin','medium'],bs=b=>['left','right','top','bottom'].map((n,i)=>b[i]?`<${n} style="${ln[b[i]]}"><color rgb="FF000000"/></${n}>`:`<${n}/>`).join('');
+ const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="'+BD.length+'">'+BD.map(b=>`<border>${bs(b)}<diagonal/></border>`).join('')+'</borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="'+XF.length+'">'+XF.map(f=>`<xf fontId="${f.b?1:0}" fillId="0" borderId="${f.bi}" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="${f.al==='c'?'center':f.al==='r'?'right':'left'}" vertical="center"/></xf>`).join('')+'</cellXfs></styleSheet>';
+ const F={'[Content_Types].xml':'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sh.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>',
+ '_rels/.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>',
+ 'xl/workbook.xml':'<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sh.map((a,i)=>`<sheet name="${a[1]}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>',
+ 'xl/_rels/workbook.xml.rels':'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sh.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sh.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+ 'xl/styles.xml':styles};
+ xs.forEach((x,i)=>F['xl/worksheets/sheet'+(i+1)+'.xml']=x);
+ /* ZIP ohne Komprimierung */
+ const enc=new TextEncoder(),CT=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CT[n]=c>>>0}
+ const crc=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CT[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+ const out=[],cd=[];let off=0;const w16=(a,v)=>a.push(v&255,v>>8&255),w32=(a,v)=>a.push(v&255,v>>8&255,v>>16&255,v>>>24&255);
+ Object.keys(F).forEach(nm=>{const d=enc.encode(F[nm]),nb=enc.encode(nm),c=crc(d),hd=[];
+  w32(hd,0x04034b50);w16(hd,20);w16(hd,0x0800);w16(hd,0);w16(hd,0);w16(hd,0x21);w32(hd,c);w32(hd,d.length);w32(hd,d.length);w16(hd,nb.length);w16(hd,0);
+  out.push(new Uint8Array(hd),nb,d);
+  const ch=[];w32(ch,0x02014b50);w16(ch,20);w16(ch,20);w16(ch,0x0800);w16(ch,0);w16(ch,0);w16(ch,0x21);w32(ch,c);w32(ch,d.length);w32(ch,d.length);w16(ch,nb.length);w16(ch,0);w16(ch,0);w16(ch,0);w16(ch,0);w32(ch,0);w32(ch,off);
+  cd.push(new Uint8Array(ch),nb);off+=hd.length+nb.length+d.length});
+ const cs=cd.reduce((a,b)=>a+b.length,0),ed=[];w32(ed,0x06054b50);w16(ed,0);w16(ed,0);w16(ed,Object.keys(F).length);w16(ed,Object.keys(F).length);w32(ed,cs);w32(ed,off);w16(ed,0);
+ return new Blob([...out,...cd,new Uint8Array(ed)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+}
+async function zExcel(){
+ if(!ZCUR)return;
+ toast('Excel-Datei wird erstellt …');
+ try{
+  const b=zXlsx(ZCUR.h),nm=(ZCUR.n.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()||'Zettel')+'.xlsx',f=new File([b],nm,{type:b.type});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){if(e&&e.name==='AbortError')return;throw e}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  toast('Teilen geht hier nicht. Ich habe die Excel-Datei in Downloads gespeichert.');
+ }catch(e){toast('Die Excel-Datei hat nicht geklappt.')}
+}
+function zTeilWahl(){if(!ZCUR)return;fsClose();const d=document.createElement('div');d.id='fsh';
+ d.innerHTML='<div class="box" role="dialog" aria-modal="true"><h2>Zettel senden</h2><button class="btn wide pri" style="margin:0 0 8px;min-height:56px" onclick="fsClose();zTeil()">Als PDF senden</button><button class="btn wide" style="margin:0 0 8px;min-height:56px" onclick="fsClose();zExcel()">Als xlsx senden</button><button class="btn wide" style="margin:0" onclick="fsClose()">Abbrechen</button></div>';
+ d.addEventListener('click',e=>{if(e.target===d)fsClose()});document.body.appendChild(d)}
 async function zTeil(){
  if(!ZCUR){return}
- toast('PDF wird gemacht …');
+ toast('PDF wird erstellt …');
  try{
   const b=await zPdfBlob(ZCUR.h),nm=(ZCUR.n.replace(/[^\p{L}\p{N} ._-]/gu,' ').replace(/\s+/g,' ').trim()||'Zettel')+'.pdf',f=new File([b],nm,{type:'application/pdf'});
   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm})}catch(e){if(e&&e.name==='AbortError')return;throw e}return}
@@ -1346,9 +1430,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.5',t:['Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf „Teilen“ und wählst „Als PDF senden“ oder „Als xlsx senden“. Die Excel-Datei sieht aus wie der Zettel: Stundenzettel und Materialzettel auf zwei Blättern, ohne Formeln','Die Monatszettel gibt es weiter nur als PDF','Der Hinweis heißt jetzt „PDF wird erstellt …“']},
  {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander','Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht']},
  {v:'2.3',t:['Merkzettel beim aktiven Kunden: Du schreibst einen neuen Punkt direkt auf die Termin-Seite. Er wird bei der Wohnung, beim Haus oder beim Kunden gespeichert','Den Merkzettel gibt es jetzt bei jedem Kunden, auch bei Industrie und ohne Haus','Zettel für jeden Kunden: Du wählst zuerst das Haus oder den Auftrag, bei einem Haus auch die Wohnung. Die App zeigt vorher, wie viele Termine und Stunden auf dem Zettel stehen']},
- {v:'2.2',t:['Neu: Hilfen beim ersten Mal. Auf jeder Seite zeigen Hand und Pfeil kurz, wie es geht. Nur ein Mal pro Seite, und nur bei neuer Einrichtung','Neu: Mehr → Hilfe mit Fragen und Antworten, Suche und „Zeig es mir“. Dort holst du jede Hilfe wieder','Die Hilfen schaltest du unter Einstellungen mit einem Schieber an oder aus','Foto löschen: Die App fragt, ob das Foto auch aus der Online-Sicherung entfernt werden soll. Online Gelöschtes kommt nicht zurück','Sicherung teilen (z. B. in Google Drive) ist repariert. Klappt das Teilen nicht, speichert die App die Datei in Downloads','Beim Kunden steht jetzt: Ohne Haus reicht die Adresse','Updates: Die App lädt eine neue Version nicht mehr von selbst. Sie kommt nur, wenn du unter Mehr → Updates auf „Jetzt laden“ tippst']},
 ];
 const SOON=[];
 let nuFirst=false;
@@ -1981,7 +2065,7 @@ const HELP={
   {el:()=>btnT('Sicherung teilen'),s:'Sicherung teilen',t:'Schickt die Datei an Google Drive, Dropbox, E-Mail oder eine andere App. Du brauchst dafür kein Konto bei ATWork.',g:'tap'},
   {el:()=>[...document.querySelectorAll('#app label.btn')].find(b=>/einlesen/.test(b.textContent)),s:'Sicherung einlesen',t:'Holt eine gespeicherte Datei zurück in die App. Dabei werden die jetzigen Daten ersetzt.',g:'tap'}]
 };
-const FAQ=[["Wie schicke ich einen Zettel weiter?", "Öffne den Zettel und tippe auf Teilen. Die App macht eine PDF-Datei. Dann wählst du, wohin sie geht, zum Beispiel WhatsApp, E-Mail oder Drive. Beim Kunden sind Stunden- und Materialzettel in einer Datei. Den Stundenzettel kannst du auch auf der Seite Stundenzettel teilen. Der Knopf Hochladen ist noch grau. Er geht an, wenn ATWork Teams fertig ist.", "zettel"],
+const FAQ=[["Wie schicke ich einen Zettel weiter?", "Öffne den Zettel und tippe auf Teilen. Beim Kunden fragt die App: Als PDF senden oder Als xlsx senden (Excel). Dann wählst du, wohin die Datei geht, zum Beispiel WhatsApp, E-Mail oder Drive. Beim Kunden sind Stunden- und Materialzettel in einer Datei. Den Stundenzettel (Monat) kannst du auf der Seite Stundenzettel teilen, den gibt es nur als PDF. Der Knopf Hochladen ist noch grau. Er geht an, wenn ATWork Teams fertig ist.", "zettel"],
 ["Wie lege ich einen Merkzettel-Punkt an?", "Beim Kunden, Haus oder bei der Wohnung gibt es den Abschnitt „Merkzettel“. Beim aktiven Termin steht das Feld „Neuer Punkt“ gleich auf der Seite. Tippe auf Hinzufügen. Der Punkt wird bei der Wohnung gespeichert, sonst beim Haus, sonst beim Kunden.", "kd"], ["Wie starte ich meinen Arbeitstag?", "Auf der Seite Heute auf „Arbeitstag starten“ tippen. Die Beginn-Zeit stellst du darüber ein. Am Ende tippst du auf „Arbeitstag beenden“.", "heute"], ["Ich habe vergessen zu starten. Was nun?", "Auf Heute „Nachtragen“ tippen. Dort trägst du Beginn, Ende und Pause nachträglich ein.", "heute"], ["Wie plane ich einen Kundentermin?", "Im Kalender den Tag antippen und noch einmal tippen. Bei einem Tag ab heute erscheint „Kundentermin planen“. Kunde wählen, speichern.", "tag"], ["Warum kann ich einen geplanten Termin nicht starten?", "Zuerst muss dein Arbeitstag laufen. Außerdem darf kein anderer Kundentermin offen sein. Beende den ersten, dann geht der nächste.", "tag"], ["Was bedeutet der Schalter „Industrie“?", "Er steht auf der Kundenseite. An: Der Kunde hat Aufträge, z. B. „Halle 3 Umbau“. Aus: Der Kunde hat Häuser mit Wohnungen.", "kd"], ["Wie lege ich Haus und Wohnung an?", "Kunde öffnen, unter „Objekte (Häuser)“ Straße und Nr. tippen, Anlegen. Dann das Haus öffnen und Wohnungen hinzufügen.", "kd"], ["Wie bekomme ich den Stundenzettel für einen Kunden?", "Öffne den Kunden. Dort steht der Abschnitt „Zettel“. Wähle das Haus oder den Auftrag (und bei einem Haus die Wohnung) und tippe auf „Zettel als PDF ansehen“. Das geht bei jedem Kunden, auch ohne Haus. Den Monatszettel findest du im Tab Stundenzettel.", "wohnung"], ["Warum ist der Zettel leer?", "Auf dem Zettel stehen nur beendete Termine. Ohne beendeten Termin bei dieser Wohnung oder diesem Auftrag bleibt er leer.", "wohnung"], ["Wie lege ich einen Ansprechpartner an?", "Kundenseite öffnen, neben „Telefon“ den Schalter „Ansprechpartner“ einschalten. Dann „Ansprechpartner hinzufügen“ tippen.", "kd"], ["Wie lege ich Material an?", "Mehr → Material. Unten bei „Meine Materialien“ den Namen tippen und „Material speichern“.", "mat"], ["Wie lege ich einen Mitarbeiter an?", "Mehr → Benutzer. Ganz unten Name und Rolle wählen, dann Hinzufügen.", "ben"], ["Wie sichere ich meine Daten?", "Mehr → Konto und Cloud: anmelden, dann sichert ATWork verschlüsselt online. Oder Mehr → Sicherung: Datei speichern. Schreib dir den Wiederherstellungsschlüssel auf Papier.", "sich"], ["Meine Daten sind weg, was tun?", "Mehr → Konto und Cloud → anmelden → Sicherung laden. Oder Mehr → Sicherung → Sicherung einlesen. Ohne Sicherung kann ATWork nichts zurückholen.", "sich"], ["Wie lösche ich ein Foto auch online?", "Im Kundentermin auf das × am Foto tippen. In der Abfrage den Schieber „Auch aus der Sicherung entfernen“ anlassen. Das geht nur, wenn du angemeldet bist. Was online gelöscht ist, kommt nicht zurück.", "heute"], ["Wie sichere ich ohne Konto, z. B. in Google Drive?", "Mehr → Sicherung → „Sicherung teilen“. Dort wählst du Drive, Dropbox oder eine andere App. Die Datei ist nicht verschlüsselt, teile sie nur mit Orten, denen du vertraust.", "sich"]];
 const PGN={heute:'Heute',tag:'Tag im Kalender',plan:'Termin planen',kunden:'Kunden',kd:'Kunde',kdInd:'Kunde (Industrie)',haus:'Haus',wohnung:'Wohnung',auftrag:'Auftrag',zettel:'Stundenzettel',mehr:'Mehr',mat:'Material',ben:'Benutzer',sich:'Sicherung'};
 const HK='atwork-hilfe',HAND='<svg viewBox="0 0 24 24" width="46" height="46" fill="rgba(255,255,255,.95)" stroke="#0b1420" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>';

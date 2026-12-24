@@ -1,7 +1,9 @@
 {
- "version": "2.4.1",
- "datum": "2026-12-22",
+ "version": "2.5.0",
+ "datum": "2026-12-24",
  "aenderungen": [
-  "Korrigiert: Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht."
+  "Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf Teilen und wählst Als PDF senden oder Als xlsx senden.",
+  "Die Monatszettel gibt es weiter nur als PDF.",
+  "Der Hinweis heißt jetzt PDF wird erstellt."
  ]
 }
