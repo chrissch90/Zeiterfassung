@@ -1,0 +1,10 @@
+{
+  "appId": "de.atwork.test",
+  "appName": "ATWork Test",
+  "webDir": "www",
+  "server": {
+    "url": "https://chrissch90.github.io/Zeiterfassung/",
+    "cleartext": false,
+    "allowNavigation": ["chrissch90.github.io"]
+  }
+}

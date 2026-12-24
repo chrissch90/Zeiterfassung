@@ -1,0 +1,42 @@
+name: APK Test
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android-test/**'
+      - '.github/workflows/apk-test.yml'
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android-Projekt erzeugen
+        working-directory: android-test
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+      - name: APK bauen
+        working-directory: android-test/android
+        run: ./gradlew assembleDebug --no-daemon
+      - name: Datei benennen
+        run: cp android-test/android/app/build/outputs/apk/debug/app-debug.apk ATWork-Test.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ATWork-Test
+          path: ATWork-Test.apk
+      - name: Download-Link anlegen (Release apk-test)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete apk-test --yes --cleanup-tag || true
+          gh release create apk-test ATWork-Test.apk --prerelease --title "ATWork Test (APK)" --notes "Test-Huelle. Nur das Programm, keine Nutzerdaten."
