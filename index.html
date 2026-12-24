@@ -385,7 +385,7 @@ html.hell #hlp .chip .dots i.on{background:#F2B705}
 <datalist id="ml"></datalist>
 <script>
 const KEY='zeiterfassung-v2';
-const APP_VERSION='2.5.1';
+const APP_VERSION='2.6.0';
 let S={rate:0,name:'',pause:0,soll:8.75,saldo0:0,mats:['PVC-Rohr M16','NYM 3x2,5'],tasks:['Steckdose gesetzt','Leitung verlegt','Verteiler geprüft','Lampe montiert'],days:[]};
 let T='heute',ve=null,de=null,mk='',mz='all',kd='',ko='',kw='',ked=false,kdE=false,pl=null,ab=null;
 const n0=new Date();let zm=n0.getFullYear()+'-'+String(n0.getMonth()+1).padStart(2,'0');
@@ -1026,7 +1026,7 @@ function zWeeks(ds){const W={};ds.forEach(d=>{const t=new Date(d+'T12:00:00'),w=
 function zettelHtml(b,projekt,adresse){
  const P=[{n:meName(),k:'#me',r:'M'},...crewAll().map(c=>({n:c.n,k:c.n,r:c.r}))];
  const hr=(p,d)=>b.filter(x=>x.d.date===d).reduce((s,x)=>s+vh(x.v,p.k),0);
- const ds=[...new Set(b.map(x=>x.d.date))].sort(),B=zWeeks(ds),A=P.filter((p,i)=>i===0||ds.some(d=>hr(p,d)>0)),rows=Math.max(7,A.length+2),BP=Math.max(1,Math.min(5,Math.floor(228/((rows+1)*5.4))));
+ const ds=[...new Set(b.map(x=>x.d.date))].sort(),B=zWeeks(ds),A=P,rows=Math.max(7,A.length+2),BP=Math.max(1,Math.min(5,Math.floor(228/((rows+1)*5.4))));
  const hd=`<div class="zth"><span>Projekt&nbsp;&nbsp;<b>${esc(projekt)}</b></span><span>Adresse&nbsp;&nbsp;<b>${esc(adresse)}</b></span></div>`;
  const blk=dt=>{let r=`<table class="ztb"><colgroup><col style="width:26%"><col><col><col><col><col><col style="width:15%"></colgroup><tr class="zhd"><td class="znm"><b>Name Datum</b></td>`+[0,1,2,3,4].map(i=>`<td>${dt&&dt[i]?dm(dt[i]).slice(0,6):''}</td>`).join('')+`<td class="zsm"><b>Summe</b></td></tr>`;
   for(let i=0;i<rows;i++){const p=A[i];let sm=0;r+=`<tr><td class="znm">${p?esc(p.n):''}</td>`+[0,1,2,3,4].map(c=>{const x=p&&dt&&dt[c]?hr(p,dt[c]):0;sm+=x;return `<td>${fh(x)}</td>`}).join('')+`<td class="zsm">${fh(sm)}</td></tr>`}return r+'</table>'};
@@ -1436,9 +1436,9 @@ function vUebs(){
  ${ubFirst?`<button class="btn pri xl wide" style="margin-top:6px" onclick="go('heute')">Weiter zur Heute-Seite</button>`:''}`}
 /* Neuigkeiten und Konto */
 const NEWS=[
+ {v:'2.6',t:['Kundenzettel: Auf dem Stundenzettel stehen jetzt alle Mitarbeiter, die du unter Mehr → Benutzer angelegt hast. Stunden stehen nur bei denen, die dabei waren. Das gilt auch für die PDF und die Excel-Datei']},
  {v:'2.5',t:['Neu: Zettel als Excel-Datei. Beim Kunden tippst du auf „Teilen“ und wählst „Als PDF senden“ oder „Als xlsx senden“. Die Excel-Datei sieht aus wie der Zettel: Stundenzettel und Materialzettel auf zwei Blättern, ohne Formeln','Die Monatszettel gibt es weiter nur als PDF','Der Hinweis heißt jetzt „PDF wird erstellt …“','Korrigiert: Geht das Teilen der Excel-Datei nicht, speichert die App sie jetzt in Downloads']},
  {v:'2.4',t:['Neu: Teilen. Bei jedem Zettel und beim Stundenzettel gibt es den Knopf „Teilen“. Der Zettel geht als PDF-Datei in WhatsApp, E-Mail, Drive und andere Apps. Beim Kunden gehen Stunden- und Materialzettel zusammen in einer Datei','Neu: Der Knopf „Hochladen“ ist schon da, aber noch grau. Er geht an, sobald ATWork Teams fertig ist','Die Knöpfe in der Zettel-Ansicht stehen jetzt nebeneinander','Die Hinweise beim Teilen und Hochladen erscheinen jetzt über der Zettel-Ansicht']},
- {v:'2.3',t:['Merkzettel beim aktiven Kunden: Du schreibst einen neuen Punkt direkt auf die Termin-Seite. Er wird bei der Wohnung, beim Haus oder beim Kunden gespeichert','Den Merkzettel gibt es jetzt bei jedem Kunden, auch bei Industrie und ohne Haus','Zettel für jeden Kunden: Du wählst zuerst das Haus oder den Auftrag, bei einem Haus auch die Wohnung. Die App zeigt vorher, wie viele Termine und Stunden auf dem Zettel stehen']},
 ];
 const SOON=[];
 let nuFirst=false;

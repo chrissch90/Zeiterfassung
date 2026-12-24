@@ -1,7 +1,7 @@
 {
- "version": "2.5.1",
+ "version": "2.6.0",
  "datum": "2026-12-24",
  "aenderungen": [
-  "Korrigiert: Geht das Teilen der Excel-Datei nicht, speichert die App sie jetzt in Downloads. Klappt auch das nicht, nennt der Hinweis den Grund."
+  "Kundenzettel: Auf dem Stundenzettel stehen jetzt alle angelegten Mitarbeiter. Stunden stehen nur bei denen, die beim Termin dabei waren."
  ]
 }
