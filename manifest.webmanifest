@@ -1,7 +1,7 @@
 {
- "name": "OnTools Zeiterfassung",
- "short_name": "OnTools",
- "description": "OnTools – Zeiterfassung für das Handwerk",
+ "name": "WorkTime360 Zeiterfassung",
+ "short_name": "WorkTime360",
+ "description": "WorkTime360 – Zeiterfassung für das Handwerk",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
